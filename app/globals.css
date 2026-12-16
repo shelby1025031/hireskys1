@@ -1,0 +1,253 @@
+@import "tailwindcss";
+
+/* Dark variant kept so legacy dark: classes never break the build;
+   the lightweight design itself is light-only. */
+@variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #ffffff;
+  --foreground: #000000;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: Arial, Helvetica, sans-serif;
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: #ffffff;
+  color: #000000;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+button,
+[role="button"],
+input[type="submit"],
+input[type="reset"],
+input[type="button"],
+.cursor-pointer {
+  cursor: pointer !important;
+}
+
+label[for], label:has(input[type="file"]) {
+  cursor: pointer;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ============ LIGHTWEIGHT DESIGN SYSTEM (postjobfree style) ============ */
+
+/* Centred content column */
+.hs-wrap {
+  max-width: 1000px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 16px;
+  padding-right: 16px;
+  width: 100%;
+}
+
+/* Classic blue link */
+.hs-link {
+  color: #0000cc;
+  text-decoration: none;
+}
+.hs-link:hover {
+  text-decoration: underline;
+}
+
+/* Job title link */
+.hs-job-title {
+  color: #0000cc;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-decoration: none;
+}
+.hs-job-title:hover {
+  text-decoration: underline;
+}
+.hs-job-title:visited {
+  color: #551a8b;
+}
+
+/* Company / location / meta colours */
+.hs-company {
+  color: #008000;
+  text-decoration: none;
+}
+.hs-company:hover {
+  text-decoration: underline;
+}
+.hs-location {
+  color: #990000;
+  text-decoration: none;
+}
+.hs-location:hover {
+  text-decoration: underline;
+}
+.hs-meta {
+  color: #777777;
+}
+.hs-salary {
+  color: #555555;
+  font-weight: 700;
+}
+
+/* Page H1 — plain bold black */
+.hs-h1 {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #000000;
+}
+
+/* Hairline rule */
+.hs-rule {
+  border: 0;
+  border-top: 1px solid #dddddd;
+}
+
+/* Buttons — flat green primary / orange employer */
+.hs-btn-green {
+  display: inline-block;
+  background: #5cb85c;
+  color: #ffffff;
+  font-weight: 700;
+  border: 0;
+  border-radius: 4px;
+  padding: 9px 22px;
+  font-size: 16px;
+  line-height: 1.2;
+  text-decoration: none;
+  text-align: center;
+}
+.hs-btn-green:hover {
+  background: #4cae4c;
+}
+.hs-btn-orange {
+  display: inline-block;
+  background: #f0ad4e;
+  color: #ffffff;
+  font-weight: 700;
+  border: 0;
+  border-radius: 4px;
+  padding: 9px 22px;
+  font-size: 16px;
+  line-height: 1.2;
+  text-decoration: none;
+  text-align: center;
+}
+.hs-btn-orange:hover {
+  background: #ec971f;
+}
+
+/* Plain text input */
+.hs-input {
+  border: 1px solid #999999;
+  border-radius: 4px;
+  height: 38px;
+  padding: 6px 10px;
+  font-size: 16px;
+  background: #ffffff;
+  color: #000000;
+  width: 100%;
+}
+.hs-input:focus {
+  outline: 1px solid #0000cc;
+  border-color: #0000cc;
+}
+
+/* Pale blue toolbar strip */
+.hs-toolbar {
+  background: #eef4fb;
+  padding: 8px 12px;
+  font-size: 14px;
+}
+
+/* ============ JOB DESCRIPTION (plain flowing text) ============ */
+.job-content h1,
+.job-content h2,
+.job-content h3,
+.job-content h4 {
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #000000;
+}
+.job-content p {
+  margin-bottom: 1rem;
+  line-height: 1.5;
+  color: #000000;
+}
+.job-content ul {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+  margin-bottom: 1rem;
+}
+.job-content ol {
+  list-style-type: decimal;
+  padding-left: 1.5rem;
+  margin-bottom: 1rem;
+}
+.job-content li {
+  margin-bottom: 0.35rem;
+}
+.job-content strong, .job-content b {
+  font-weight: 700;
+  color: #000000;
+}
+.job-content a {
+  color: #0000cc;
+  text-decoration: underline;
+}
+.job-content img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ============ ATS SUBDOMAIN CHROME (ats.hireskys.com) ============ */
+.chrome-main {
+  display: contents;
+}
+.chrome-ats {
+  display: none;
+}
+html.ats-host .chrome-main {
+  display: none;
+}
+html.ats-host .chrome-ats {
+  display: contents;
+}
+.job-content table {
+  border-collapse: collapse;
+  margin-bottom: 1rem;
+  width: 100%;
+  font-size: 15px;
+}
+.job-content th, .job-content td {
+  border: 1px solid #dddddd;
+  padding: 6px 10px;
+  text-align: left;
+}
+.job-content blockquote {
+  border-left: 3px solid #dddddd;
+  margin: 0 0 1rem 0;
+  padding-left: 1rem;
+  color: #333333;
+}
