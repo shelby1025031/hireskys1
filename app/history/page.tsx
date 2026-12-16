@@ -193,9 +193,9 @@ export default function HistoryPage() {
                     <div className="relative" ref={menuRef}>
                         <button 
                             onClick={() => setShowMenu(!showMenu)}
-                            className={`p-3.5 rounded border${showMenu 
-                                ? 'bg-[#eef4fb] border-[#999999] text-[#0000cc]' 
-                                : 'bg-white border-[#dddddd] text-[#555555]'}`}
+                            className={`p-3.5 rounded border ${showMenu 
+                                ? ' bg-[#eef4fb] border-[#999999] text-[#0000cc]' 
+                                : ' bg-white border-[#dddddd] text-[#555555]'}`}
                         >
                             <Settings size={22} className={showMenu ? 'animate-spin-slow' : ''} />
                         </button>
@@ -284,7 +284,7 @@ export default function HistoryPage() {
                             />
                         </div>
                     ) : (
-                        <div className={`w-12 h-12${getLogoColor(item.company_name)}rounded flex items-center justify-center text-black font-bold text-xl`}>
+                        <div className={`w-12 h-12 ${getLogoColor(item.company_name)} rounded flex items-center justify-center text-black font-bold text-xl`}>
                             {item.company_name ? item.company_name.charAt(0).toUpperCase() : "C"}
                         </div>
                     )}

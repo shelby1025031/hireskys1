@@ -312,12 +312,12 @@ useEffect(() => {
     const isLastStep = step === 2;
 
     return (
-      <div className={`absolute right-0 md:right-4 w-[320px] bg-white rounded border-2 border-[#999999] p-5 z-[120] animate-in fade-in${
+      <div className={`absolute right-0 md:right-4 w-[320px] bg-white rounded border-2 border-[#999999] p-5 z-[120] animate-in fade-in ${
         isLastStep ? 'bottom-full mb-4 slide-in-from-bottom-4' : 'top-full mt-6 slide-in-from-top-4'
       }`}>
          
          {/* 🟢 Arrow pointer */}
-         <div className={`absolute right-10 w-5 h-5 bg-white border-[#999999] rotate-45${
+         <div className={`absolute right-10 w-5 h-5 bg-white border-[#999999] rotate-45 ${
            isLastStep ? '-bottom-2.5 border-b-2 border-r-2' : '-top-2.5 border-t-2 border-l-2'
          }`}></div>
          
@@ -769,10 +769,10 @@ useEffect(() => {
         <div className="w-full md:w-64 space-y-1 shrink-0">
           <button 
             onClick={() => setActiveTab('profile')}
-            className={`flex items-center gap-3 w-full px-4 py-2.5 font-bold rounded text-sm${
+            className={`flex items-center gap-3 w-full px-4 py-2.5 font-bold rounded text-sm ${
               activeTab === 'profile' 
-              ? 'bg-[#eef4fb] text-[#0000cc]' 
-              : 'text-[#555555] hover:bg-[#eef4fb] font-medium'
+              ? ' bg-[#eef4fb] text-[#0000cc]' 
+              : ' text-[#555555] hover:bg-[#eef4fb] font-medium'
             }`}
           >
             <Building2 size={18} /> Company Profile
@@ -780,20 +780,20 @@ useEffect(() => {
           
           <button 
             onClick={() => setActiveTab('remote')}
-            className={`flex items-center gap-3 w-full px-4 py-2.5 font-bold rounded text-sm${
+            className={`flex items-center gap-3 w-full px-4 py-2.5 font-bold rounded text-sm ${
               activeTab === 'remote' 
-              ? 'bg-[#eef4fb] text-[#0000cc]' 
-              : 'text-[#555555] hover:bg-[#eef4fb] font-medium'
+              ? ' bg-[#eef4fb] text-[#0000cc]' 
+              : ' text-[#555555] hover:bg-[#eef4fb] font-medium'
             }`}
           >
             <Globe2 size={18} /> Remote Preferences
           </button>
           <button 
             onClick={() => setActiveTab('integrations')}
-            className={`flex items-center gap-3 w-full px-4 py-2.5 font-bold rounded text-sm${
+            className={`flex items-center gap-3 w-full px-4 py-2.5 font-bold rounded text-sm ${
               activeTab === 'integrations' 
-              ? 'bg-[#eef4fb] text-[#0000cc]' 
-              : 'text-[#555555] hover:bg-[#eef4fb] font-medium'
+              ? ' bg-[#eef4fb] text-[#0000cc]' 
+              : ' text-[#555555] hover:bg-[#eef4fb] font-medium'
             }`}
           >
             <CalendarDays size={18} /> Integrations
@@ -801,10 +801,10 @@ useEffect(() => {
           {userRole === 'owner' && (
             <button 
               onClick={() => setActiveTab('team')}
-              className={`flex items-center gap-3 w-full px-4 py-2.5 font-bold rounded text-sm${
+              className={`flex items-center gap-3 w-full px-4 py-2.5 font-bold rounded text-sm ${
                 activeTab === 'team' 
-                ? 'bg-[#eef4fb] text-[#0000cc]' 
-                : 'text-[#555555] hover:bg-[#eef4fb] font-medium'
+                ? ' bg-[#eef4fb] text-[#0000cc]' 
+                : ' text-[#555555] hover:bg-[#eef4fb] font-medium'
               }`}
             >
               <Users size={18} /> Team Access
@@ -1120,7 +1120,7 @@ useEffect(() => {
               )}
 
               {/* 🟢 ORIGINAL CONTENT */}
-              <div className={`bg-white border border-[#dddddd] rounded p-6 md:p-8${!hasStartupAccess ? 'opacity-30 pointer-events-none select-none' : ''}`}>
+              <div className={`bg-white border border-[#dddddd] rounded p-6 md:p-8 ${!hasStartupAccess ? 'opacity-30 pointer-events-none select-none' : ''}`}>
                 
                 {/* Header Section */}
                 <div className="mb-8 border-b border-[#dddddd] pb-6">
@@ -1135,7 +1135,7 @@ useEffect(() => {
                 <div className="space-y-8">
                   
                   {/* 🚀 STEP 1: BOOKING LINKS (Teeno cards ko ek group mein daal diya) */}
-                  <div className={`space-y-4${getHighlightClass(1)}p-4 -m-4 rounded`}>
+                  <div className={`space-y-4 ${getHighlightClass(1)} p-4 -m-4 rounded`}>
                     <h3 className="font-bold text-black mb-2">
                       <LinkIcon className="text-[#0000cc]" size={16}/> 1. Choose Your Booking Tool
                     </h3>
@@ -1211,7 +1211,7 @@ useEffect(() => {
                   </div>
 
                   {/* 🚀 STEP 2: EMAIL TEMPLATE CUSTOMIZATION */}
-                  <div className={`border-t border-[#dddddd] pt-8 p-4 -mx-4 rounded${getHighlightClass(2)}`}>
+                  <div className={`border-t border-[#dddddd] pt-8 p-4 -mx-4 rounded ${getHighlightClass(2)}`}>
                     <div className="mb-6">
                       <h3 className="font-bold text-black">
                         <Code2 className="text-[#333333]" size={20} /> 2. Custom Email Template
@@ -1302,7 +1302,7 @@ useEffect(() => {
               )}
 
               {/* 🟢 ORIGINAL CONTENT (Blur agar access nahi) */}
-              <div className={`bg-white border border-[#dddddd] rounded p-6 md:p-8${!hasScaleAccess ? 'opacity-30 pointer-events-none select-none' : ''}`}>
+              <div className={`bg-white border border-[#dddddd] rounded p-6 md:p-8 ${!hasScaleAccess ? 'opacity-30 pointer-events-none select-none' : ''}`}>
                 <div className="mb-6">
                   <h2 className="text-xl font-bold text-black">
                     <Users className="text-[#0000cc]" size={24} /> Team Collaboration
@@ -1397,10 +1397,10 @@ useEffect(() => {
                         </div>
 
                         <div className="flex items-center gap-3 self-end sm:self-auto">
-                          <span className={`px-2.5 py-1 text-[10px] uppercase tracking-wider font-bold rounded-lg border${
+                          <span className={`px-2.5 py-1 text-[10px] uppercase tracking-wider font-bold rounded-lg border ${
                             member.status === 'active' 
-                              ? 'bg-[#eef4fb] text-[#008000] border-emerald-200'
-                              : 'bg-[#eef4fb] text-[#333333] border-amber-200'
+                              ? ' bg-[#eef4fb] text-[#008000] border-emerald-200'
+                              : ' bg-[#eef4fb] text-[#333333] border-amber-200'
                           }`}>
                             {member.status}
                           </span>
@@ -1452,10 +1452,10 @@ useEffect(() => {
             {/* Modal Content */}
             <div className="p-6 flex flex-col items-center text-center">
               {/* Icon */}
-              <div className={`w-16 h-16 rounded-full flex items-center justify-center mb-4${
+              <div className={`w-16 h-16 rounded-full flex items-center justify-center mb-4 ${
                 popup.type === 'confirm' 
-                  ? 'bg-[#eef4fb] text-[#333333]' 
-                  : 'bg-[#eef4fb] text-[#333333]'
+                  ? ' bg-[#eef4fb] text-[#333333]' 
+                  : ' bg-[#eef4fb] text-[#333333]'
               }`}>
                 {popup.type === 'confirm' ? <AlertTriangle size={32} /> : <Info size={32} />}
               </div>

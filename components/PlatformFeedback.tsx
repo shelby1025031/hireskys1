@@ -207,10 +207,10 @@ export default function PlatformFeedback() {
                                         disabled={isSubmitting || !selectedEmoji}
                                         className={`w-full py-3.5 rounded-xl font-bold flex items-center justify-center gap-2 transition-all duration-300 ${
                                             isSubmitting 
-                                            ? 'bg-indigo-400 dark:bg-indigo-500 cursor-wait text-white shadow-none' 
+                                            ? ' bg-indigo-400 dark:bg-indigo-500 cursor-wait text-white shadow-none' 
                                             : !selectedEmoji 
-                                                ? 'bg-slate-100 dark:bg-slate-800 text-slate-400 cursor-not-allowed' 
-                                                : 'bg-indigo-600 hover:bg-indigo-700 text-white shadow-lg shadow-indigo-500/25 active:scale-95'
+                                                ? ' bg-slate-100 dark:bg-slate-800 text-slate-400 cursor-not-allowed' 
+                                                : ' bg-indigo-600 hover:bg-indigo-700 text-white shadow-lg shadow-indigo-500/25 active:scale-95'
                                         }`}
                                     >
                                         {isSubmitting ? (

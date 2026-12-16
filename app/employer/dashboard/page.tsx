@@ -254,7 +254,7 @@ const [selectedCandidate, setSelectedCandidate] = useState<any>(null);
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
         {statCards.map((stat, index) => (
           <div key={index} className="bg-white p-6 rounded border border-[#dddddd] group">
-            <div className={`w-12 h-12 rounded${stat.bg} ${stat.color}flex items-center justify-center mb-4`}>
+            <div className={`w-12 h-12 rounded ${stat.bg} ${stat.color} flex items-center justify-center mb-4`}>
               {stat.icon}
             </div>
             <div className="text-3xl font-bold text-black tracking-tighter">{stat.value}</div>
@@ -297,7 +297,7 @@ const [selectedCandidate, setSelectedCandidate] = useState<any>(null);
             </div>
           )}
 
-          <div className={`p-6 md:p-8 flex flex-col lg:flex-row items-center gap-8 w-full${!hasPremiumFeatures ? 'opacity-20 pointer-events-none' : ''}`}>
+          <div className={`p-6 md:p-8 flex flex-col lg:flex-row items-center gap-8 w-full ${!hasPremiumFeatures ? 'opacity-20 pointer-events-none' : ''}`}>
             
             <div className="flex-1 space-y-3 w-full">
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#eef4fb] text-[#0000cc] text-[10px] font-bold uppercase tracking-widest border border-[#999999]">
@@ -421,10 +421,10 @@ const [selectedCandidate, setSelectedCandidate] = useState<any>(null);
                     <td className="px-6 py-5">
                       <div className="flex items-center justify-center">
                         {hasPremiumFeatures ? (
-                          <div className={`px-3 py-1.5 rounded-full flex items-center gap-1.5 border${
+                          <div className={`px-3 py-1.5 rounded-full flex items-center gap-1.5 border ${
                             (app.ai_match_score || 0) > 80 
-                            ? 'bg-[#eef4fb] text-[#333333] border-fuchsia-200' 
-                            : 'bg-[#eef4fb] text-[#0000cc] border-[#999999]'
+                            ? ' bg-[#eef4fb] text-[#333333] border-fuchsia-200' 
+                            : ' bg-[#eef4fb] text-[#0000cc] border-[#999999]'
                           }`}>
                             <Sparkles size={12} className={app.ai_match_score > 80 ? "animate-pulse" : ""} />
                             <span className="text-xs font-bold">{app.ai_match_score || 0}% Match</span>
@@ -446,7 +446,7 @@ const [selectedCandidate, setSelectedCandidate] = useState<any>(null);
                     </td>
 
                     <td className="px-6 py-5">
-                      <span className={`px-3 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider border${
+                      <span className={`px-3 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider border ${
                         kindOfStatus(stagesByJob[app.job_id], app.status) === 'screening' ? 'bg-[#eef4fb] text-[#008000] border-emerald-200' :
                         kindOfStatus(stagesByJob[app.job_id], app.status) === 'interview' ? 'bg-[#eef4fb] text-[#0000cc] border-[#999999]' :
                         kindOfStatus(stagesByJob[app.job_id], app.status) === 'offer' ? 'bg-[#eef4fb] text-[#333333] border-amber-200' :

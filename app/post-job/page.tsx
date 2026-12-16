@@ -305,15 +305,15 @@ const handleSubmit = async (e: React.FormEvent) => {
             
             {/* 🚀 STEP INDICATOR (WIZARD) */}
             <div className="flex items-center justify-center gap-4 mt-8">
-              <div className={`flex items-center gap-2 font-bold${currentStep === 1 ? 'text-[#0000cc]' : 'text-[#777777]'}`}>
-                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm${currentStep === 1 ? 'bg-[#5cb85c] text-white' : 'bg-[#eef4fb]'}`}>1</div>
+              <div className={`flex items-center gap-2 font-bold ${currentStep === 1 ? 'text-[#0000cc]' : 'text-[#777777]'}`}>
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm ${currentStep === 1 ? 'bg-[#5cb85c] text-white' : 'bg-[#eef4fb]'}`}>1</div>
                 Job Details
               </div>
               <div className="w-12 h-1 bg-[#eef4fb] rounded-full">
-                <div className={`h-full bg-[#5cb85c] rounded-full${currentStep === 2 ? 'w-full' : 'w-0'}`}></div>
+                <div className={`h-full bg-[#5cb85c] rounded-full ${currentStep === 2 ? 'w-full' : 'w-0'}`}></div>
               </div>
-              <div className={`flex items-center gap-2 font-bold${currentStep === 2 ? 'text-[#0000cc]' : 'text-[#777777]'}`}>
-                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm${currentStep === 2 ? 'bg-[#5cb85c] text-white' : 'bg-[#eef4fb]'}`}>2</div>
+              <div className={`flex items-center gap-2 font-bold ${currentStep === 2 ? 'text-[#0000cc]' : 'text-[#777777]'}`}>
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm ${currentStep === 2 ? 'bg-[#5cb85c] text-white' : 'bg-[#eef4fb]'}`}>2</div>
                 Company Profile
               </div>
             </div>
@@ -348,7 +348,7 @@ const handleSubmit = async (e: React.FormEvent) => {
             {currentStep === 1 && (
               <div className="animate-in fade-in slide-in-from-right-8">
                 {/* 🪄 PHASE 0: THE MAGIC LINK BOX */}
-                <div className={`p-6 md:p-8 rounded border${isLocked ? 'border-emerald-400' : 'border-[#999999]'}mb-8 relative overflow-hidden`}>
+                <div className={`p-6 md:p-8 rounded border ${isLocked ? 'border-emerald-400' : 'border-[#999999]'} mb-8 relative overflow-hidden`}>
                   
                   <div className="relative z-10">
                     <h3 className="font-bold text-black mb-2">
@@ -416,7 +416,7 @@ const handleSubmit = async (e: React.FormEvent) => {
                     </div>
                   )}
 
-                  <div className={`space-y-6${isLocked ? 'opacity-30 pointer-events-none' : 'opacity-100'}`}>
+                  <div className={`space-y-6 ${isLocked ? 'opacity-30 pointer-events-none' : 'opacity-100'}`}>
                     
                     {/* SECTION 1: JOB DETAILS */}
                     <div className="bg-white p-6 md:p-8 rounded border border-[#dddddd]">
@@ -560,13 +560,13 @@ const handleSubmit = async (e: React.FormEvent) => {
                                   key={catName}
                                   type="button"
                                   onClick={() => setFormData({...formData, category: catName, tags: []})}
-                                  className={`flex flex-col items-center justify-center p-4 rounded border${
+                                  className={`flex flex-col items-center justify-center p-4 rounded border ${
                                     isSelected 
-                                      ? 'bg-[#5cb85c] text-white border-transparent scale-[1.02]' 
-                                      : 'bg-white text-[#555555] border-[#dddddd] hover:bg-white'
+                                      ? ' bg-[#5cb85c] text-white border-transparent scale-[1.02]' 
+                                      : ' bg-white text-[#555555] border-[#dddddd] hover:bg-white'
                                   }`}
                                 >
-                                  <Icon size={24} className="mb-2"/>
+                                  <Icon size={24} className="mb-2 shrink-0" color={isSelected ? "#ffffff" : "#333333"} strokeWidth={2}/>
                                   <span className="text-sm font-bold text-center">{catName}</span>
                                 </button>
                               )
@@ -587,10 +587,10 @@ const handleSubmit = async (e: React.FormEvent) => {
                                     key={tag}
                                     type="button"
                                     onClick={() => toggleTag(tag)}
-                                    className={`px-4 py-2 rounded-full text-sm font-bold border${
+                                    className={`px-4 py-2 rounded-full text-sm font-bold border ${
                                       isSelected
-                                        ? 'bg-[#eef4fb] text-[#0000cc] border-[#999999]'
-                                        : 'bg-white text-[#555555] border-[#dddddd] hover:border-slate-300'
+                                        ? ' bg-[#eef4fb] text-[#0000cc] border-[#999999]'
+                                        : ' bg-white text-[#555555] border-[#dddddd] hover:border-slate-300'
                                     }`}
                                   >
                                     {tag} {isSelected && '✓'}
@@ -743,14 +743,14 @@ const handleSubmit = async (e: React.FormEvent) => {
                         <div className="flex items-center gap-3 h-[88px]">
                           
                           {/* Color Picker Box */}
-                          <div className={`relative w-16 h-16 flex-shrink-0 rounded overflow-hidden border-2${brandColorPaid ? 'border-fuchsia-500' : 'border-[#dddddd] opacity-60'}`}>
+                          <div className={`relative w-16 h-16 flex-shrink-0 rounded overflow-hidden border-2 ${brandColorPaid ? 'border-fuchsia-500' : 'border-[#dddddd] opacity-60'}`}>
                             <input 
                               type="color" 
                               value={formData.brandColor}
                               onChange={(e) => setFormData({...formData, brandColor: e.target.value})}
                               disabled={!brandColorPaid}
                               title={!brandColorPaid ? "Enable Premium Brand Color below to unlock" : "Pick your color"}
-                              className={`absolute -top-2 -left-2 w-24 h-24 border-0 p-0${brandColorPaid ? 'cursor-pointer' : 'cursor-not-allowed'}`}
+                              className={`absolute -top-2 -left-2 w-24 h-24 border-0 p-0 ${brandColorPaid ? 'cursor-pointer' : 'cursor-not-allowed'}`}
                             />
                             {!brandColorPaid && (
                               <div className="absolute inset-0 bg-slate-900/10 flex items-center justify-center pointer-events-none">
@@ -760,7 +760,7 @@ const handleSubmit = async (e: React.FormEvent) => {
                           </div>
 
                           {/* Hex Code Display Box */}
-                          <div className={`flex-1 p-4 rounded border text-sm font-bold font-mono flex items-center justify-between h-16${brandColorPaid ? 'bg-[#eef4fb] border-fuchsia-200 text-[#333333]' : 'bg-white border-[#dddddd] text-[#555555]'}`}>
+                          <div className={`flex-1 p-4 rounded border text-sm font-bold font-mono flex items-center justify-between h-16 ${brandColorPaid ? 'bg-[#eef4fb] border-fuchsia-200 text-[#333333]' : 'bg-white border-[#dddddd] text-[#555555]'}`}>
                             {formData.brandColor.toUpperCase()}
                             {!brandColorPaid && <span className="text-[10px] text-[#777777] normal-case font-medium">Locked</span>}
                           </div>
@@ -809,8 +809,8 @@ const handleSubmit = async (e: React.FormEvent) => {
                       </div>
                       <div className="flex items-center gap-3 mt-3 sm:mt-0">
                         <span className="text-sm font-bold text-[#008000]">+$25</span>
-                        <div className={`w-10 h-6 rounded-full p-1${duration === 60 ? 'bg-[#5cb85c]' : 'bg-[#eef4fb]'}`}>
-                          <div className={`w-4 h-4 bg-white rounded-full${duration === 60 ? 'translate-x-4' : 'translate-x-0'}`}></div>
+                        <div className={`w-10 h-6 rounded-full p-1 ${duration === 60 ? 'bg-[#5cb85c]' : 'bg-[#eef4fb]'}`}>
+                          <div className={`w-4 h-4 bg-white rounded-full ${duration === 60 ? 'translate-x-4' : 'translate-x-0'}`}></div>
                         </div>
                       </div>
                     </div>
@@ -823,8 +823,8 @@ const handleSubmit = async (e: React.FormEvent) => {
                       </div>
                       <div className="flex items-center gap-3 mt-3 sm:mt-0">
                         <span className="text-sm font-bold text-[#008000]">+$50</span>
-                        <div className={`w-10 h-6 rounded-full p-1${newsletterPaid ? 'bg-[#5cb85c]' : 'bg-[#eef4fb]'}`}>
-                          <div className={`w-4 h-4 bg-white rounded-full${newsletterPaid ? 'translate-x-4' : 'translate-x-0'}`}></div>
+                        <div className={`w-10 h-6 rounded-full p-1 ${newsletterPaid ? 'bg-[#5cb85c]' : 'bg-[#eef4fb]'}`}>
+                          <div className={`w-4 h-4 bg-white rounded-full ${newsletterPaid ? 'translate-x-4' : 'translate-x-0'}`}></div>
                         </div>
                       </div>
                     </div>
@@ -855,8 +855,8 @@ const handleSubmit = async (e: React.FormEvent) => {
                       </div>
                       <div className="flex items-center gap-3 mt-3 sm:mt-0">
                         <span className="text-sm font-bold text-[#008000]">+$20</span>
-                        <div className={`w-10 h-6 rounded-full p-1${brandColorPaid ? 'bg-fuchsia-500' : 'bg-[#eef4fb]'}`}>
-                          <div className={`w-4 h-4 bg-white rounded-full${brandColorPaid ? 'translate-x-4' : 'translate-x-0'}`}></div>
+                        <div className={`w-10 h-6 rounded-full p-1 ${brandColorPaid ? 'bg-fuchsia-500' : 'bg-[#eef4fb]'}`}>
+                          <div className={`w-4 h-4 bg-white rounded-full ${brandColorPaid ? 'translate-x-4' : 'translate-x-0'}`}></div>
                         </div>
                       </div>
                     </div>
@@ -877,10 +877,10 @@ const handleSubmit = async (e: React.FormEvent) => {
                   <button 
                     type="submit" 
                     disabled={loading}
-                    className={`flex-1 py-5 text-xl font-bold rounded active:scale-[0.98] flex items-center justify-center gap-3 disabled:opacity-70 disabled:cursor-not-allowed${
+                    className={`flex-1 py-5 text-xl font-bold rounded active:scale-[0.98] flex items-center justify-center gap-3 disabled:opacity-70 disabled:cursor-not-allowed ${
                       totalPrice > 0 
-                        ? 'bg-[#5cb85c] hover:bg-[#4cae4c] text-white' 
-                        : 'bg-white text-black hover:bg-slate-800'
+                        ? ' bg-[#5cb85c] hover:bg-[#4cae4c] text-white' 
+                        : ' bg-white text-black hover:bg-slate-800'
                     }`}
                   >
                     {loading ? (

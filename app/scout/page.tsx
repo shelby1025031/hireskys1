@@ -109,10 +109,10 @@ export default function ScoutEntry() {
                             key={p}
                             type="button"
                             onClick={() => setFormData({...formData, platform: p})}
-                            className={`flex-1 py-2 rounded-lg text-sm font-bold flex items-center justify-center gap-2 border${
+                            className={`flex-1 py-2 rounded-lg text-sm font-bold flex items-center justify-center gap-2 border ${
                                 formData.platform === p 
-                                ? 'bg-[#5cb85c] text-white border-transparent' 
-                                : 'bg-white text-[#555555] border-[#dddddd]'
+                                ? ' bg-[#5cb85c] text-white border-transparent' 
+                                : ' bg-white text-[#555555] border-[#dddddd]'
                             }`}
                         >
                             {p === 'Twitter' && <Twitter size={14}/>}
@@ -161,10 +161,10 @@ export default function ScoutEntry() {
                                 key={tag}
                                 type="button"
                                 onClick={() => toggleTag(tag)}
-                                className={`px-2 py-1 rounded text-xs font-bold border${
+                                className={`px-2 py-1 rounded text-xs font-bold border ${
                                     formData.tags.includes(tag)
-                                    ? 'bg-[#eef4fb] text-[#0000cc] border-[#999999]'
-                                    : 'bg-white text-[#555555] border-[#dddddd]'
+                                    ? ' bg-[#eef4fb] text-[#0000cc] border-[#999999]'
+                                    : ' bg-white text-[#555555] border-[#dddddd]'
                                 }`}
                             >
                                 {tag}

@@ -145,8 +145,8 @@ export default function StepFourHistory({ data, update, onSubmit, onBack, loadin
           disabled={!isFormValid || loading}
           className={`flex items-center gap-2 px-8 py-3 rounded-xl font-bold text-white transition-all shadow-lg ${
             isFormValid && !loading
-              ? 'bg-green-600 hover:bg-green-700 shadow-green-500/30 hover:-translate-y-1' 
-              : 'bg-slate-400 cursor-not-allowed'
+              ? ' bg-green-600 hover:bg-green-700 shadow-green-500/30 hover:-translate-y-1' 
+              : ' bg-slate-400 cursor-not-allowed'
           }`}
         >
           {loading ? 'Saving Profile...' : 'Finish Setup'} 

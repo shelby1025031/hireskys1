@@ -268,20 +268,20 @@ export default function ApplyForm({ job, onBack }: ApplyFormProps) {
             <div ref={tabsRef} className="flex border-b border-[#dddddd] bg-slate-50/50">
               <button 
                 onClick={() => setShowForm(false)}
-                className={`flex-1 py-5 text-sm md:text-base font-bold uppercase tracking-wide border-b-2${
+                className={`flex-1 py-5 text-sm md:text-base font-bold uppercase tracking-wide border-b-2 ${
                   !showForm 
-                  ? 'border-[#999999] text-[#0000cc] bg-white' 
-                  : 'border-transparent text-[#555555] hover:text-slate-700'
+                  ? ' border-[#999999] text-[#0000cc] bg-white' 
+                  : ' border-transparent text-[#555555] hover:text-slate-700'
                 }`}
               >
                 Job Description
               </button>
               <button 
                 onClick={() => setShowForm(true)}
-                className={`flex-1 py-5 text-sm md:text-base font-bold uppercase tracking-wide border-b-2${
+                className={`flex-1 py-5 text-sm md:text-base font-bold uppercase tracking-wide border-b-2 ${
                   showForm 
-                  ? 'border-[#999999] text-[#0000cc] bg-white' 
-                  : 'border-transparent text-[#555555] hover:text-slate-700'
+                  ? ' border-[#999999] text-[#0000cc] bg-white' 
+                  : ' border-transparent text-[#555555] hover:text-slate-700'
                 }`}
               >
                 Application Form
@@ -424,7 +424,7 @@ export default function ApplyForm({ job, onBack }: ApplyFormProps) {
                     <label className="block text-xs font-bold uppercase text-[#555555] mb-2">Resume / CV *</label>
                     <div 
                       onClick={() => fileInputRef.current?.click()} 
-                      className={`border-2 border-dashed rounded p-8 text-center cursor-pointer group${resumeFile ? 'border-[#999999] bg-[#eef4fb]' : 'border-[#dddddd] hover:bg-[#eef4fb]'}`}
+                      className={`border-2 border-dashed rounded p-8 text-center cursor-pointer group ${resumeFile ? 'border-[#999999] bg-[#eef4fb]' : 'border-[#dddddd] hover:bg-[#eef4fb]'}`}
                     >
                       {resumeFile ? (
                         <div className="flex flex-col items-center animate-in zoom-in">
@@ -476,7 +476,7 @@ export default function ApplyForm({ job, onBack }: ApplyFormProps) {
                             {legalAuthQuestion}
                           </label>
                           <select 
-                            className={`w-full p-3.5 rounded bg-[#eef4fb] border border-[#999999] outline-none focus:border-[#0000cc] font-bold cursor-pointer appearance-none${formData.legalAuth === '' ? 'text-[#0000cc]' : 'text-black'}`}
+                            className={`w-full p-3.5 rounded bg-[#eef4fb] border border-[#999999] outline-none focus:border-[#0000cc] font-bold cursor-pointer appearance-none ${formData.legalAuth === '' ? 'text-[#0000cc]' : 'text-black'}`}
                             value={formData.legalAuth}
                             onChange={(e) => setFormData({...formData, legalAuth: e.target.value, authorizedCountry: ''})} 
                             required
@@ -495,7 +495,7 @@ export default function ApplyForm({ job, onBack }: ApplyFormProps) {
                             <div className="relative">
                               <MapPin className="absolute left-4 top-4 text-[#0000cc]" size={18} />
                               <select 
-                                className={`w-full pl-12 p-3.5 rounded bg-[#eef4fb] border border-[#999999] outline-none focus:border-[#0000cc] font-bold cursor-pointer appearance-none${formData.authorizedCountry === '' ? 'text-[#0000cc]' : 'text-black'}`}
+                                className={`w-full pl-12 p-3.5 rounded bg-[#eef4fb] border border-[#999999] outline-none focus:border-[#0000cc] font-bold cursor-pointer appearance-none ${formData.authorizedCountry === '' ? 'text-[#0000cc]' : 'text-black'}`}
                                 value={formData.authorizedCountry}
                                 onChange={(e) => setFormData({...formData, authorizedCountry: e.target.value})}
                                 required

@@ -215,7 +215,7 @@ function HyrizonContent() {
 
             {/* Messages Loop */}
             {messages.map((msg, i) => (
-                <div key={i} className={`flex gap-4 md:gap-6 animate-in slide-in-from-bottom-4${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
+                <div key={i} className={`flex gap-4 md:gap-6 animate-in slide-in-from-bottom-4 ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
                     
                     {msg.role === 'ai' && (
                         <div className="w-10 h-10 rounded-full bg-white border border-[#dddddd] flex items-center justify-center flex-shrink-0 mt-1">
@@ -223,10 +223,10 @@ function HyrizonContent() {
                         </div>
                     )}
 
-                    <div className={`max-w-[90%] md:max-w-[80%] rounded p-5 md:p-6 text-sm md:text-base leading-relaxed${
+                    <div className={`max-w-[90%] md:max-w-[80%] rounded p-5 md:p-6 text-sm md:text-base leading-relaxed ${
                         msg.role === 'user' 
-                        ? 'text-black rounded-tr-none' 
-                        : 'bg-white border border-[#dddddd] text-[#333333] rounded-tl-none'
+                        ? ' text-black rounded-tr-none' 
+                        : ' bg-white border border-[#dddddd] text-[#333333] rounded-tl-none'
                     }`}>
                         {msg.role === 'ai' ? (
                             <>

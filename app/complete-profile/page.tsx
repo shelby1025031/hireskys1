@@ -493,7 +493,7 @@ export default function CompleteProfile() {
                 </div>
 
                 {/* 🚀 STEP 2: MAIN SKILL */}
-                <div className={`group mt-5${!selectedCategory ? 'opacity-50 pointer-events-none grayscale' : 'opacity-100'}`}>
+                <div className={`group mt-5 ${!selectedCategory ? 'opacity-50 pointer-events-none grayscale' : 'opacity-100'}`}>
                     <label className="text-xs font-bold text-[#555555] uppercase block mb-2 ml-1">
     Main Expertise <span className="text-red-500">*</span>
 </label>
@@ -515,7 +515,7 @@ export default function CompleteProfile() {
                 </div>
 
                 {/* 🚀 STEP 3: SECONDARY SKILLS */}
-                <div className={`mt-5${!selectedCategory ? 'opacity-50 pointer-events-none grayscale' : 'opacity-100'}`}>
+                <div className={`mt-5 ${!selectedCategory ? 'opacity-50 pointer-events-none grayscale' : 'opacity-100'}`}>
                     <label className="text-xs font-bold text-[#555555] uppercase block mb-2 ml-1">
     Top 5 Secondary Skills <span className="text-red-500">*</span>
 </label>
@@ -588,7 +588,7 @@ export default function CompleteProfile() {
 <button 
     type="button"
     onClick={() => setAlertPreference('none')} 
-    className={`flex-1 flex items-center justify-center gap-1.5 md:gap-2 py-3 rounded text-xs md:text-sm font-bold${alertPreference === 'none' ? 'bg-white text-[#0000cc] border border-[#dddddd]' : 'text-[#555555] hover:text-gray-700'}`}
+    className={`flex-1 flex items-center justify-center gap-1.5 md:gap-2 py-3 rounded text-xs md:text-sm font-bold ${alertPreference === 'none' ? 'bg-white text-[#0000cc] border border-[#dddddd]' : 'text-[#555555] hover:text-gray-700'}`}
 >
     <Mail size={16}/> Email Only
 </button>
@@ -667,10 +667,10 @@ export default function CompleteProfile() {
                             onClick={() => setIsCountryOpen(!isCountryOpen)}
                             className="w-full h-14 bg-white border-2 border-[#dddddd] text-left pl-12 pr-4 rounded flex items-center justify-between hover:border-gray-300 focus:border-[#0000cc]"
                         >
-                            <span className={`font-medium${formData.country ? 'text-black' : 'text-[#777777]'}`}>
+                            <span className={`font-medium ${formData.country ? 'text-black' : 'text-[#777777]'}`}>
                                 {formData.country || "Select Country"}
                             </span>
-                            <ChevronDown size={18} className={`text-[#777777]${isCountryOpen ? 'rotate-180' : ''}`} />
+                            <ChevronDown size={18} className={`text-[#777777] ${isCountryOpen ? 'rotate-180' : ''}`} />
                         </button>
 
                         <div className="absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none text-lg">
@@ -700,10 +700,10 @@ export default function CompleteProfile() {
                                                     setIsCountryOpen(false);
                                                     setCountrySearch(""); 
                                                 }}
-                                                className={`flex items-center gap-3 p-3 rounded cursor-pointer${
+                                                className={`flex items-center gap-3 p-3 rounded cursor-pointer ${
                                                     formData.country === c.name 
-                                                    ? 'bg-[#eef4fb] text-[#0000cc] font-bold' 
-                                                    : 'hover:bg-[#eef4fb] text-[#333333]'
+                                                    ? ' bg-[#eef4fb] text-[#0000cc] font-bold' 
+                                                    : ' hover:bg-[#eef4fb] text-[#333333]'
                                                 }`}
                                             >
                                                 <span className="text-xl">{c.flag}</span>

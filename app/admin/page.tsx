@@ -209,20 +209,20 @@ export default function AdminDashboard() {
             <div className="flex bg-white p-1 rounded border border-[#dddddd]">
                 <button 
                     onClick={() => setActiveTab('pending')}
-                    className={`flex items-center gap-2 px-6 py-2 rounded-lg font-bold text-sm${
+                    className={`flex items-center gap-2 px-6 py-2 rounded-lg font-bold text-sm ${
                         activeTab === 'pending' 
-                        ? 'bg-[#eef4fb] text-[#0000cc]' 
-                        : 'text-[#555555] hover:bg-[#eef4fb]'
+                        ? ' bg-[#eef4fb] text-[#0000cc]' 
+                        : ' text-[#555555] hover:bg-[#eef4fb]'
                     }`}
                 >
                     <Layers size={16}/> Pending
                 </button>
                 <button 
                     onClick={() => setActiveTab('active')}
-                    className={`flex items-center gap-2 px-6 py-2 rounded-lg font-bold text-sm${
+                    className={`flex items-center gap-2 px-6 py-2 rounded-lg font-bold text-sm ${
                         activeTab === 'active' 
-                        ? 'bg-[#eef4fb] text-[#008000]' 
-                        : 'text-[#555555] hover:bg-[#eef4fb]'
+                        ? ' bg-[#eef4fb] text-[#008000]' 
+                        : ' text-[#555555] hover:bg-[#eef4fb]'
                     }`}
                 >
                     <Activity size={16}/> Active / Live
@@ -244,7 +244,7 @@ export default function AdminDashboard() {
                         
                         <div className="flex-1 space-y-2">
                             <div className="flex items-center gap-2">
-                                <span className={`text-xs font-bold uppercase px-2 py-1 rounded${
+                                <span className={`text-xs font-bold uppercase px-2 py-1 rounded ${
                                     job.approved ? 'bg-[#eef4fb] text-[#008000]' : 'bg-[#eef4fb] text-[#333333]'
                                 }`}>
                                     {job.approved ? 'Live' : 'Pending'}

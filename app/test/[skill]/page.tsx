@@ -394,20 +394,20 @@ function LevelCard({ title, desc, scoreReq, targetScore, currentScore, onClick, 
     const bgClass = isLocked ? 'bg-white' : isCompleted ? 'bg-[#eef4fb]' : 'bg-white';
 
     return (
-        <button onClick={onClick} disabled={isLocked || isCompleted} className={`relative p-8 rounded border-2${borderClass} ${bgClass} ${!isLocked && !isCompleted ? theme.glow : ''}text-left disabled:hover:scale-100 disabled:cursor-not-allowed group h-full flex flex-col`}>
+        <button onClick={onClick} disabled={isLocked || isCompleted} className={`relative p-8 rounded border-2 ${borderClass} ${bgClass} ${!isLocked && !isCompleted ? theme.glow : ''} text-left disabled:hover:scale-100 disabled:cursor-not-allowed group h-full flex flex-col`}>
             <div className="flex justify-between items-start mb-6">
                 <div className={`p-4 rounded border border-[#dddddd] ${isLocked ? 'bg-[#eef4fb] text-[#555555]' : isCompleted ? 'bg-green-500 text-white' : `${theme.bg} text-white`}`}>
                     {isCompleted ? <CheckCircle size={28}/> : icon}
                 </div>
                 {isLocked && <Lock className="text-[#777777]" size={24} />}
             </div>
-            <h3 className={`text-2xl font-bold mb-2${isLocked ? 'text-[#777777]' : 'text-black'}`}>{title}</h3>
+            <h3 className={`text-2xl font-bold mb-2 ${isLocked ? 'text-[#777777]' : 'text-black'}`}>{title}</h3>
             <p className="text-base text-[#555555] mb-8 flex-1 leading-relaxed">{desc}</p>
             <div className="mt-auto pt-6 border-t border-[#dddddd] flex items-center justify-between w-full">
-                <span className={`text-xs font-bold uppercase tracking-widest${isCompleted ? 'text-[#008000]' : 'text-[#777777]'}`}>
+                <span className={`text-xs font-bold uppercase tracking-widest ${isCompleted ? 'text-[#008000]' : 'text-[#777777]'}`}>
                     {isCompleted ? 'COMPLETED' : isLocked ? 'LOCKED' : 'AVAILABLE'}
                 </span>
-                {!isLocked && !isCompleted && <ArrowRight size={20} className={`${theme.text}group-hover:translate-x-2`} />}
+                {!isLocked && !isCompleted && <ArrowRight size={20} className={`${theme.text} group-hover:translate-x-2`} />}
             </div>
         </button>
     );

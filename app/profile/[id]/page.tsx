@@ -238,10 +238,10 @@ export default function PublicProfile({ params }: { params: Promise<{ id: string
                         <button 
                             key={tab}
                             onClick={() => setActiveTab(tab as any)}
-                            className={`px-6 py-4 font-bold capitalize text-sm md:text-base border-b-2 whitespace-nowrap${
+                            className={`px-6 py-4 font-bold capitalize text-sm md:text-base border-b-2 whitespace-nowrap ${
                                 activeTab === tab 
-                                ? 'border-[#999999] text-[#0000cc]' 
-                                : 'border-transparent text-[#555555] hover:text-slate-800'
+                                ? ' border-[#999999] text-[#0000cc]' 
+                                : ' border-transparent text-[#555555] hover:text-slate-800'
                             }`}
                         >
                             {tab}

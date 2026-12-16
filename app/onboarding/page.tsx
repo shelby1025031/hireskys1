@@ -216,11 +216,11 @@ export default function OnboardingPage() {
             ].map((step) => (
               <div key={step.id} className="flex flex-col items-center gap-3 relative group cursor-default">
                 <div
-                    className={`w-10 h-10 md:w-12 md:h-12 rounded-full flex items-center justify-center font-bold border-4 z-10 text-sm md:text-base relative${(step.completed || step.id === 1) 
-                        ? 'border-green-500 bg-green-500 text-white' 
+                    className={`w-10 h-10 md:w-12 md:h-12 rounded-full flex items-center justify-center font-bold border-4 z-10 text-sm md:text-base relative ${(step.completed || step.id === 1) 
+                        ? ' border-green-500 bg-green-500 text-white' 
                         : currentStep === step.id 
-                          ? 'border-[#999999] bg-[#5cb85c] scale-[1.15] text-white'
-                          : 'bg-white border-[#dddddd] text-[#777777]'
+                          ? ' border-[#999999] bg-[#5cb85c] scale-[1.15] text-white'
+                          : ' bg-white border-[#dddddd] text-[#777777]'
                     }`}
                 >
                   {(step.completed || step.id === 1) ? <Check size={20} strokeWidth={3} /> : step.id}
@@ -230,7 +230,7 @@ export default function OnboardingPage() {
                   )}
                 </div>
 
-                <span className={`text-[10px] md:text-xs font-bold tracking-wider uppercase${currentStep >= step.id ? 'text-[#0000cc]' : 'text-[#777777]'}`}>
+                <span className={`text-[10px] md:text-xs font-bold tracking-wider uppercase ${currentStep >= step.id ? 'text-[#0000cc]' : 'text-[#777777]'}`}>
                   {step.label}
                 </span>
               </div>

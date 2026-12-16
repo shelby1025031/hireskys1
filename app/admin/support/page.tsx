@@ -164,7 +164,7 @@ export default function AdminSupportPanel() {
                   <button 
                     key={room.id}
                     onClick={() => handleSelectRoom(room)}
-                    className={`w-full text-left p-4 flex items-center gap-3${selectedRoom?.id === room.id ? 'bg-[#eef4fb] border-l-4 border-[#999999]' : 'hover:bg-[#eef4fb] border-l-4 border-transparent'}`}
+                    className={`w-full text-left p-4 flex items-center gap-3 ${selectedRoom?.id === room.id ? 'bg-[#eef4fb] border-l-4 border-[#999999]' : 'hover:bg-[#eef4fb] border-l-4 border-transparent'}`}
                   >
                     <div className="w-10 h-10 rounded-full bg-[#eef4fb] flex items-center justify-center text-[#555555] shrink-0">
                       <User size={18} />
@@ -215,11 +215,11 @@ export default function AdminSupportPanel() {
                     const isAdmin = msg.sender_id === adminId; // Agar tumne bheja hai
 
                     return (
-                      <div key={index} className={`flex flex-col${isAdmin ? 'items-end' : 'items-start'}`}>
-                        <div className={`max-w-[70%] p-4 rounded text-sm${
+                      <div key={index} className={`flex flex-col ${isAdmin ? 'items-end' : 'items-start'}`}>
+                        <div className={`max-w-[70%] p-4 rounded text-sm ${
                           isAdmin 
-                            ? 'bg-[#5cb85c] text-white rounded-tr-sm' 
-                            : 'bg-white border border-[#dddddd] text-black rounded-tl-sm'
+                            ? ' bg-[#5cb85c] text-white rounded-tr-sm' 
+                            : ' bg-white border border-[#dddddd] text-black rounded-tl-sm'
                         }`}>
                           {msg.content}
                         </div>

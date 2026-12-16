@@ -425,10 +425,10 @@ const formatLocation = (loc: string) => {
                     key={catName} 
                     type="button"
                     disabled={true}
-                    className={`relative flex flex-col items-center justify-center p-5 rounded border-2 cursor-not-allowed${
+                    className={`relative flex flex-col items-center justify-center p-5 rounded border-2 cursor-not-allowed ${
                       isSelected 
-                      ? 'bg-[#eef4fb] border-[#999999]' 
-                      : 'bg-white border-[#dddddd]'
+                      ? ' bg-[#eef4fb] border-[#999999]' 
+                      : ' bg-white border-[#dddddd]'
                     }`}
                   >
                     {isSelected && (
@@ -436,8 +436,8 @@ const formatLocation = (loc: string) => {
                         <CheckCircle size={16} strokeWidth={3} />
                       </div>
                     )}
-                    <Icon size={28} className={`mb-3${isSelected ? 'text-[#0000cc]' : 'text-[#777777]'}`}/>
-                    <span className={`text-sm font-bold text-center${isSelected ? 'text-indigo-900' : 'text-[#555555]'}`}>
+                    <Icon size={28} className={`mb-3 ${isSelected ? 'text-[#0000cc]' : 'text-[#777777]'}`}/>
+                    <span className={`text-sm font-bold text-center ${isSelected ? 'text-indigo-900' : 'text-[#555555]'}`}>
                       {catName}
                     </span>
                   </button>

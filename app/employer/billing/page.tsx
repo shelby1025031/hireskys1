@@ -464,7 +464,7 @@ export default function BillingPage() {
           <div className="bg-white rounded p-8 max-w-sm w-full border border-[#dddddd] transform animate-in zoom-in-95 flex flex-col items-center text-center">
             
             {/* Icon based on Success or Error */}
-            <div className={`w-16 h-16 rounded-full flex items-center justify-center mb-6${popup.type === 'success' ? 'bg-[#eef4fb] text-[#008000]' : 'bg-[#eef4fb] text-red-500'}`}>
+            <div className={`w-16 h-16 rounded-full flex items-center justify-center mb-6 ${popup.type === 'success' ? 'bg-[#eef4fb] text-[#008000]' : 'bg-[#eef4fb] text-red-500'}`}>
               {popup.type === 'success' ? <CheckCircle2 size={32} /> : <X size={32} />}
             </div>
             
@@ -478,7 +478,7 @@ export default function BillingPage() {
             
             <button 
               onClick={() => setPopup({ ...popup, show: false })}
-              className={`w-full py-3.5 rounded font-bold text-black${popup.type === 'success' ? 'bg-emerald-500 hover:bg-emerald-600' : 'bg-white hover:bg-slate-900'}`}
+              className={`w-full py-3.5 rounded font-bold text-black ${popup.type === 'success' ? 'bg-emerald-500 hover:bg-emerald-600' : 'bg-white hover:bg-slate-900'}`}
             >
               Continue
             </button>

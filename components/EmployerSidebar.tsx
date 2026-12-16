@@ -37,11 +37,11 @@ export default function EmployerSidebar() {
 
   return (
     <aside 
-      className={`${isCollapsed ? 'w-20' : 'w-64'}bg-white border-r border-[#dddddd] hidden md:flex flex-col h-[calc(100vh-64px)] sticky top-16 z-10`}
+      className={`${isCollapsed ? 'w-20' : 'w-64'} bg-white border-r border-[#dddddd] hidden md:flex flex-col h-[calc(100vh-64px)] sticky top-16 z-10`}
     >
       
       {/* 🟢 TOGGLE BUTTON */}
-      <div className={`flex items-center${isCollapsed ? 'justify-center' : 'justify-end'}p-4 pb-2`}>
+      <div className={`flex items-center ${isCollapsed ? 'justify-center' : 'justify-end'} p-4 pb-2`}>
         <button 
           onClick={() => setIsCollapsed(!isCollapsed)}
           className="p-1.5 rounded-lg bg-white text-[#777777] hover:text-[#0000cc] border border-[#dddddd]"
@@ -52,7 +52,7 @@ export default function EmployerSidebar() {
       </div>
 
       {/* Navigation Links */}
-      <nav className={`flex-1${isCollapsed ? 'px-3' : 'px-4'}py-4 space-y-2 overflow-y-auto custom-scrollbar`}>
+      <nav className={`flex-1 ${isCollapsed ? 'px-3' : 'px-4'} py-4 space-y-2 overflow-y-auto custom-scrollbar`}>
         
         {!isCollapsed && (
           <div className="text-[10px] font-bold text-[#777777] uppercase tracking-widest mb-4 px-2">Overview</div>
@@ -67,17 +67,17 @@ export default function EmployerSidebar() {
               key={link.name}
               href={link.href} 
               title={isCollapsed ? link.name : ""} 
-              className={`flex items-center${isCollapsed ? 'justify-center p-3' : 'gap-3 px-3 py-3'}rounded font-bold relative overflow-hidden group${
+              className={`flex items-center ${isCollapsed ? 'justify-center p-3' : 'gap-3 px-3 py-3'} rounded font-bold relative overflow-hidden group ${
                 isActive 
-                ? 'text-[#0000cc] bg-[#eef4fb]' 
-                : 'text-[#555555] hover:text-[#0000cc] hover:bg-[#eef4fb]'
+                ? ' text-[#0000cc] bg-[#eef4fb]' 
+                : ' text-[#555555] hover:text-[#0000cc] hover:bg-[#eef4fb]'
               }`}
             >
               {isActive && (
                 <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#5cb85c] rounded-r-full"></div>
               )}
               
-              <Icon size={20} className={`shrink-0${isActive ? 'text-[#0000cc]' : ''}`} /> 
+              <Icon size={20} className={`shrink-0 ${isActive ? 'text-[#0000cc]' : ''}`} /> 
               
               {!isCollapsed && (
                 <span className="truncate whitespace-nowrap">{link.name}</span>
@@ -88,14 +88,14 @@ export default function EmployerSidebar() {
       </nav>
 
       {/* Bottom Actions */}
-      <div className={`p-4 border-t border-[#dddddd] space-y-2 bg-slate-50/50 mt-auto flex flex-col${isCollapsed ? 'items-center' : ''}`}>
+      <div className={`p-4 border-t border-[#dddddd] space-y-2 bg-slate-50/50 mt-auto flex flex-col ${isCollapsed ? 'items-center' : ''}`}>
         <Link 
           href="/employer/settings" 
           title={isCollapsed ? "Settings" : ""}
-          className={`flex items-center${isCollapsed ? 'justify-center p-3' : 'gap-3 px-3 py-3'}w-full rounded font-bold relative${
+          className={`flex items-center ${isCollapsed ? 'justify-center p-3' : 'gap-3 px-3 py-3'} w-full rounded font-bold relative ${
             pathname.startsWith('/employer/settings') 
-            ? 'text-[#0000cc] bg-[#eef4fb]' 
-            : 'text-[#555555] hover:bg-white border border-transparent hover:border-slate-200'
+            ? ' text-[#0000cc] bg-[#eef4fb]' 
+            : ' text-[#555555] hover:bg-white border border-transparent hover:border-slate-200'
           }`}
         >
           {pathname.startsWith('/employer/settings') && (
@@ -109,7 +109,7 @@ export default function EmployerSidebar() {
         <button 
           onClick={handleLogout}
           title={isCollapsed ? "Log out" : ""}
-          className={`flex items-center${isCollapsed ? 'justify-center p-3' : 'gap-3 px-3 py-3'}w-full rounded text-[#333333] hover:bg-rose-50 font-bold`}
+          className={`flex items-center ${isCollapsed ? 'justify-center p-3' : 'gap-3 px-3 py-3'} w-full rounded text-[#333333] hover:bg-rose-50 font-bold`}
         >
           <LogOut size={20} className="shrink-0" /> 
           {!isCollapsed && <span>Log out</span>}

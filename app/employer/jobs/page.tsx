@@ -190,7 +190,7 @@ const handleDeleteJob = async (jobId: string) => {
                           disabled={updatingId === job.id}
                           value={job.job_status || 'Active'} 
                           onChange={(e) => handleStatusChange(job.id, e.target.value)}
-                          className={`appearance-none outline-none pl-3 pr-8 py-1.5 rounded-full text-xs font-bold border cursor-pointer${
+                          className={`appearance-none outline-none pl-3 pr-8 py-1.5 rounded-full text-xs font-bold border cursor-pointer ${
                             updatingId === job.id ? 'opacity-50 cursor-wait' : ''
                           } ${
                             (job.job_status || 'Active') === 'Active' ? 'bg-[#eef4fb] text-[#008000] border-emerald-200' : 

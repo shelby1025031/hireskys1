@@ -631,10 +631,10 @@ const formatLocation = (loc: string) => {
                     key={catName} 
                     type="button"
                     onClick={() => setFormData({...formData, category: catName, tags: []})}
-                    className={`relative flex flex-col items-center justify-center p-5 rounded border-2 group overflow-hidden${
+                    className={`relative flex flex-col items-center justify-center p-5 rounded border-2 group overflow-hidden ${
                       isSelected 
-                      ? 'bg-[#eef4fb] border-[#999999] transform -translate-y-1' 
-                      : 'bg-white border-[#dddddd]'
+                      ? ' bg-[#eef4fb] border-[#999999] transform -translate-y-1' 
+                      : ' bg-white border-[#dddddd]'
                     }`}
                   >
                     {/* Selected Checkmark Indicator */}
@@ -644,8 +644,8 @@ const formatLocation = (loc: string) => {
                       </div>
                     )}
                     
-                    <Icon size={28} className={`mb-3${isSelected ? 'text-[#0000cc]' : 'text-[#777777] group-hover:text-indigo-500'}`}/>
-                    <span className={`text-sm font-bold text-center${isSelected ? 'text-indigo-900' : 'text-[#555555]'}`}>
+                    <Icon size={28} className={`mb-3 ${isSelected ? 'text-[#0000cc]' : 'text-[#777777] group-hover:text-indigo-500'}`}/>
+                    <span className={`text-sm font-bold text-center ${isSelected ? 'text-indigo-900' : 'text-[#555555]'}`}>
                       {catName}
                     </span>
                   </button>
@@ -661,7 +661,7 @@ const formatLocation = (loc: string) => {
                     Select Core Skills
                   </label>
                   {/* Smart Counter */}
-                  <span className={`text-xs font-bold px-3 py-1 rounded-full${formData.tags.length === 3 ? 'bg-[#eef4fb] text-[#008000]' : 'bg-[#eef4fb] text-[#555555]'}`}>
+                  <span className={`text-xs font-bold px-3 py-1 rounded-full ${formData.tags.length === 3 ? 'bg-[#eef4fb] text-[#008000]' : 'bg-[#eef4fb] text-[#555555]'}`}>
                     {formData.tags.length} / 3 Selected
                   </span>
                 </div>
@@ -678,10 +678,10 @@ const formatLocation = (loc: string) => {
                         type="button" 
                         onClick={() => toggleTag(tag)}
                         disabled={isDisabled}
-                        className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold border-2${
+                        className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold border-2 ${
                           isSelected 
-                            ? 'bg-[#5cb85c] border-[#999999] text-white scale-[1.02]' 
-                            : 'bg-white border-[#dddddd] text-[#555555]'
+                            ? ' bg-[#5cb85c] border-[#999999] text-white scale-[1.02]' 
+                            : ' bg-white border-[#dddddd] text-[#555555]'
                         } ${isDisabled ? 'opacity-40 cursor-not-allowed hover:border-slate-200' : ''}`}
                       >
                         {tag} 
@@ -784,7 +784,7 @@ const formatLocation = (loc: string) => {
             <button 
               type="submit" 
               disabled={loading}
-              className={`px-8 py-4 text-black text-lg font-bold rounded flex items-center justify-center gap-3 disabled:opacity-70 w-full sm:w-auto${
+              className={`px-8 py-4 text-black text-lg font-bold rounded flex items-center justify-center gap-3 disabled:opacity-70 w-full sm:w-auto ${
                 isUrgentCheckbox ? 'bg-[#f0ad4e] hover:bg-[#ec971f]' : 'bg-[#5cb85c] hover:bg-[#4cae4c]'
               }`}
             >

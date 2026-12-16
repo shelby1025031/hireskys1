@@ -591,7 +591,7 @@ const getCountryCode = (countryName: string) => {
           <button 
             key={star} 
             onClick={() => onChange(star)}
-            className={`p-1 focus:outline-none${value >= star ? 'text-amber-400' : 'text-black'}`}
+            className={`p-1 focus:outline-none ${value >= star ? 'text-amber-400' : 'text-black'}`}
           >
             <Star size={18} fill={value >= star ? 'currentColor' : 'none'} strokeWidth={value >= star ? 0 : 2} />
           </button>
@@ -702,13 +702,13 @@ const getCountryCode = (countryName: string) => {
           <div className="hidden md:flex items-center bg-white p-1 rounded border border-[#dddddd]">
             <button 
               onClick={() => setViewMode('kanban')}
-              className={`p-2 rounded-lg flex items-center gap-2 text-sm font-bold${viewMode === 'kanban' ? 'bg-white text-[#0000cc]' : 'text-[#555555] hover:text-slate-700'}`}
+              className={`p-2 rounded-lg flex items-center gap-2 text-sm font-bold ${viewMode === 'kanban' ? 'bg-white text-[#0000cc]' : 'text-[#555555] hover:text-slate-700'}`}
             >
               <LayoutGrid size={16} /> Board
             </button>
             <button 
               onClick={() => setViewMode('list')}
-              className={`p-2 rounded-lg flex items-center gap-2 text-sm font-bold${viewMode === 'list' ? 'bg-white text-[#0000cc]' : 'text-[#555555] hover:text-slate-700'}`}
+              className={`p-2 rounded-lg flex items-center gap-2 text-sm font-bold ${viewMode === 'list' ? 'bg-white text-[#0000cc]' : 'text-[#555555] hover:text-slate-700'}`}
             >
               <List size={16} /> List
             </button>
@@ -818,9 +818,9 @@ const getCountryCode = (countryName: string) => {
                 }}
               >
                 {/* 🟢 VIP UI: Kanban Column Header with colored border-top */}
-                <div className={`flex items-center justify-between p-3 md:p-4 rounded-t-2xl rounded-b-xl border-t-[4px]${column.color}bg-white border-x border-b border-[#dddddd]`}>
+                <div className={`flex items-center justify-between p-3 md:p-4 rounded-t-2xl rounded-b-xl border-t-[4px] ${column.color} bg-white border-x border-b border-[#dddddd]`}>
                   <h3 className="font-bold text-black">{column.title}</h3>
-                  <span className={`text-[10px] font-bold px-2.5 py-1 rounded-full${column.bg}`}>
+                  <span className={`text-[10px] font-bold px-2.5 py-1 rounded-full ${column.bg}`}>
                     {columnCount(column)}
                     
                   </span>
@@ -893,7 +893,7 @@ const getCountryCode = (countryName: string) => {
                             <div className="flex flex-col items-end">
                               <span className="text-[10px] font-bold text-[#777777] mb-0.5 uppercase tracking-wider">AI Match</span>
                               {hasScalePlan ? (
-                                <span className={`text-xs font-bold px-1.5 py-0.5 rounded flex items-center gap-1${
+                                <span className={`text-xs font-bold px-1.5 py-0.5 rounded flex items-center gap-1 ${
                                   candidate.ai_match_score >= 90 ? 'bg-[#eef4fb] text-[#008000]' :
                                   candidate.ai_match_score >= 70 ? 'bg-[#eef4fb] text-[#0000cc]' :
                                   'bg-[#eef4fb] text-[#333333]'
@@ -1117,7 +1117,7 @@ const getCountryCode = (countryName: string) => {
                         </td>
                         <td className="p-4">
                           {hasScalePlan ? (
-                            <span className={`text-[11px] font-bold px-2 py-1 rounded-md${candidate.ai_match_score >= 70 ? 'bg-[#eef4fb] text-[#008000]' : 'bg-[#eef4fb] text-[#333333]'}`}>
+                            <span className={`text-[11px] font-bold px-2 py-1 rounded-md ${candidate.ai_match_score >= 70 ? 'bg-[#eef4fb] text-[#008000]' : 'bg-[#eef4fb] text-[#333333]'}`}>
                               {candidate.ai_match_score || 0}%
                             </span>
                           ) : (
@@ -1191,10 +1191,10 @@ const getCountryCode = (countryName: string) => {
               <div className="flex items-center gap-2">
               <button 
                     onClick={() => toggleTalentPool(selectedCandidate.id, selectedCandidate.is_pooled)}
-                    className={`flex items-center gap-2 px-4 py-2 text-sm font-bold rounded border${
+                    className={`flex items-center gap-2 px-4 py-2 text-sm font-bold rounded border ${
                       selectedCandidate.is_pooled 
-                      ? 'bg-[#eef4fb] text-[#333333] border-fuchsia-200 hover:bg-fuchsia-100' 
-                      : 'bg-white text-[#555555] hover:text-fuchsia-600 border-[#dddddd] hover:border-fuchsia-200'
+                      ? ' bg-[#eef4fb] text-[#333333] border-fuchsia-200 hover:bg-fuchsia-100' 
+                      : ' bg-white text-[#555555] hover:text-fuchsia-600 border-[#dddddd] hover:border-fuchsia-200'
                     }`}
                   >
                     <Bookmark size={16} fill={selectedCandidate.is_pooled ? 'currentColor' : 'none'} />
@@ -1567,7 +1567,7 @@ const getCountryCode = (countryName: string) => {
 {/* 🟢 Custom Notification Popup (Toast) */}
       {notification && (
         <div className="fixed top-6 right-6 z-[100] animate-in slide-in-from-top-5 fade-in">
-          <div className={`flex items-center gap-3 px-5 py-4 rounded border${
+          <div className={`flex items-center gap-3 px-5 py-4 rounded border ${
             notification.type === 'success' ? 'bg-[#eef4fb] border-emerald-200 text-emerald-800' :
             notification.type === 'warning' ? 'bg-[#eef4fb] border-amber-200 text-amber-800' :
             'bg-[#eef4fb] border-rose-200 text-rose-800'

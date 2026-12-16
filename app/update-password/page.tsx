@@ -39,7 +39,7 @@ export default function UpdatePassword() {
                     <input type="password" placeholder="New Password" required minLength={6} className="border border-[#999999] rounded bg-white text-black py-2 px-3 pl-12 w-full" value={password} onChange={(e) => setPassword(e.target.value)}/>
                 </div>
 
-                {msg && <div className={`p-3 rounded-lg text-sm font-medium${msg.includes('Success') ? 'bg-[#eef4fb] text-[#008000]' : 'bg-[#eef4fb] text-red-600'}`}>{msg}</div>}
+                {msg && <div className={`p-3 rounded-lg text-sm font-medium ${msg.includes('Success') ? 'bg-[#eef4fb] text-[#008000]' : 'bg-[#eef4fb] text-red-600'}`}>{msg}</div>}
 
                 <button disabled={loading} className="hs-btn-green w-full flex items-center justify-center gap-2">
                     {loading ? <Loader2 className="animate-spin" /> : 'Update Password'}

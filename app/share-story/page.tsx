@@ -151,8 +151,8 @@ export default function ShareStory() {
                                 size={32} 
                                 className={`
                                     ${(hoverRating || rating) >= star 
-                                        ? 'fill-yellow-400 text-yellow-400' 
-                                        : 'text-[#777777]'}`} 
+                                        ? ' fill-yellow-400 text-yellow-400' 
+                                        : ' text-[#777777]'}`} 
                             />
                         </button>
                     ))}

@@ -112,10 +112,10 @@ export default function EmployerNavbar() {
                   key={link.name}
                   href={link.href} 
                   onClick={() => setIsOpen(false)} 
-                  className={`flex items-center gap-3 px-3 py-3 rounded font-medium${
+                  className={`flex items-center gap-3 px-3 py-3 rounded font-medium ${
                     pathname === link.href 
-                    ? 'bg-[#eef4fb] text-[#0000cc]' 
-                    : 'text-[#555555] hover:bg-[#eef4fb]'
+                    ? ' bg-[#eef4fb] text-[#0000cc]' 
+                    : ' text-[#555555] hover:bg-[#eef4fb]'
                   }`}
                 >
                     {link.icon} {link.name}

@@ -31,10 +31,10 @@ export default function ToolsGridClient({ tools, categories, activeCategory }: T
             <Link
               key={category}
               href={href}
-              className={`px-5 py-2 rounded-full text-sm font-medium${
+              className={`px-5 py-2 rounded-full text-sm font-medium ${
                 isActive
-                  ? 'bg-[#5cb85c] text-white border border-[#5cb85c]'
-                  : 'bg-white text-[#555555] border border-[#dddddd] hover:bg-[#eef4fb]'
+                  ? ' bg-[#5cb85c] text-white border border-[#5cb85c]'
+                  : ' bg-white text-[#555555] border border-[#dddddd] hover:bg-[#eef4fb]'
               }`}
             >
               {category}

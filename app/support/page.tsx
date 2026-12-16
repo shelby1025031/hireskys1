@@ -216,10 +216,10 @@ export default function SupportPage() {
                       {FAQS.map((faq, index) => (
                           <div 
                             key={index} 
-                            className={`rounded border overflow-hidden${
+                            className={`rounded border overflow-hidden ${
                                 openFaq === index 
-                                ? 'bg-white border-[#999999]' 
-                                : 'bg-white border-[#dddddd] hover:border-slate-300'
+                                ? ' bg-white border-[#999999]' 
+                                : ' bg-white border-[#dddddd] hover:border-slate-300'
                             }`}
                           >
                               <button 
@@ -231,7 +231,7 @@ export default function SupportPage() {
                               </button>
                               
                               <div 
-                                className={`px-5 text-[#555555] text-sm leading-relaxed overflow-hidden${
+                                className={`px-5 text-[#555555] text-sm leading-relaxed overflow-hidden ${
                                     openFaq === index ? 'max-h-40 pb-5 opacity-100' : 'max-h-0 opacity-0'
                                 }`}
                               >

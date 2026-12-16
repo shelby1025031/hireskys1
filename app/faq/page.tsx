@@ -141,10 +141,10 @@ export default function FAQPage() {
                   <button
                     key={cat}
                     onClick={() => { setActiveTab(cat); setOpenIndex(null); }}
-                    className={`px-5 py-2.5 rounded-full text-sm font-bold border${
+                    className={`px-5 py-2.5 rounded-full text-sm font-bold border ${
                         activeTab === cat 
-                        ? 'bg-[#5cb85c] text-white border-[#999999]' 
-                        : 'bg-white text-[#555555] border-[#dddddd]'
+                        ? ' bg-[#5cb85c] text-white border-[#999999]' 
+                        : ' bg-white text-[#555555] border-[#dddddd]'
                     }`}
                   >
                       {cat}
@@ -158,10 +158,10 @@ export default function FAQPage() {
                   filteredData.map((item, index) => (
                       <div 
                         key={index} 
-                        className={`bg-white rounded border overflow-hidden${
+                        className={`bg-white rounded border overflow-hidden ${
                             openIndex === index 
-                            ? 'border-[#999999]' 
-                            : 'border-[#dddddd] hover:border-slate-300'
+                            ? ' border-[#999999]' 
+                            : ' border-[#dddddd] hover:border-slate-300'
                         }`}
                       >
                           <button 
@@ -170,7 +170,7 @@ export default function FAQPage() {
                           >
                               <div className="flex items-center gap-4">
                                   {/* Dynamic Icon based on Category */}
-                                  <div className={`p-2 rounded-lg shrink-0${openIndex === index ? 'bg-[#eef4fb] text-[#0000cc]' : 'bg-white text-[#555555]'}`}>
+                                  <div className={`p-2 rounded-lg shrink-0 ${openIndex === index ? 'bg-[#eef4fb] text-[#0000cc]' : 'bg-white text-[#555555]'}`}>
                                       {item.category === 'Verification' ? <ShieldCheck size={20}/> :
                                        item.category === 'Job Alerts' ? <Zap size={20}/> :
                                        item.category === 'Payments' ? <DollarSign size={20}/> :
@@ -183,7 +183,7 @@ export default function FAQPage() {
                           </button>
                           
                           <div 
-                            className={`px-6 md:pl-[5.5rem] text-[#555555] leading-relaxed overflow-hidden${
+                            className={`px-6 md:pl-[5.5rem] text-[#555555] leading-relaxed overflow-hidden ${
                                 openIndex === index ? 'max-h-60 pb-6 opacity-100' : 'max-h-0 opacity-0'
                             }`}
                           >

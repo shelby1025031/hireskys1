@@ -95,10 +95,10 @@ export default function McpPage() {
       {/* TOAST NOTIFICATION */}
       {toast && (
         <div className="fixed top-24 left-1/2 -translate-x-1/2 z-[100] animate-in fade-in slide-in-from-top-4">
-          <div className={`flex items-center gap-3 px-5 py-4 rounded border max-w-sm${
+          <div className={`flex items-center gap-3 px-5 py-4 rounded border max-w-sm ${
             toast.type === 'success'
-              ? 'bg-[#eef4fb] border-emerald-200 text-emerald-800'
-              : 'bg-white border-[#dddddd] text-black'
+              ? ' bg-[#eef4fb] border-emerald-200 text-emerald-800'
+              : ' bg-white border-[#dddddd] text-black'
           }`}>
             {toast.type === 'success' ? (
               <CheckCircle size={20} className="text-[#008000] flex-shrink-0" />
@@ -248,22 +248,22 @@ export default function McpPage() {
             <p className="text-[#555555] text-lg">Your free key includes 10 searches per day. Upgrade to remove limits.</p>
           </div>
           
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 hs-wrap">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 hs-wrap pt-4">
             {plans.map((plan) => (
               <div 
                 key={plan.name} 
-                className={`bg-white p-8 rounded border relative flex flex-col${
+                className={`bg-white p-8 rounded border relative flex flex-col ${
                   plan.popular 
-                    ? 'border-[#999999] scale-100 md:scale-105 z-10' 
-                    : 'border-[#dddddd] hover:border-slate-300'
+                    ? ' border-[#999999] scale-100 md:scale-105 z-10' 
+                    : ' border-[#dddddd] hover:border-slate-300'
                 }`}
               >
                 {plan.badge && (
-                  <span className="absolute -top-4 left-1/2 -translate-x-1/2 text-black text-xs font-bold px-4 py-1.5 rounded-full whitespace-nowrap">
+                  <span className="absolute -top-4 left-1/2 -translate-x-1/2 bg-white border border-[#999999] text-black z-20 text-xs font-bold px-4 py-1.5 rounded-full whitespace-nowrap">
                     {plan.badge}
                   </span>
                 )}
-                <h3 className={`font-bold text-xl mb-2${plan.popular ? 'text-[#0000cc]' : ''}`}>{plan.name}</h3>
+                <h3 className={`font-bold text-xl mb-2 ${plan.popular ? 'text-[#0000cc]' : ''}`}>{plan.name}</h3>
                 <div className="flex items-end gap-1 mb-6">
                   <span className="text-2xl font-bold">{plan.price}</span>
                   <span className="text-[#555555] font-medium mb-1">{plan.period}</span>
@@ -284,10 +284,10 @@ export default function McpPage() {
                 <button
                   onClick={() => handleUpgradeClick(plan.gumroadUrl)}
                   disabled={loading}
-                  className={`w-full py-4 text-lg font-bold rounded disabled:opacity-60${
+                  className={`w-full py-4 text-lg font-bold rounded disabled:opacity-60 ${
                     plan.popular 
-                      ? 'bg-[#5cb85c] hover:bg-[#4cae4c] text-white' 
-                      : 'bg-white hover:bg-slate-200 text-black'
+                      ? ' bg-[#5cb85c] hover:bg-[#4cae4c] text-white' 
+                      : ' bg-white hover:bg-slate-200 text-black border border-[#999999]'
                   }`}
                 >
                   {loading ? "Please wait..." : "Upgrade to " + plan.name}

@@ -98,8 +98,8 @@ useEffect(() => {
               onClick={() => handleUpdate('experience_level', level.id)}
               className={`p-4 rounded-xl border-2 text-left transition-all flex flex-col gap-3 ${
                 data.experience_level === level.id
-                  ? 'border-indigo-600 bg-indigo-50 dark:bg-indigo-900/20'
-                  : 'border-slate-200 dark:border-slate-700 hover:border-indigo-300 dark:hover:border-indigo-700'
+                  ? ' border-indigo-600 bg-indigo-50 dark:bg-indigo-900/20'
+                  : ' border-slate-200 dark:border-slate-700 hover:border-indigo-300 dark:hover:border-indigo-700'
               }`}
             >
               <div className={`p-2 rounded-full w-fit ${data.experience_level === level.id ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-500'}`}>
@@ -159,8 +159,8 @@ useEffect(() => {
           disabled={!isFormValid}
           className={`flex items-center gap-2 px-8 py-3 rounded-xl font-bold transition-all ${
             isFormValid 
-              ? 'bg-indigo-600 hover:bg-indigo-700 text-white shadow-lg shadow-indigo-500/30 transform hover:-translate-y-1' 
-              : 'bg-slate-200 dark:bg-slate-800 text-slate-400 cursor-not-allowed'
+              ? ' bg-indigo-600 hover:bg-indigo-700 text-white shadow-lg shadow-indigo-500/30 transform hover:-translate-y-1' 
+              : ' bg-slate-200 dark:bg-slate-800 text-slate-400 cursor-not-allowed'
           }`}
         >
           Continue <ArrowRight size={20} />

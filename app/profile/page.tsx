@@ -36,11 +36,11 @@ const PremiumInput = ({
   disabled = false,
   className = ""
 }: any) => (
-  <div className={`group relative${className}`}>
+  <div className={`group relative ${className}`}>
     <label className="text-[11px] uppercase tracking-wider font-bold text-[#777777] mb-1.5 flex items-center gap-1.5 group-focus-within:text-indigo-500">
       {label}
     </label>
-    <div className={`relative flex items-center bg-white border border-[#dddddd] rounded group-focus-within:border-indigo-500 group-focus-within:ring-4 group-focus-within:ring-indigo-500/10 group-hover:border-slate-300${disabled ? 'opacity-60 cursor-not-allowed bg-white' : ''}
+    <div className={`relative flex items-center bg-white border border-[#dddddd] rounded group-focus-within:border-indigo-500 group-focus-within:ring-4 group-focus-within:ring-indigo-500/10 group-hover:border-slate-300 ${disabled ? 'opacity-60 cursor-not-allowed bg-white' : ''}
     `}>
       {Icon && (
         <div className="pl-3.5 text-[#777777] group-focus-within:text-indigo-500">
@@ -52,7 +52,7 @@ const PremiumInput = ({
         value={value} 
         onChange={onChange} 
         disabled={disabled}
-        className={`w-full bg-transparent p-3 text-sm font-medium text-black placeholder:text-[#777777] outline-none${!Icon ? 'pl-3.5' : 'pl-2.5'}
+        className={`w-full bg-transparent p-3 text-sm font-medium text-black placeholder:text-[#777777] outline-none ${!Icon ? 'pl-3.5' : 'pl-2.5'}
         `}
         placeholder={placeholder} 
       />
@@ -425,12 +425,12 @@ useEffect(() => {
 
                         {/* Status Toggle */}
                         <div className="bg-white p-1.5 rounded-full border border-[#dddddd] flex items-center gap-3 pr-4">
-                            <div className={`w-8 h-8 rounded-full flex items-center justify-center${formData.is_available ? 'bg-green-500 text-white' : 'bg-[#eef4fb] text-[#555555]'}
+                            <div className={`w-8 h-8 rounded-full flex items-center justify-center ${formData.is_available ? 'bg-green-500 text-white' : 'bg-[#eef4fb] text-[#555555]'}
                             `}>
                                 {formData.is_available ? <CheckCircle size={16} /> : <X size={16} />}
                             </div>
                             <label className="flex items-center cursor-pointer select-none">
-                                <span className={`text-xs font-bold uppercase tracking-wide mr-2${formData.is_available ? 'text-[#008000]' : 'text-[#777777]'}`}>
+                                <span className={`text-xs font-bold uppercase tracking-wide mr-2 ${formData.is_available ? 'text-[#008000]' : 'text-[#777777]'}`}>
                                     {formData.is_available ? 'Available' : 'Unavailable'}
                                 </span>
                                 <input 
@@ -596,9 +596,9 @@ useEffect(() => {
                                 <button 
                                     key={tab}
                                     onClick={() => setActiveTab(tab as any)}
-                                    className={`flex-1 px-6 py-3 rounded text-sm font-bold capitalize whitespace-nowrap flex items-center justify-center gap-2${isActive 
-                                            ? 'bg-[#5cb85c] text-white' 
-                                            : 'text-[#555555] hover:bg-[#eef4fb] hover:text-slate-900'
+                                    className={`flex-1 px-6 py-3 rounded text-sm font-bold capitalize whitespace-nowrap flex items-center justify-center gap-2 ${isActive 
+                                            ? ' bg-[#5cb85c] text-white' 
+                                            : ' text-[#555555] hover:bg-[#eef4fb] hover:text-slate-900'
                                         }
                                     `}
                                 >
@@ -630,7 +630,7 @@ useEffect(() => {
                                     placeholder="I am a passionate developer with 5+ years of experience in..." 
                                 />
                                 {/* 🛠️ FIX: Character Counter Logic */}
-                                <div className={`absolute bottom-4 right-4 text-xs font-medium px-2 py-1 rounded-md${formData.bio.length > 450 ? 'text-red-500 bg-[#eef4fb]' : 'text-[#777777] bg-white/50'}
+                                <div className={`absolute bottom-4 right-4 text-xs font-medium px-2 py-1 rounded-md ${formData.bio.length > 450 ? 'text-red-500 bg-[#eef4fb]' : 'text-[#777777] bg-white/50'}
                                 `}>
                                     {formData.bio.length} / 500
                                 </div>
@@ -764,9 +764,9 @@ useEffect(() => {
                                                 <button 
                                                     key={catName} 
                                                     onClick={() => setOpenCategory(isActive ? null : catName)}
-                                                    className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold border${isActive 
-                                                            ? 'bg-white text-black border-transparent transform scale-105' 
-                                                            : 'bg-white text-[#555555] border-[#dddddd] hover:text-[#0000cc]'
+                                                    className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold border ${isActive 
+                                                            ? ' bg-white text-black border-transparent transform scale-105' 
+                                                            : ' bg-white text-[#555555] border-[#dddddd] hover:text-[#0000cc]'
                                                         }
                                                     `}
                                                 >
@@ -798,9 +798,9 @@ useEffect(() => {
                                                         key={skill} 
                                                         onClick={() => toggleSkill(skill)}
                                                         disabled={isSelected}
-                                                        className={`px-4 py-2 text-sm rounded-lg border flex items-center gap-2 font-medium${isSelected
-                                                                ? 'bg-[#eef4fb] text-[#008000] border-green-200 cursor-default'
-                                                                : 'bg-white text-[#555555] border-[#dddddd] hover:text-[#0000cc]'
+                                                        className={`px-4 py-2 text-sm rounded-lg border flex items-center gap-2 font-medium ${isSelected
+                                                                ? ' bg-[#eef4fb] text-[#008000] border-green-200 cursor-default'
+                                                                : ' bg-white text-[#555555] border-[#dddddd] hover:text-[#0000cc]'
                                                             }
                                                         `}
                                                     >

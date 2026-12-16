@@ -197,10 +197,10 @@ export default function SalaryGuide() {
                   <button 
                     key={mode}
                     onClick={() => setViewMode(mode as any)}
-                    className={`px-6 py-2 rounded-full text-sm font-bold capitalize${
+                    className={`px-6 py-2 rounded-full text-sm font-bold capitalize ${
                         viewMode === mode 
-                        ? 'bg-[#5cb85c] text-white transform scale-105' 
-                        : 'bg-white text-[#555555] border border-[#dddddd] hover:bg-[#eef4fb]'
+                        ? ' bg-[#5cb85c] text-white transform scale-105' 
+                        : ' bg-white text-[#555555] border border-[#dddddd] hover:bg-[#eef4fb]'
                     }`}
                   >
                       {mode === 'yearly' ? 'Annual Salary' : mode === 'monthly' ? 'Monthly Pay' : 'Hourly Rate'}
@@ -296,7 +296,7 @@ export default function SalaryGuide() {
                     <div key={category} className="bg-white rounded border border-[#dddddd] overflow-hidden">
                         <div className="p-6 md:p-8 border-b border-[#dddddd] flex flex-col md:flex-row md:items-center gap-4 bg-slate-50/50">
                             <div className="flex items-center gap-4">
-                                <div className={`p-3 rounded${data.color}`}><Icon size={24} /></div>
+                                <div className={`p-3 rounded ${data.color}`}><Icon size={24} /></div>
                                 <h2 className="text-xl font-bold text-black">{category}</h2>
                             </div>
                             <div className="hidden md:flex ml-auto items-center gap-2 text-xs font-medium text-[#555555] bg-white px-3 py-1 rounded-full border border-[#dddddd]">
@@ -340,12 +340,12 @@ export default function SalaryGuide() {
 
                                         {/* Demand Badge */}
                                         <div className="col-span-2 flex items-center md:justify-end gap-2">
-                                            <span className={`text-xs font-bold px-2 py-1 rounded flex items-center gap-1${
+                                            <span className={`text-xs font-bold px-2 py-1 rounded flex items-center gap-1 ${
                                                 isExploding 
-                                                ? 'bg-[#eef4fb] text-[#333333] animate-pulse' 
+                                                ? ' bg-[#eef4fb] text-[#333333] animate-pulse' 
                                                 : isHigh 
-                                                    ? 'bg-[#eef4fb] text-[#008000]' 
-                                                    : 'bg-white text-[#555555]'
+                                                    ? ' bg-[#eef4fb] text-[#008000]' 
+                                                    : ' bg-white text-[#555555]'
                                             }`}>
                                                 {isExploding ? <Flame size={12} className="fill-current"/> : isHigh ? <TrendingUp size={12}/> : <CheckCircle size={12}/>} 
                                                 {role.demand}

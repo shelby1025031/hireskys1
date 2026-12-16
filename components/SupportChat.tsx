@@ -167,8 +167,8 @@ export default function SupportChat() {
                 <div key={index} className={`flex flex-col ${isMe ? 'items-end' : 'items-start'}`}>
                   <div className={`max-w-[85%] p-3 rounded-2xl text-sm shadow-sm ${
                       isMe 
-                        ? 'bg-indigo-600 text-white rounded-tr-sm' 
-                        : 'bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 text-slate-800 dark:text-slate-200 rounded-tl-sm'
+                        ? ' bg-indigo-600 text-white rounded-tr-sm' 
+                        : ' bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 text-slate-800 dark:text-slate-200 rounded-tl-sm'
                     }`}
                   >
                     {msg.content}
