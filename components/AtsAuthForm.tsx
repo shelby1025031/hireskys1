@@ -84,7 +84,7 @@ export default function AtsAuthForm({ mode }: { mode: 'login' | 'signup' }) {
     <div className="min-h-screen flex bg-white">
       {/* LEFT: FORM */}
       <div className="w-full lg:w-1/2 flex flex-col justify-center p-6 md:p-12 lg:p-24 relative pt-20 md:pt-12">
-        <a href="https://ats.hireskys.com/" className="absolute top-6 left-6 text-[#555555] hover:text-[#0000cc] flex items-center gap-2 font-medium text-xs md:text-sm z-10">
+        <a href="/ats" className="absolute top-6 left-6 text-[#555555] hover:text-[#0000cc] flex items-center gap-2 font-medium text-xs md:text-sm z-10">
           <ArrowLeft size={16} /> Back to ATS Home
         </a>
 

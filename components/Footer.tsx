@@ -110,7 +110,7 @@ export default function Footer() {
               <ul className="space-y-1">
                 <li><Link href="/post-job" className="hs-link">Post a Job</Link></li>
                 <li><Link href="/add-company" className="hs-link">Add Company</Link></li>
-                <li><Link href="https://ats.hireskys.com" className="hs-link">Free ATS</Link></li>
+                <li><Link href="/ats" className="hs-link">Free ATS</Link></li>
               </ul>
             </div>
           </div>

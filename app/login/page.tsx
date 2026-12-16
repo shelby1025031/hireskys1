@@ -90,7 +90,7 @@ export default function Login() {
             </p>
 
             <p className="mt-6 text-center text-sm text-[#555555] font-medium">
-                Hiring for your company? <a href="https://ats.hireskys.com/ats-login" className="text-[#0000cc] font-bold hover:underline">Employer ATS Login →</a>
+                Hiring for your company? <a href="/ats-login" className="text-[#0000cc] font-bold hover:underline">Employer ATS Login →</a>
             </p>
         </div>
       </div>

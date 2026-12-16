@@ -153,7 +153,7 @@ useEffect(() => {
           <Link href="/contact" className="hs-link">Contact</Link>
           <Link href="/mcp" className="hs-link">MCP AI Search</Link>
           {!user && (
-            <Link href="https://ats.hireskys.com" className="hs-link">Free ATS</Link>
+            <Link href="/ats" className="hs-link">Free ATS</Link>
           )}
           {user && (
             <Link href="/history" className="hs-link">History</Link>
@@ -272,7 +272,7 @@ useEffect(() => {
               Post a Job
             </Link>
             {!user && (
-              <Link href="https://ats.hireskys.com" onClick={() => setIsOpen(false)} className="hs-link">
+              <Link href="/ats" onClick={() => setIsOpen(false)} className="hs-link">
                 Free ATS
               </Link>
             )}
