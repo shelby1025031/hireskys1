@@ -4789,7 +4789,6 @@ export const BLOG_POSTS: BlogPost[] = [
         The numbers come from PrepNPlaced's September 2026 report on tech hiring in India, based on 18,752 live postings collected from LinkedIn and Naukri company feeds between September 26 and October 26, 2026. This is India data, not global data — and that distinction matters, because the remote story here is very different from the global remote market.
       </p>
 
-      <div class="hs-stat-grid"><div class="hs-stat"><div class="num">1,801</div><div class="lbl">new remote listings in November 2026</div></div><div class="hs-stat"><div class="num">958</div><div class="lbl">companies hiring</div></div><div class="hs-stat"><div class="num">~$144k</div><div class="lbl">median disclosed USD salary (299 clean ranges)</div></div><div class="hs-stat red"><div class="num">4.2%</div><div class="lbl">entry-level — only 75 listings</div></div><div class="hs-stat red"><div class="num">2.1%</div><div class="lbl">truly worldwide — only 37 listings</div></div></div>
 <h2 id="headline-numbers">The headline numbers: 12 seniors for every 1 fresher</h2>
 
       <p>
@@ -5914,6 +5913,7 @@ export const BLOG_POSTS: BlogPost[] = [
 <p>In November 2026, <strong>1,801 new remote job listings from 958 companies</strong> were listed on HireSkys. This is the first edition of our monthly <strong>State of Remote Jobs</strong> report — a plain-English summary of our own listings data: who hired, in which categories, what they paid when they said, and who the market is leaving out. Every number below comes from the HireSkys listings database, pulled on December 17, 2026. No estimates dressed up as data.</p>
 <p>The short version: hiring was led by Marketing &amp; Sales and AI &amp; Machine Learning, the median disclosed USD salary was about <strong>$144,000</strong>, and two red alerts stand out — only <strong>4.2%</strong> of listings were entry-level, and only <strong>2.1%</strong> were truly open worldwide.</p>
 
+<div class="hs-stat-grid"><div class="hs-stat"><div class="num">1,801</div><div class="lbl">new remote listings in November 2026</div></div><div class="hs-stat"><div class="num">958</div><div class="lbl">companies hiring</div></div><div class="hs-stat"><div class="num">~$144k</div><div class="lbl">median disclosed USD salary (299 clean ranges)</div></div><div class="hs-stat red"><div class="num">4.2%</div><div class="lbl">entry-level — only 75 listings</div></div><div class="hs-stat red"><div class="num">2.1%</div><div class="lbl">truly worldwide — only 37 listings</div></div></div>
 <h2 id="headline-numbers">Headline numbers — November 2026</h2>
 <table>
 <thead>
