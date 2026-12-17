@@ -138,7 +138,7 @@ export default async function BlogPostPage({ params }: Props) {
           </p>
 
           <p className="hs-meta text-sm mb-2">{post.category}</p>
-          <h1 className="hs-h1 mb-2">{post.title}</h1>
+          <h1 className="hs-blog-h1 mb-3">{post.title}</h1>
           <p className="hs-meta text-sm mb-6">
             {post.author} &middot; {post.role} &middot; {post.date}
           </p>
@@ -165,7 +165,7 @@ export default async function BlogPostPage({ params }: Props) {
               <p className="font-bold mb-4">Data Snapshot: September 20, 2026</p>
             )}
             <div
-              className="job-content"
+              className="blog-content"
               dangerouslySetInnerHTML={{ __html: post.content }}
             />
           </article>
