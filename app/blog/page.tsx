@@ -224,6 +224,15 @@ const BLOG_POSTS = [
     category: 'Career Advice',
     image: '/blog-work-from-anywhere-jobs.svg',
   },
+  {
+    slug: 'state-of-remote-jobs-november-2026',
+    title: 'State of Remote Jobs — November 2026: 1,801 Listings, 958 Companies, Only 4.2% Entry-Level',
+    excerpt: 'HireSkys November 2026 data report: 1,801 remote job listings from 958 companies. Marketing & Sales led hiring, median disclosed USD salary was about $144,000, only 4.2% of listings were entry-level and just 2.1% were truly worldwide. Free PDF download inside.',
+    date: 'Dec 17, 2026',
+    author: 'Muhammad Talha',
+    category: 'Career Advice',
+    image: '/blog-state-of-remote-jobs-november-2026.svg',
+  },
 ];
 
 export default function BlogIndex() {

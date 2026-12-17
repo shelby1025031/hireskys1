@@ -5887,4 +5887,150 @@ export const BLOG_POSTS: BlogPost[] = [
 </div>
 `,
 },
+  {
+  slug: 'state-of-remote-jobs-november-2026',
+  title: 'State of Remote Jobs — November 2026: 1,801 Listings, 958 Companies, Only 4.2% Entry-Level',
+  excerpt: 'HireSkys November 2026 data report: 1,801 remote job listings from 958 companies. Marketing & Sales led hiring, median disclosed USD salary was about $144,000, only 4.2% of listings were entry-level and just 2.1% were truly worldwide. Free PDF download inside.',
+  date: 'Dec 17, 2026',
+  author: 'Muhammad Talha',
+  role: 'Founder, HireSkys',
+  authorImage: '/founder.png',
+  category: 'Career Advice',
+  image: '/blog-state-of-remote-jobs-november-2026.svg',
+  toc: [
+    { id: 'headline-numbers', title: 'Headline numbers' },
+    { id: 'red-alerts', title: 'Red alerts' },
+    { id: 'categories', title: 'Where the hiring was' },
+    { id: 'salary', title: 'Salary: said vs hidden' },
+    { id: 'companies', title: 'Top hiring companies' },
+    { id: 'download', title: 'Download the PDF report' },
+    { id: 'faq', title: 'Frequently Asked Questions' },
+    { id: 'methodology', title: 'Methodology — read before quoting' },
+    { id: 'related', title: 'Related guides' },
+  ],
+  content: `
+<p>In November 2026, <strong>1,801 new remote job listings from 958 companies</strong> were listed on HireSkys. This is the first edition of our monthly <strong>State of Remote Jobs</strong> report — a plain-English summary of our own listings data: who hired, in which categories, what they paid when they said, and who the market is leaving out. Every number below comes from the HireSkys listings database, pulled on December 17, 2026. No estimates dressed up as data.</p>
+<p>The short version: hiring was led by Marketing &amp; Sales and AI &amp; Machine Learning, the median disclosed USD salary was about <strong>$144,000</strong>, and two red alerts stand out — only <strong>4.2%</strong> of listings were entry-level, and only <strong>2.1%</strong> were truly open worldwide.</p>
+
+<h2 id="headline-numbers">Headline numbers — November 2026</h2>
+<table>
+<thead>
+<tr><th>Metric</th><th>November 2026</th></tr>
+</thead>
+<tbody>
+<tr><td>New remote job listings</td><td>1,801</td></tr>
+<tr><td>Companies hiring</td><td>958</td></tr>
+<tr><td>Listings still active on Dec 17</td><td>1,411 (78.3%)</td></tr>
+<tr><td>Listings disclosing a numeric salary</td><td>484 (26.9%)</td></tr>
+<tr><td>Median salary (299 clean USD annual ranges)</td><td>~$144,000</td></tr>
+<tr><td>Entry-level share</td><td>75 listings (4.2%)</td></tr>
+<tr><td>Explicitly worldwide/global</td><td>37 listings (2.1%)</td></tr>
+<tr><td>Full-time share</td><td>1,631 listings (90.6%)</td></tr>
+</tbody>
+</table>
+
+<h2 id="red-alerts">Red alerts</h2>
+<h3>🚨 Red alert 1: The experience wall</h3>
+<p>Only <strong>75 of 1,801 November listings (4.2%)</strong> were entry-level. Mid-level roles took 52.0% (937 listings) and senior-level 43.8% (788). Remote employers are hiring people who can work autonomously across time zones from week one — beginners are competing for roughly 1 in 24 listings. If you are starting out, this is the single most important number in this report: your competition is not other beginners, it is the small size of the beginner slice itself. Our <a href="/blog/remote-work-experience-gap-2026">experience gap report</a> measures this squeeze in depth, and our <a href="/blog/remote-jobs-no-experience-beginners-guide-2026">no-experience guide</a> covers the realistic way in.</p>
+<h3>🚨 Red alert 2: "Remote" rarely means "anywhere"</h3>
+<p>Just <strong>37 November listings (2.1%)</strong> were explicitly worldwide/global. The rest named a country or region, and <strong>1,060 listings (58.9%)</strong> mentioned the United States in the location line. Where you live still decides most of your remote job market — a point our <a href="/blog/work-from-anywhere-jobs">work-from-anywhere data guide</a> breaks down country by country. Before you fall in love with a listing, read its location line.</p>
+<h3>🚨 Red alert 3: Most listings hide the pay</h3>
+<p><strong>484 of 1,801 listings (26.9%)</strong> disclosed a numeric salary. Nearly three in four remote listings asked candidates to apply without knowing the pay. Ask for the range in the first conversation — legitimate employers answer routinely.</p>
+
+<h2 id="categories">Where the hiring was — categories</h2>
+<p>Marketing &amp; Sales was the largest category by a wide margin, followed by AI &amp; Machine Learning. Together the top two were 37.0% of all November listings.</p>
+<table>
+<thead>
+<tr><th>Category</th><th>Listings</th><th>Share</th></tr>
+</thead>
+<tbody>
+<tr><td>Marketing &amp; Sales</td><td>406</td><td>22.5%</td></tr>
+<tr><td>AI &amp; Machine Learning</td><td>260</td><td>14.4%</td></tr>
+<tr><td>Engineering &amp; Architecture</td><td>180</td><td>10.0%</td></tr>
+<tr><td>Admin &amp; Support</td><td>159</td><td>8.8%</td></tr>
+<tr><td>Development</td><td>153</td><td>8.5%</td></tr>
+<tr><td>Legal &amp; HR</td><td>142</td><td>7.9%</td></tr>
+<tr><td>Customer Service</td><td>105</td><td>5.8%</td></tr>
+<tr><td>Finance &amp; Accounting</td><td>90</td><td>5.0%</td></tr>
+<tr><td>Other</td><td>89</td><td>4.9%</td></tr>
+<tr><td>Data Science &amp; Analytics</td><td>57</td><td>3.2%</td></tr>
+<tr><td>Design &amp; Creative</td><td>43</td><td>2.4%</td></tr>
+<tr><td>Cybersecurity</td><td>24</td><td>1.3%</td></tr>
+<tr><td>All other categories</td><td>93</td><td>5.2%</td></tr>
+</tbody>
+</table>
+<p>The best news in the table: AI &amp; Machine Learning at 260 listings (14.4%) is now the second-largest remote category on HireSkys — ahead of general Development. The caution: category mix on any one board partly reflects which employers and feeds the board carries, so read shares as "where hiring showed up here," not as the whole market's exact split.</p>
+
+<h2 id="salary">Salary — what employers said, and what they hid</h2>
+<p>Among the <strong>299 listings with a clean USD annual salary range</strong> (hourly, monthly, non-USD and bonus/OTE figures excluded), the median midpoint was about <strong>$144,000</strong>, with the middle half between roughly $95,000 and $191,500. Read that median carefully: it describes only the disclosed subset, which skews senior and US-based. It is not the pay of the average remote job, because most listings hide pay entirely.</p>
+<table>
+<thead>
+<tr><th>Category</th><th>USD annual ranges</th><th>Median midpoint</th></tr>
+</thead>
+<tbody>
+<tr><td>AI &amp; Machine Learning</td><td>16</td><td>~$188,800</td></tr>
+<tr><td>Legal &amp; HR</td><td>37</td><td>~$180,000</td></tr>
+<tr><td>Development</td><td>26</td><td>~$180,000</td></tr>
+<tr><td>Engineering &amp; Architecture</td><td>40</td><td>~$171,200</td></tr>
+<tr><td>Marketing &amp; Sales</td><td>76</td><td>~$132,100</td></tr>
+<tr><td>Finance &amp; Accounting</td><td>17</td><td>~$127,500</td></tr>
+<tr><td>Admin &amp; Support</td><td>26</td><td>~$122,800</td></tr>
+</tbody>
+</table>
+<p>Small samples — read these as direction, not precision. AI &amp; ML and engineering/development roles disclose the highest ranges; admin and support the lowest. The strongest signal is not any single median, it is the disclosure rate itself: 26.9% is low, and candidates should treat a missing salary as a question to ask early, not a detail to discover after three interviews.</p>
+
+<h2 id="companies">Top hiring companies — November 2026</h2>
+<table>
+<thead>
+<tr><th>Company</th><th>Listings</th></tr>
+</thead>
+<tbody>
+<tr><td>Clera</td><td>53</td></tr>
+<tr><td>OpenAI</td><td>29</td></tr>
+<tr><td>Xero</td><td>27</td></tr>
+<tr><td>Lyra Health</td><td>19</td></tr>
+<tr><td>Harvey</td><td>14</td></tr>
+<tr><td>Preply</td><td>13</td></tr>
+<tr><td>Alan</td><td>12</td></tr>
+<tr><td>ICEYE</td><td>10</td></tr>
+<tr><td>SiteMinder</td><td>10</td></tr>
+<tr><td>n8n</td><td>10</td></tr>
+</tbody>
+</table>
+<p>Counts are listings, not unique roles — one role posted for several locations or teams can appear more than once (title+company duplicates were about 4.3% of November listings). Job types were overwhelmingly full-time: 1,631 listings (90.6%) full-time, 111 (6.2%) contract, 22 (1.2%) part-time and 15 (0.8%) freelance. Remote work is mostly full-time employment with a location restriction, not gig work.</p>
+
+<h2 id="download">Download the PDF report</h2>
+<p>The full November 2026 edition is available as a free PDF — same numbers, same methodology, formatted to share with your team or cite in your own writing.</p>
+<p><a href="/api/reports/state-of-remote-jobs-november-2026" download><strong>📄 Download: State of Remote Jobs — November 2026 (PDF)</strong></a></p>
+<p><strong>Cite this data:</strong> "State of Remote Jobs — November 2026, HireSkys (hireskys.com). Based on 1,801 remote job listings from 958 companies listed in November 2026." A link back to this page is appreciated.</p>
+
+<h2 id="faq">Frequently Asked Questions</h2>
+<h3>How many remote jobs were listed in November 2026?</h3>
+<p>On HireSkys, 1,801 new remote job listings from 958 companies were listed in November 2026; 1,411 (78.3%) were still active on December 17, 2026. That is HireSkys' inventory, not the whole remote job market.</p>
+<h3>What percentage of remote jobs are entry-level?</h3>
+<p>75 of 1,801 November listings on HireSkys (4.2%) were entry-level, vs 52.0% mid-level and 43.8% senior-level — roughly 1 in 24 listings open to beginners.</p>
+<h3>What is the median remote job salary?</h3>
+<p>Among the 299 November listings with a clean USD annual range, the median midpoint was about $144,000 (middle half roughly $95,000–$191,500). Only 26.9% of listings disclosed a numeric salary at all, and disclosed roles skew senior and US-based, so this is not the pay of the average remote job.</p>
+<h3>Which categories hire the most remotely?</h3>
+<p>In November 2026 on HireSkys: Marketing &amp; Sales (406 listings, 22.5%), AI &amp; Machine Learning (260, 14.4%), Engineering &amp; Architecture (180, 10.0%), Admin &amp; Support (159) and Development (153).</p>
+<h3>How many remote jobs are truly work from anywhere?</h3>
+<p>37 of 1,801 November listings (2.1%) were explicitly worldwide/global — an upper bound, since some labelled-global roles carry hidden restrictions. Most remote listings name a country; 58.9% mentioned the United States.</p>
+
+<h2 id="methodology">Methodology — read this before quoting us</h2>
+<p>Source: HireSkys listings database, pulled December 17, 2026. Period: listings whose posting/ingestion date fell in November 2026 (1,801 listings from 958 companies). This is HireSkys' inventory, not the whole remote job market. Counts are listings, not unique roles (title+company duplicates about 4.3%). "Worldwide" required the location field to explicitly say Global/Worldwide, so 2.1% is an upper bound. Salary median covers only the 299 listings with a clean USD annual range; hourly, monthly, non-USD, OTE and bonus figures were excluded, and ranges were taken at their midpoint. Month-over-month comparisons need care: HireSkys' ingestion sources changed around December 2026 (salary disclosure fell sharply in December listings), so changes between editions partly reflect our pipeline, not only the market. We flag that here rather than hide it — it is exactly the kind of caveat that makes the rest of the numbers trustworthy.</p>
+
+<h2 id="related">Related guides</h2>
+<ul>
+<li><a href="/blog/work-from-anywhere-jobs">Work From Anywhere Jobs: How Many Remote Jobs Are Truly Open Worldwide? (2026 Data)</a></li>
+<li><a href="/blog/remote-work-experience-gap-2026">The Remote Work Experience Gap: Are Companies Still Hiring Freshers in 2026?</a></li>
+<li><a href="/blog/remote-jobs-no-experience-beginners-guide-2026">Remote Jobs With No Experience: The Complete Beginner's Guide (2026)</a></li>
+</ul>
+
+<div>
+<h3>See this month's live remote jobs</h3>
+<p>Browse live remote openings by category and set a job alert so new roles in your field reach your inbox.</p>
+<a href="https://www.hireskys.com/remote-jobs/all/all">Browse remote jobs on HireSkys</a>
+</div>
+`,
+},
 ];
