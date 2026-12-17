@@ -33,6 +33,17 @@ const nextConfig: NextConfig = {
   },
   // ATS ab isi site ke andar /ats par rehta hai — ats.hireskys.com
   // subdomain par koi redirect nahi (subdomain band hai).
+  async headers() {
+    return [
+      {
+        source: '/:path*',
+        headers: [
+          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+          { key: 'Content-Security-Policy', value: "frame-ancestors 'self'" },
+        ],
+      },
+    ];
+  },
 };
 
 export default nextConfig;
