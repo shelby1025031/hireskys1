@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import Navbar from '@/components/Navbar';
+import JobAlertCard from '@/components/JobAlertCard';
 import { typesenseSearchClient } from '@/lib/typesenseClient';
 import { CATEGORIES, findCategoryKeyBySlug } from '@/lib/categories';
 
@@ -104,6 +105,8 @@ export default async function CategoryPage({ params }: Props) {
         <div className="hs-toolbar mt-4 mb-6">
           {data.sub.length} skills
         </div>
+
+        <JobAlertCard categoryLabel={categoryKey} skills={data.sub.slice(0, 5)} />
 
         {introText && (
           <div className="mb-8 space-y-4">

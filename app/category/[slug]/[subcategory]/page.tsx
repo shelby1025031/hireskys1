@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { createSlug } from '@/lib/utils';
 import { Metadata } from 'next';
 import Navbar from '@/components/Navbar';
+import JobAlertCard from '@/components/JobAlertCard';
 import { CATEGORIES, findCategoryKeyBySlug } from '@/lib/categories';
 import { typesenseSearchClient } from '@/lib/typesenseClient';
 
@@ -212,6 +213,10 @@ export default async function SubCategoryJobsPage({ params, searchParams }: Prop
         <div className="hs-toolbar mt-4 mb-6">
           Found {totalJobs} verified opportunities
         </div>
+
+        {exactTag && (
+          <JobAlertCard categoryLabel={displaySubCategory} skills={[exactTag]} />
+        )}
 
         {introText && (
           <div className="mb-8 space-y-4">
