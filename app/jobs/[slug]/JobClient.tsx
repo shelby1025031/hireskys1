@@ -14,6 +14,8 @@ import toast, { Toaster } from 'react-hot-toast';
 import PixFutureLeaderboard from '@/components/PixFutureLeaderboard';
 import PixFutureAd from '@/components/PixFutureAd';
 import LensaSponsoredJobs from '@/components/LensaSponsoredJobs';
+import JobAlertCard from '@/components/JobAlertCard';
+import { CATEGORIES } from '@/lib/categories';
 // 📝 CATEGORY CONTEXT BLURBS (HireSkys original editorial, per category)
 const CATEGORY_BLURBS: Record<string, string> = {
   "Development": "Remote development roles on HireSkys cover frontend, backend, full-stack, DevOps, and QA work. Employers here usually name their exact stack in the description — compare the required tools against your own experience before applying.",
@@ -619,6 +621,19 @@ const handleApply = async () => {
   const salaryHidden = !job.salary_range || job.salary_range === "N/A" || job.salary_range.toLowerCase() === "not disclosed";
   const reportLabel = isReporting ? 'Reporting...' : hasReported ? 'Marked Expired' : 'Flag as Expired';
 
+  // Email-capture card ke liye skills: job ke apne tags jo valid
+  // sub-roles se match karein, warna category ke top 5 sub-roles
+  // (subscribe API sirf wahi skills accept karti hai).
+  const validSubRoles = new Set(
+    Object.values(CATEGORIES).flatMap((c) => c.sub.map((s) => s.toLowerCase()))
+  );
+  const jobAlertSkills = ((job.skills || []) as string[])
+    .filter((s) => typeof s === 'string' && validSubRoles.has(s.trim().toLowerCase()))
+    .slice(0, 5);
+  const alertSkills = jobAlertSkills.length > 0
+    ? jobAlertSkills
+    : (job.category && CATEGORIES[job.category] ? CATEGORIES[job.category].sub.slice(0, 5) : []);
+
   const textButtonStyle = {
     background: 'none',
     border: 0,
@@ -773,6 +788,11 @@ const handleApply = async () => {
         </p>
 
         <hr className="hs-rule" style={{ margin: '24px 0' }} />
+
+        {/* Email capture — sirf logged-out visitors ko, category job se */}
+        {alertSkills.length > 0 && (
+          <JobAlertCard categoryLabel={job.category || 'remote'} skills={alertSkills} />
+        )}
 
         {/* Lensa Connect backfill — Sponsored jobs right below the job header */}
         <LensaSponsoredJobs jobs={lensaJobs} />
