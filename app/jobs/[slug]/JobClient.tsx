@@ -11,8 +11,8 @@ import { countryMap, COUNTRIES } from '@/lib/country';
 import GuestSkillAnalyzer from '@/components/GuestSkillAnalyzer';
 import Link from 'next/link';
 import toast, { Toaster } from 'react-hot-toast';
-import PixFutureLeaderboard from '@/components/PixFutureLeaderboard';
-import PixFutureAd from '@/components/PixFutureAd';
+import MoneytizerMegabanner from '@/components/MoneytizerMegabanner';
+import InFeedAd from '@/components/InFeedAd';
 import LensaSponsoredJobs from '@/components/LensaSponsoredJobs';
 import JobAlertCard from '@/components/JobAlertCard';
 import { CATEGORIES } from '@/lib/categories';
@@ -797,7 +797,7 @@ const handleApply = async () => {
         {/* Lensa Connect backfill — Sponsored jobs right below the job header */}
         <LensaSponsoredJobs jobs={lensaJobs} />
         <div style={{ margin: '24px 0', textAlign: 'center' }}>
-          <PixFutureLeaderboard />
+          <MoneytizerMegabanner />
         </div>
 
         <h2 style={{ fontSize: 19, fontWeight: 700, marginBottom: 12 }}>Job Description</h2>
@@ -895,10 +895,10 @@ const handleApply = async () => {
           </div>
         )}
 
-        {/* 📢 PIXFUTURE DISPLAY AD (300x250) — in-flow, centred */}
+        {/* 📢 MONEYTIZER DISPLAY AD — in-flow, centred */}
         <div style={{ marginTop: 32, textAlign: 'center' }}>
           <span className="hs-meta" style={{ display: 'block', fontSize: 11, textTransform: 'uppercase', letterSpacing: 1, marginBottom: 8 }}>Sponsored</span>
-          <PixFutureAd size="300x250" slot="ADSLOT1" />
+          <InFeedAd />
         </div>
 
         {/* SMART AUTHOR SECTION */}

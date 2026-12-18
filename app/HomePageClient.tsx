@@ -4,8 +4,8 @@ import { supabase } from '@/lib/supabaseClient';
 import Navbar from '@/components/Navbar';
 import { createSlug } from '@/lib/utils';
 import CategorySection from "@/components/CategorySection";
-import PixFutureLeaderboard from "@/components/PixFutureLeaderboard";
-import PixFutureAd from "@/components/PixFutureAd";
+import MoneytizerMegabanner from "@/components/MoneytizerMegabanner";
+import InFeedAd from "@/components/InFeedAd";
 import LensaSponsoredJobs from "@/components/LensaSponsoredJobs";
 import { typesenseSearchClient } from '@/lib/typesenseClient';
 import { CATEGORIES } from '@/lib/categories'; 
@@ -1107,7 +1107,7 @@ return (
             </div>
           )}
 
-          <PixFutureLeaderboard />
+          <MoneytizerMegabanner />
 
           {/* Filters + sort + count toolbar */}
           <div className="hs-toolbar mt-4 mb-6 flex flex-wrap items-end gap-x-4 gap-y-2">
@@ -1316,11 +1316,11 @@ return (
                       </div>
                     </div>
 
-                    {/* PixFuture in-feed display ad (300x250) — after 4th, 10th, 16th job */}
+                    {/* Moneytizer in-feed ad — after 4th, 10th, 16th job */}
                     {[3, 9, 15].includes(index) && (
                       <div className="mb-7 text-center">
                         <div className="hs-meta text-xs uppercase">Sponsored</div>
-                        <PixFutureAd size="300x250" slot={index === 3 ? 'ADSLOT1' : index === 9 ? 'ADSLOT2' : 'ADSLOT3'} />
+                        <InFeedAd />
                       </div>
                     )}
                   </React.Fragment>

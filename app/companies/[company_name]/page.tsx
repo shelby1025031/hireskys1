@@ -8,7 +8,7 @@ import Image from 'next/image'; // ✅ SEO: Performance ke liye zaroori
 import type { Metadata } from 'next';
 import dynamic from 'next/dynamic';
 // ✅ ISKO BAQI IMPORTS KE SATH UPAR LAGA DO
-import PixFutureLeaderboard from '@/components/PixFutureLeaderboard';
+import MoneytizerMegabanner from '@/components/MoneytizerMegabanner';
 // Salary parsing/formatting — annual-only rules live in lib/salary.ts
 import { toAnnualRange, formatAnnualSalary } from '@/lib/salary';
 // 👇 FIX: Faster Page Load (Server Response Time improve karega)
@@ -276,7 +276,7 @@ export default async function CompanyPage({ params, searchParams }: Props) {
         <hr className="hs-rule mt-3" />
 
         <div className="mt-6">
-          <PixFutureLeaderboard />
+          <MoneytizerMegabanner />
         </div>
 
         {/* TAB 1: OVERVIEW */}

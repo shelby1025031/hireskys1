@@ -5,7 +5,8 @@ import ConditionalChat from '@/components/ConditionalChat';
 import { ThemeProvider } from "@/components/theme-provider";
 import Footer from "@/components/Footer";
 import AtsFooter from "@/components/AtsFooter";
-import PixFutureStickyFooter from "@/components/PixFutureStickyFooter";
+import MoneytizerStickyFooter from "@/components/MoneytizerStickyFooter";
+import MoneytizerSkyrail from "@/components/MoneytizerSkyrail";
 import GoogleOneTap from "@/components/GoogleOneTap";
 import { GoogleAnalytics } from '@next/third-parties/google';
 import PlatformFeedback from '@/components/PlatformFeedback';
@@ -139,11 +140,11 @@ export default function RootLayout({
             __html: `if(window.location.hostname==='ats.hireskys.com'){document.documentElement.classList.add('ats-host')}`,
           }}
         />
-        {/* ⚡ AD SPEED: PixFuture ad server se pehle hi connection tayyar rakho,
+        {/* ⚡ AD SPEED: Moneytizer ad server se pehle hi connection tayyar rakho,
             taake ad scripts bina DNS/connection delay ke foran load hon */}
         {/* System font only (Arial/Helvetica) — no webfont, lightweight design */}
-        <link rel="preconnect" href="https://served-by.pixfuture.com" />
-        <link rel="dns-prefetch" href="https://served-by.pixfuture.com" />
+        <link rel="preconnect" href="https://ads.themoneytizer.com" />
+        <link rel="dns-prefetch" href="https://ads.themoneytizer.com" />
         <Script id="microsoft-clarity" strategy="afterInteractive">
           {`
             (function(c,l,a,r,i,t,y){
@@ -177,9 +178,9 @@ export default function RootLayout({
           </div>
           {/* 🍪 MINIMAL COOKIE NOTICE — one line, no component, no extra JS
               bundle. Replaces ConsentBanner (same 'site_consent' localStorage
-              key, so past decisions are honoured). Sits above the PixFuture
+              key, so past decisions are honoured). Sits above the Moneytizer
               sticky footer (body has pb 100px).
-              NOTE: this is a disclosure, not enforcement — GA/Clarity/PixFuture
+              NOTE: this is a disclosure, not enforcement — GA/Clarity/Moneytizer
               still load unconditionally in this layout; wiring real consent
               gating (GA consent mode) is a separate follow-up. */}
           <div id="cookie-notice" className="fixed inset-x-0 bottom-[100px] z-50 hidden px-3 pb-2">
@@ -197,7 +198,8 @@ export default function RootLayout({
           />
           <ConditionalChat />
           <div className="chrome-main">
-            <PixFutureStickyFooter />
+            <MoneytizerStickyFooter />
+            <MoneytizerSkyrail />
           </div>
           <div className="chrome-main">
             <PlatformFeedback />
