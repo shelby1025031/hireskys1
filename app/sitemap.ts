@@ -129,26 +129,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   });
 
   // ==========================================
-  // 4️⃣ DYNAMIC JOBS — ab Typesense se
+  // 4️⃣ DYNAMIC JOBS — ab chunked job sitemaps mein hain
+  // (/jobs/sitemap/0.xml, 1.xml, ...; dekho app/jobs/sitemap.ts +
+  // lib/jobSitemaps.ts). Pehle yahan newest 5,000 jobs ki cap thi,
+  // jis se ~11k active jobs Google tak pohanchte hi nahi the.
   // ==========================================
-  const jobs = await fetchAllTypesenseDocs(
-    'jobs',
-    {
-      q: '*',
-      query_by: 'title',
-      filter_by: 'approved:=true && active:=true',
-      sort_by: 'date_posted_ts:desc',
-      include_fields: 'id,title,date_posted',
-    },
-    5000
-  );
-
-  const jobRoutes: MetadataRoute.Sitemap = jobs.map((job) => ({
-    url: `${BASE_URL}/jobs/${createSlug(job.title, Number(job.id))}`, 
-    lastModified: getSafeDate(job.date_posted), 
-    changeFrequency: 'weekly', 
-    priority: 0.8,
-  }));
 
   // ==========================================
   // 5️⃣ DYNAMIC COMPANIES — ab Typesense se
@@ -247,7 +232,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...staticRoutes, 
     ...articleRoutes, 
     ...categoryRoutes, 
-    ...jobRoutes, 
     ...companyRoutes,
     ...blogRoutes,
     ...pseoRoutes,

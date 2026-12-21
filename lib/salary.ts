@@ -297,3 +297,55 @@ export function formatSalary(input: string | ParsedSalary | null | undefined): s
   }
   return `${formatPlainAmount(parsed.min, parsed.currency)}${suffix}`;
 }
+
+/** Google JobPosting baseSalary unitText values (schema.org QuantitativeValue). */
+export type SchemaSalaryUnit = 'HOUR' | 'DAY' | 'WEEK' | 'MONTH' | 'YEAR';
+
+export type SchemaSalary = {
+  currency: Exclude<SalaryCurrency, 'unknown'>;
+  min: number;
+  max: number;
+  unitText: SchemaSalaryUnit;
+};
+
+const SCHEMA_UNIT: Partial<Record<SalaryUnit, SchemaSalaryUnit>> = {
+  hourly: 'HOUR',
+  daily: 'DAY',
+  weekly: 'WEEK',
+  monthly: 'MONTH',
+  annual: 'YEAR',
+};
+
+/**
+ * Salary for Google JobPosting `baseSalary`, in the rate's OWN unit.
+ *
+ * Google accepts HOUR/DAY/WEEK/MONTH/YEAR, so an hourly or monthly rate
+ * no longer has to be dropped (or worse, annualized by guessing hours):
+ * "$25-$30/hour" -> { min: 25, max: 30, unitText: 'HOUR' },
+ * "PHP 60,000/month" -> { min: 60000, max: 60000, unitText: 'MONTH' }.
+ *
+ * Returns null — baseSalary omitted entirely — when:
+ *  - the unit is 'unknown' (no unit marker in the string, e.g. a bare
+ *    "$140,000"): the unit is NEVER guessed, however annual it looks;
+ *  - the string mixes units (hourly + daily): no single unitText is true;
+ *  - the currency is 'unknown': a currency code is never invented;
+ *  - an annual figure fails the plausibility floor (rule 5).
+ * No conversion between units or currencies is performed.
+ */
+export function toSchemaSalary(
+  input: string | ParsedSalary | null | undefined,
+): SchemaSalary | null {
+  const parsed = typeof input === 'string' || input == null ? parseSalary(input) : input;
+  if (!parsed || parsed.mixedUnits) return null;
+  const unitText = SCHEMA_UNIT[parsed.unit];
+  if (!unitText) return null; // unit 'unknown' — never guess
+  if (parsed.currency === 'unknown') return null;
+  if (parsed.min == null || parsed.max == null || parsed.min <= 0) return null;
+  if (
+    parsed.unit === 'annual' &&
+    parsed.max < MIN_PLAUSIBLE_ANNUAL[parsed.currency]
+  ) {
+    return null;
+  }
+  return { currency: parsed.currency, min: parsed.min, max: parsed.max, unitText };
+}

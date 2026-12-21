@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { createSlug } from '@/lib/utils';
 import { typesenseSearchClient } from '@/lib/typesenseClient';
-import { toAnnualRange } from '@/lib/salary';
+import { toSchemaSalary, formatSalary } from '@/lib/salary';
 
 export const revalidate = 86400;
 
@@ -430,15 +430,38 @@ export default async function Layout({ children, params }: { children: React.Rea
   }
 
   // 🚀 SEO PHASE 2 & 3 LOGIC START
-  const jobDate = new Date(job.date_posted);
-  const diffDays = Math.ceil(Math.abs(new Date().getTime() - jobDate.getTime()) / (1000 * 60 * 60 * 24));
+  // DB ka active flag hi source of truth hai (metadata wala rule yahan bhi):
+  // pehle 60-din wali condition active jobs ko bhi Google ke liye expired
+  // bana deti thi (validThrough past), jabke page indexable rehta tha.
+  const isExpired = job.active === false;
 
-  const isExpired = diffDays > 60 || job.active === false;
+  // datePosted sanity: asal date_posted, warna date_posted_ts; future date
+  // (clock/import skew) ko aaj par clamp karo, invalid ho to field omit.
+  const rawPosted = new Date(job.date_posted);
+  const tsPosted = job.date_posted_ts ? new Date(Number(job.date_posted_ts) * 1000) : null;
+  let postedDate: Date | null = !isNaN(rawPosted.getTime())
+    ? rawPosted
+    : tsPosted && !isNaN(tsPosted.getTime())
+      ? tsPosted
+      : null;
+  if (postedDate && postedDate.getTime() > Date.now()) postedDate = new Date();
+
+  // validThrough: expired -> past (Google listing hataye). Active job par
+  // datePosted+90 din, lekin agar wo guzar chuka hai aur job ab bhi active
+  // hai to field omit karo — past date de kar live job ko expired mat banao.
+  const ninetyDaysAfterPosted = postedDate
+    ? new Date(postedDate.getTime() + 90 * 24 * 60 * 60 * 1000)
+    : null;
+  const validThrough = isExpired
+    ? new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString()
+    : ninetyDaysAfterPosted && ninetyDaysAfterPosted.getTime() > Date.now()
+      ? ninetyDaysAfterPosted.toISOString()
+      : undefined;
 
   let googleEmploymentType = "FULL_TIME";
   if (job.employment_type) {
       const type = job.employment_type.toLowerCase();
-      if (type.includes('part')) googleEmploymentType = "PART-TIME";
+      if (type.includes('part')) googleEmploymentType = "PART_TIME";
       else if (type.includes('contract') || type.includes('freelance')) googleEmploymentType = "CONTRACTOR";
       else if (type.includes('temp')) googleEmploymentType = "TEMPORARY";
       else if (type.includes('intern')) googleEmploymentType = "INTERNSHIP";
@@ -469,12 +492,32 @@ export default async function Layout({ children, params }: { children: React.Rea
     ]
   };
 
-  // baseSalary sirf tab jab salary pehle se annual ho (lib/salary.ts ka
-  // rule: hourly/daily/monthly ya bina-unit rate ko kabhi /yr na banao).
-  // "PHP 142,000-$143,997" jaisi string ka unit 'unknown' hai, is liye
-  // toAnnualRange null deta hai aur baseSalary poora omit hota hai —
-  // pehle wala bare-number regex yahan se "$142/year" bana deta tha.
-  const annualSalary = toAnnualRange(job.salary_range);
+  // baseSalary rate ke APNE unit mein (HOUR/DAY/WEEK/MONTH/YEAR):
+  // hourly/monthly salary ab drop nahi hoti aur annualize bhi nahi hoti.
+  // Bina-unit string ("$140,000") ka unit guess nahi hota — omit rehta hai.
+  const schemaSalary = toSchemaSalary(job.salary_range);
+
+  // description fallback: khaali/chhoti description Google ke liye invalid
+  // hai (GSC ka 1 invalid item yahi tha). Sirf maloom fields se banao,
+  // duties/requirements invent mat karo.
+  const escapeHtml = (v: unknown) =>
+    String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const rawDescription = typeof job.description === 'string' ? job.description.trim() : '';
+  const plainDescription = rawDescription.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+  const schemaDescription =
+    plainDescription.length >= 50
+      ? rawDescription
+      : [
+          `<p>${escapeHtml(job.title)}${exactCompanyName !== 'Confidential' ? ` at ${escapeHtml(exactCompanyName)}` : ''} — ${escapeHtml(job.category || 'Remote')} role${job.location ? `, ${escapeHtml(job.location)}` : ''}.</p>`,
+          job.employment_type ? `<p>Employment type: ${escapeHtml(job.employment_type)}.</p>` : '',
+          job.salary_range ? `<p>Salary: ${escapeHtml(formatSalary(job.salary_range))}.</p>` : '',
+          Array.isArray(job.tags) && job.tags.length
+            ? `<p>Skills: ${escapeHtml(job.tags.join(', '))}.</p>`
+            : '',
+          '<p>Apply via HireSkys.</p>',
+        ]
+          .filter(Boolean)
+          .join('');
 
   // 🌟 SMART LOCATION EXTRACTION FOR SCHEMA
   const parsedSchemaLocations = parseLocationForSchema(job.location);
@@ -514,11 +557,9 @@ export default async function Layout({ children, params }: { children: React.Rea
     '@context': 'https://schema.org',
     '@type': 'JobPosting',
     title: job.title,
-    description: job.description,
-    datePosted: job.date_posted,
-    validThrough: isExpired
-        ? new Date(new Date().getTime() - 24 * 60 * 60 * 1000).toISOString()
-        : new Date(new Date(job.date_posted).getTime() + 90 * 24 * 60 * 60 * 1000).toISOString(),
+    description: schemaDescription,
+    ...(postedDate && { datePosted: postedDate.toISOString() }),
+    ...(validThrough && { validThrough }),
     employmentType: googleEmploymentType,
     hiringOrganization: {
       '@type': 'Organization',
@@ -527,16 +568,16 @@ export default async function Layout({ children, params }: { children: React.Rea
       ...(exactWebsite && { sameAs: exactWebsite })
     },
     jobLocation: googleJobLocations.length > 0 ? googleJobLocations : undefined,
-    ...(annualSalary && {
+    ...(schemaSalary && {
       baseSalary: {
         '@type': 'MonetaryAmount',
-        currency: annualSalary.currency === 'unknown' ? 'USD' : annualSalary.currency,
+        currency: schemaSalary.currency,
         value: {
           '@type': 'QuantitativeValue',
-          value: annualSalary.min,
-          minValue: annualSalary.min,
-          maxValue: annualSalary.max,
-          unitText: 'YEAR'
+          ...(schemaSalary.min === schemaSalary.max
+            ? { value: schemaSalary.min }
+            : { minValue: schemaSalary.min, maxValue: schemaSalary.max }),
+          unitText: schemaSalary.unitText
         }
       }
     }),

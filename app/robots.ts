@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next';
+import { jobSitemapUrls } from '@/lib/jobSitemaps';
 
-export default function robots(): MetadataRoute.Robots {
+export default async function robots(): Promise<MetadataRoute.Robots> {
   return {
     rules: [
       {
@@ -96,6 +97,10 @@ export default function robots(): MetadataRoute.Robots {
         ],
       },
     ],
-    sitemap: 'https://www.hireskys.com/sitemap.xml',
+    // Main sitemap + chunked job sitemaps (/jobs/sitemap/N.xml).
+    sitemap: [
+      'https://www.hireskys.com/sitemap.xml',
+      ...(await jobSitemapUrls()),
+    ],
   };
 }
