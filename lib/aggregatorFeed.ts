@@ -106,7 +106,14 @@ export function hasSalary(job: any): boolean {
  */
 export function cdata(value: unknown): string {
   const text = value == null ? '' : String(value);
-  return `<![CDATA[${text.replace(/\]\]>/g, ']]]]><![CDATA[>')}]]>`;
+  // Strip characters that are invalid in XML 1.0 even inside CDATA
+  // (e.g. a stray \u0002 in a job description broke the whole feed
+  // at job 40490 on 21 Dec 2026 — strict parsers reject the file).
+  const clean = text.replace(
+    /[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g,
+    '',
+  );
+  return `<![CDATA[${clean.replace(/\]\]>/g, ']]]]><![CDATA[>')}]]>`;
 }
 
 /**
