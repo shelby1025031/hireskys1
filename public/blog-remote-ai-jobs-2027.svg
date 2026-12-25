@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#0b1e4b"/>
+  <rect x="0" y="560" width="1200" height="70" fill="#2563eb"/>
+  <text x="70" y="110" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="#93c5fd">HireSkys Data Guide</text>
+  <text x="70" y="220" font-family="Arial, sans-serif" font-size="72" font-weight="800" fill="#ffffff">Remote AI Jobs 2027</text>
+  <text x="70" y="305" font-family="Arial, sans-serif" font-size="40" fill="#dbeafe">1,710 live listings, real pay measured</text>
+  <text x="70" y="400" font-family="Arial, sans-serif" font-size="40" font-weight="700" fill="#ffffff">$185k median disclosed salary</text>
+  <text x="70" y="465" font-family="Arial, sans-serif" font-size="34" fill="#fca5a5">Only 5.4% entry-level · 46.8% US-restricted</text>
+  <text x="70" y="610" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#ffffff">hireskys.com</text>
+</svg>

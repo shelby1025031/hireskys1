@@ -233,6 +233,15 @@ const BLOG_POSTS = [
     category: 'Career Advice',
     image: '/blog-state-of-remote-jobs-november-2026.svg',
   },
+  {
+    slug: 'remote-ai-jobs-2027',
+    title: 'Remote AI Jobs 2027: 1,711 Listings, Pay & AI Trainer Jobs',
+    excerpt: '1,711 remote AI jobs (Dec 25, 2026): $185,000 median disclosed pay, 5.4% entry-level, and AI trainer jobs split between $5/hr and $60–$100 midpoints.',
+    date: 'Dec 25, 2026',
+    author: 'Muhammad Talha',
+    category: 'Career Advice',
+    image: '/blog-remote-ai-jobs-2027.svg',
+  },
 ];
 
 export default function BlogIndex() {
