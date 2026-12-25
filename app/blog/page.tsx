@@ -234,6 +234,15 @@ const BLOG_POSTS = [
     image: '/blog-state-of-remote-jobs-november-2026.svg',
   },
   {
+    slug: 'highest-paying-remote-jobs-2027',
+    title: 'Highest-Paying Remote Jobs 2027: What 15,878 Live Listings Actually Pay',
+    excerpt: 'High paying remote jobs, measured not guessed: we analyzed 15,878 active HireSkys listings on Dec 20, 2026. AI & ML leads at a $186,250 median disclosed salary, engineering managers top the titles at about $204,500 — but only 40.8% of listings disclose pay at all, and just 2.0% are truly worldwide.',
+    date: 'Dec 20, 2026',
+    author: 'Muhammad Talha',
+    category: 'Career Advice',
+    image: '/blog-highest-paying-remote-jobs-2027.svg',
+  },
+  {
     slug: 'remote-ai-jobs-2027',
     title: 'Remote AI Jobs 2027: 1,711 Listings, Pay & AI Trainer Jobs',
     excerpt: '1,711 remote AI jobs (Dec 25, 2026): $185,000 median disclosed pay, 5.4% entry-level, and AI trainer jobs split between $5/hr and $60–$100 midpoints.',
