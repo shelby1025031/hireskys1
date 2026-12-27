@@ -31,8 +31,14 @@ const CATEGORY_KEYWORDS: Record<string, string> = {
 };
 
 // 🔍 REMOTE / ON-SITE SIGNALS (post-filter ke liye)
-const REMOTE_RE = /\b(remote|work from home|wfh|fully remote|remote-first|distributed|anywhere)\b/i;
+// Strong remote signal lazmi hai: title mein remote/WFH, ya snippet mein strong
+// phrase. Sirf "remote opportunities available" / "anywhere" / "distributed"
+// akela pass nahi karega (27 Dec 2026 live quality check).
+const REMOTE_RE = /\b(remote|work from home|wfh|fully remote|remote-first)\b/i;
+const STRONG_REMOTE_RE = /(fully remote|remote-first|work from home|remote (position|role|opportunity|job)|location:\s*remote|100% remote)/i;
 const ONSITE_RE = /\b(on-site|onsite|in-office|hybrid|must relocate)\b/i;
+const TEST_TITLE_RE = /\b(test|do not apply|sample|dummy)\b/i;
+const MAX_AGE_DAYS = 45;
 const GENERIC_WORDS = new Set(['remote', 'developer', 'engineer', 'specialist', 'the', 'and', 'for']);
 
 // 💾 10-minute cache (publisher + keyword) — API calls kam, homepage tez
@@ -65,8 +71,13 @@ function filterJobs(jobs: WhatJobsJob[], keywordTerms: string[], count: number):
     const text = jobText(job);
     const title = (job.title || '').toLowerCase();
 
-    // Hard filter 1: remote signal lazmi, on-site/hybrid reject
-    if (!REMOTE_RE.test(text) || ONSITE_RE.test(text)) continue;
+    // Hard filter 0: test/sample jobs aur 45 din se purani jobs reject
+    if (TEST_TITLE_RE.test(job.title || '')) continue;
+    if (typeof job.age_days === 'number' && job.age_days > MAX_AGE_DAYS) continue;
+
+    // Hard filter 1: strong remote signal lazmi, on-site/hybrid reject
+    const strongRemote = REMOTE_RE.test(job.title || '') || STRONG_REMOTE_RE.test(text);
+    if (!strongRemote || ONSITE_RE.test(text)) continue;
 
     // Hard filter 2: category ka koi non-generic term title/snippet mein ho
     const terms = keywordTerms.filter((t) => !GENERIC_WORDS.has(t));
