@@ -10,18 +10,22 @@ import FollowButton from '@/components/community/FollowButton';
 import BadgeChips from '@/components/community/BadgeChips';
 
 async function getPost(slug: string): Promise<CommunityPost | null> {
-  const { data } = await supabase.from('community_posts').select('*')
+  const { data } = await supabase.from('community_posts').select('id,user_id,author_name,title,content,space_tag,is_anonymous,upvotes,views,slug,status,image_url,company_slug,created_at')
     .eq('slug', slug).eq('status', 'approved').single();
-  return (data as CommunityPost) || null;
+  const post = (data as CommunityPost) || null;
+  if (post?.is_anonymous) { post.user_id = ''; post.author_name = null; post.author_avatar = null; }
+  return post;
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const post = await getPost((await params).slug);
   if (!post) return { title: 'Post not found | HireSkys Community' };
+  const words = stripHtmlToText(post.content).split(/\s+/).filter(Boolean).length;
   return {
     title: `${post.title} | HireSkys Community`,
     description: stripHtmlToText(post.content).slice(0, 155),
     alternates: { canonical: `https://www.hireskys.com/community/post/${post.slug}` },
+    ...(words < 50 ? { robots: { index: false, follow: true } } : {}),
   };
 }
 export const revalidate = 300;

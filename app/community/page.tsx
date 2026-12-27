@@ -14,12 +14,12 @@ export const revalidate = 300;
 
 export default async function CommunityPage({ searchParams }: { searchParams: Promise<{ topic?: string; q?: string }> }) {
   const { topic, q } = await searchParams;
-  let query = supabase.from('community_posts').select('*')
+  let query = supabase.from('community_posts').select('id,user_id,author_name,title,content,space_tag,is_anonymous,upvotes,views,slug,status,image_url,company_slug,created_at')
     .eq('status', 'approved').order('created_at', { ascending: false }).limit(50);
   if (topic) query = query.eq('space_tag', topic);
   if (q) query = query.ilike('title', `%${q}%`);
   const { data } = await query;
-  const posts = (data as CommunityPost[]) || [];
+  const posts = ((data as CommunityPost[]) || []).map(p => p.is_anonymous ? { ...p, user_id: '', author_name: null, author_avatar: null } : p);
 
   return (
     <>

@@ -14,7 +14,7 @@ export default function CommunityActivity({ userId }: { userId: string }) {
   useEffect(() => {
     (async () => {
       const [p, c, fr, fg] = await Promise.all([
-        supabase.from('community_posts').select('id,title,slug,upvotes,created_at,space_tag').eq('user_id', userId).eq('status', 'approved').order('created_at', { ascending: false }).limit(10),
+        supabase.from('community_posts').select('id,title,slug,upvotes,created_at,space_tag').eq('user_id', userId).eq('status', 'approved').eq('is_anonymous', false).order('created_at', { ascending: false }).limit(10),
         supabase.from('community_comments').select('id,content,created_at,post_id').eq('user_id', userId).order('created_at', { ascending: false }).limit(10),
         supabase.from('community_follows').select('id', { count: 'exact', head: true }).eq('following_id', userId),
         supabase.from('community_follows').select('id', { count: 'exact', head: true }).eq('follower_id', userId),
