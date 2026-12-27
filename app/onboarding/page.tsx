@@ -80,11 +80,11 @@ export default function OnboardingPage() {
 
       if (formData.resume) {
         const fileExt = formData.resume.name.split('.').pop();
-        const fileName = `${user.id}-${Date.now()}.${fileExt}`;
+        const fileName = `${user.id}/resume-${Date.now()}.${fileExt}`;
         const { error: uploadError } = await supabase.storage.from('resumes').upload(fileName, formData.resume);
         if (uploadError) throw uploadError;
-        const { data: publicUrlData } = supabase.storage.from('resumes').getPublicUrl(fileName);
-        resumeUrl = publicUrlData.publicUrl;
+        // Private bucket: DB mein sirf file path, public URL nahi
+        resumeUrl = fileName;
       }
 
       const { error: dbError } = await supabase

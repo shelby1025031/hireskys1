@@ -249,13 +249,13 @@ function ProfileContent() {
         if (!event.target.files || event.target.files.length === 0) return;
         
         const file = event.target.files[0];
-        const fileName = `resume-${user.id}-${Math.random()}.pdf`;
+        const fileName = `${user.id}/resume-${Date.now()}.pdf`;
         
-        const { error } = await supabase.storage.from('avatars').upload(fileName, file); 
+        const { error } = await supabase.storage.from('resumes').upload(fileName, file); 
         if (error) throw error;
         
-        const { data } = supabase.storage.from('avatars').getPublicUrl(fileName);
-        setFormData({ ...formData, resume_url: data.publicUrl });
+        // Private bucket: DB mein sirf file path, public URL nahi
+        setFormData({ ...formData, resume_url: fileName });
     } catch (error) {
         alert('Error uploading resume!');
     } finally {

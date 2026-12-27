@@ -144,11 +144,8 @@ export default function ApplyForm({ job, onBack }: ApplyFormProps) {
 
       if (uploadError) throw new Error("Resume upload failed!");
 
-      const { data: publicUrlData } = supabase.storage
-        .from('resumes')
-        .getPublicUrl(filePath);
-
-      const realResumeUrl = publicUrlData.publicUrl;
+      // Private bucket: DB mein sirf file path, public URL nahi
+      const realResumeUrl = filePath;
 
       // 3️⃣ Database mein Application Entry daalo
       const { error: appError } = await supabase

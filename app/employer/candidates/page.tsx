@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { supabase } from '@/lib/supabaseClient';
 import Link from 'next/link';
 import { getActiveWorkspaceId } from '@/lib/workspace';
+import { getResumeSignedUrl } from '@/lib/resumeUrl';
 import { fetchStagesByJob, sortedStages, kindOfStatus, stageByKind, STAGE_COLORS, KIND_COLUMNS, PipelineStage, StageKind } from '@/lib/pipeline';
 import { 
   Users, Search, Clock, Globe,Lock, FileText, 
@@ -31,6 +32,7 @@ export default function CandidatesBoard() {
   const [savingDate, setSavingDate] = useState(false);
   // 👇 YAHAN YE NAYI STATE ADD KARO 👇
   const [showResume, setShowResume] = useState(false);
+  const [resumeSignedUrl, setResumeSignedUrl] = useState<string | null>(null);
   // 🟢 VIP JADOO: Private Notes State
   const [noteText, setNoteText] = useState("");
   const [savingNote, setSavingNote] = useState(false);
@@ -1381,7 +1383,12 @@ const getCountryCode = (countryName: string) => {
                 {/* Resume Button */}
   {selectedCandidate.resume_url && (
     <button 
-      onClick={() => setShowResume(true)} 
+      onClick={async () => {
+        const url = await getResumeSignedUrl(selectedCandidate.resume_url);
+        if (!url) { alert('Resume khul nahi saka. Dobara try karein.'); return; }
+        setResumeSignedUrl(url);
+        setShowResume(true);
+      }} 
       className="w-full flex items-center justify-between p-4 rounded border border-[#999999] bg-[#eef4fb] hover:bg-[#eef4fb] group"
     >
       <span className="text-sm font-bold text-[#0000cc] flex items-center gap-2"><FileText size={16}/> View Resume / CV</span>
@@ -1536,7 +1543,7 @@ const getCountryCode = (countryName: string) => {
               </h3>
               <div className="flex items-center gap-2">
                 <a 
-                  href={selectedCandidate.resume_url} 
+                  href={resumeSignedUrl || '#'} 
                   target="_blank" 
                   rel="noopener noreferrer" 
                   className="px-3 py-1.5 text-xs font-bold text-[#0000cc] hover:bg-[#eef4fb] rounded-lg border border-[#999999] hidden sm:block"
@@ -1544,7 +1551,7 @@ const getCountryCode = (countryName: string) => {
                   Open in New Tab
                 </a>
                 <button 
-                  onClick={() => setShowResume(false)} 
+                  onClick={() => { setShowResume(false); setResumeSignedUrl(null); }} 
                   className="p-1.5 text-[#777777] hover:text-red-500 hover:bg-red-50 rounded-full"
                 >
                   <X size={24} />
@@ -1555,7 +1562,7 @@ const getCountryCode = (countryName: string) => {
             {/* Iframe Viewer */}
             <div className="flex-1 w-full bg-white relative">
               <iframe 
-                src={`${selectedCandidate.resume_url}#view=FitH`} 
+                src={`${resumeSignedUrl}#view=FitH`} 
                 className="w-full h-full border-none absolute inset-0"
                 title="Resume Viewer"
               />

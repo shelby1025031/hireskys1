@@ -123,11 +123,6 @@ export default function PublicProfile({ params }: { params: Promise<{ id: string
                                 <Mail size={18} /> Hire Me
                             </a>
 
-                            {profile.resume_url && (
-                                <a href={profile.resume_url} target="_blank" rel="noreferrer" className="px-5 py-3 border border-[#dddddd] hover:bg-[#eef4fb] rounded font-bold flex items-center justify-center gap-2 text-[#333333]">
-                                    <Download size={18} />
-                                </a>
-                            )}
                         </div>
                     </div>
 
