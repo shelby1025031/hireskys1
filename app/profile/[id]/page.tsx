@@ -9,6 +9,7 @@ import {
   User, ExternalLink, Trophy, Award, Star, Phone, AtSign, Globe
 } from 'lucide-react';
 import { notFound } from 'next/navigation';
+import CommunityActivity from '@/components/community/CommunityActivity';
 
 export default function PublicProfile({ params }: { params: Promise<{ id: string }> }) {
   const { id } = React.use(params);
@@ -318,6 +319,7 @@ export default function PublicProfile({ params }: { params: Promise<{ id: string
 
             </div>
         </div>
+        <CommunityActivity userId={id} />
 
       </main>
     </div>

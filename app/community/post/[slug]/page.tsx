@@ -6,6 +6,8 @@ import Navbar from '@/components/Navbar';
 import VoteButton from '@/components/community/VoteButton';
 import ReportButton from '@/components/community/ReportButton';
 import CommentSection from './CommentSection';
+import FollowButton from '@/components/community/FollowButton';
+import BadgeChips from '@/components/community/BadgeChips';
 
 async function getPost(slug: string): Promise<CommunityPost | null> {
   const { data } = await supabase.from('community_posts').select('*')
@@ -39,9 +41,14 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
     <Navbar />
     <main className="hs-wrap py-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <div className="hs-meta" style={{ fontSize: 13 }}>
-        {post.space_tag} · {post.is_anonymous ? 'Anonymous' : post.author_name} ·{' '}
-        {new Date(post.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+      <div className="hs-meta flex items-center flex-wrap gap-2" style={{ fontSize: 13 }}>
+        <span>{post.space_tag} ·{' '}
+        {post.is_anonymous || !post.user_id ? (post.is_anonymous ? 'Anonymous' : post.author_name) : (
+          <a href={`/profile/${post.user_id}`} className="hs-link">{post.author_name || 'Remote worker'}</a>
+        )}
+        {!post.is_anonymous && <BadgeChips userId={post.user_id} />}
+        {' '}· {new Date(post.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</span>
+        {!post.is_anonymous && <FollowButton targetId={post.user_id} />}
       </div>
       <h1 className="font-bold" style={{ fontSize: 26 }}>{post.title}</h1>
       {post.image_url && (
@@ -53,7 +60,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
         <VoteButton postId={post.id} initial={post.upvotes} />
         <ReportButton postId={post.id} />
       </div>
-      <CommentSection postId={post.id} />
+      <CommentSection postId={post.id} postAuthorId={post.is_anonymous ? null : post.user_id} />
     </main>
     </>
   );

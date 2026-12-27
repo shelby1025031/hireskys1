@@ -95,11 +95,15 @@ useEffect(() => {
     }
   }, [user]);
 
-  const handleNotificationClick = async (notifId: string, postId: string) => {
-    setNotifications(notifications.map(n => n.id === notifId ? { ...n, is_read: true } : n));
-    await supabase.from('community_notifications').update({ is_read: true }).eq('id', notifId);
+  const handleNotificationClick = async (notif: any) => {
+    setNotifications(notifications.map(n => n.id === notif.id ? { ...n, is_read: true } : n));
+    await supabase.from('community_notifications').update({ is_read: true }).eq('id', notif.id);
     setShowNotifs(false);
-    router.push(`/community/${postId}`);
+    if (notif.type === 'follow' && notif.sender_id) { router.push(`/profile/${notif.sender_id}`); return; }
+    if (notif.post_id) {
+      const { data } = await supabase.from('community_posts').select('slug').eq('id', notif.post_id).single();
+      router.push(data?.slug ? `/community/post/${data.slug}` : '/community');
+    }
   };
   // 🚀 MARK ALL AS READ FUNCTION
   const handleMarkAllAsRead = async (e: React.MouseEvent) => {
@@ -195,15 +199,20 @@ useEffect(() => {
                         notifications.map((notif) => (
                           <span
                             key={notif.id}
-                            onClick={() => handleNotificationClick(notif.id, notif.post_id)}
+                            onClick={() => handleNotificationClick(notif)}
                             className="block px-3 py-2 cursor-pointer"
                             style={{ borderBottom: '1px solid #eeeeee', background: !notif.is_read ? '#eef4fb' : '#ffffff' }}
                           >
-                            <b>{notif.sender_name}</b> {notif.type === 'reply' ? 'replied to you.' : 'commented on your post.'}
+                            <b>{notif.sender_name}</b> {notif.type === 'follow' ? 'started following you.' : notif.type === 'reply' ? 'replied to your comment.' : 'commented on your post.'}
                             {!notif.is_read && <span style={{ color: '#0000cc' }}> •</span>}
                           </span>
                         ))
                       )}
+                    </span>
+                    <span className="block px-3 py-2 text-center" style={{ borderTop: '1px solid #dddddd' }}>
+                      <Link href="/community/notifications" onClick={() => setShowNotifs(false)} className="hs-link" style={{ fontSize: '13px' }}>
+                        View all notifications
+                      </Link>
                     </span>
                     {notifications.length > 0 && (
                       <span className="block px-3 py-2 text-center" style={{ borderTop: '1px solid #dddddd' }}>

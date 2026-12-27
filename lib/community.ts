@@ -61,3 +61,15 @@ export function stripHtmlToText(input: string | null | undefined): string {
     .replace(/\n{3,}/g, '\n\n')
     .trim();
 }
+
+export type BadgeStats = { posts: number; comments: number; upvotesReceived: number; scamPosts: number; founding: boolean };
+export function computeBadges(s: BadgeStats): string[] {
+  const b: string[] = [];
+  if (s.founding) b.push('Founding Member');
+  if (s.scamPosts >= 1) b.push('Scam Spotter');
+  if (s.posts >= 5) b.push('5 Posts');
+  else if (s.posts >= 1) b.push('First Post');
+  if (s.comments >= 10) b.push('10 Comments');
+  if (s.upvotesReceived >= 50) b.push('50 Upvotes Received');
+  return b;
+}
