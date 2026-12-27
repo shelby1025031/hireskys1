@@ -7,6 +7,7 @@ import CategorySection from "@/components/CategorySection";
 import MoneytizerMegabanner from "@/components/MoneytizerMegabanner";
 import InFeedAd from "@/components/InFeedAd";
 import LensaSponsoredJobs from "@/components/LensaSponsoredJobs";
+import PromotedJobs from "@/components/PromotedJobs";
 import { typesenseSearchClient } from '@/lib/typesenseClient';
 import { CATEGORIES } from '@/lib/categories'; 
 import { countryMap, COUNTRIES } from '@/lib/country';
@@ -284,6 +285,8 @@ useEffect(() => {
                 params.append('location', userProfile.country);
             }
 
+            params.append('count', '5');
+
             if (params.toString()) {
                 apiUrl += `?${params.toString()}`;
             }
@@ -292,9 +295,8 @@ useEffect(() => {
             const data = await res.json();
             
             if (data.jobs && data.jobs.length > 0) {
-                // Shuffle karke feed ke liye save kar lo
-                const shuffled = data.jobs.sort(() => 0.5 - Math.random());
-                setSponsoredJobs(shuffled.slice(0, 3));
+                // Server ranking hi rakho (shuffle nahi) — best matched jobs upar
+                setSponsoredJobs(data.jobs.slice(0, 5));
             } else {
                 setSponsoredJobs([]); 
             }
@@ -1211,6 +1213,7 @@ return (
                   <h3 className="font-bold">No jobs found</h3>
                   <p>Try adjusting your search filters.</p>
                 </div>
+                <PromotedJobs query={searchQuery.trim() || activeSubTag || (activeCategory !== 'All' ? activeCategory : undefined)} count={5} heading="More remote jobs" />
                 <LensaSponsoredJobs jobs={lensaJobs} />
               </>
             ) : (
@@ -1245,6 +1248,8 @@ return (
                 if (index === 0) currentSponsoredJob = sponsoredJobs[0];
                 if (index === 4) currentSponsoredJob = sponsoredJobs[1];
                 if (index === 9) currentSponsoredJob = sponsoredJobs[2];
+                if (index === 14) currentSponsoredJob = sponsoredJobs[3];
+                if (index === 19) currentSponsoredJob = sponsoredJobs[4];
 
                 return (
                   <React.Fragment key={`wrap-${job.id}`}>

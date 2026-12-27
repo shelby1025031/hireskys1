@@ -56,7 +56,7 @@ function jobText(job: WhatJobsJob): string {
     .join(' ');
 }
 
-function filterJobs(jobs: WhatJobsJob[], keywordTerms: string[]): WhatJobsJob[] {
+function filterJobs(jobs: WhatJobsJob[], keywordTerms: string[], count: number): WhatJobsJob[] {
   const seenCompanies = new Set<string>();
   const seenTitles = new Set<string>();
   const scored: { job: WhatJobsJob; score: number }[] = [];
@@ -88,7 +88,7 @@ function filterJobs(jobs: WhatJobsJob[], keywordTerms: string[]): WhatJobsJob[] 
     scored.push({ job, score });
   }
 
-  return scored.sort((a, b) => b.score - a.score).slice(0, 3).map((s) => s.job);
+  return scored.sort((a, b) => b.score - a.score).slice(0, count).map((s) => s.job);
 }
 
 export async function GET(request: Request) {
@@ -97,6 +97,8 @@ export async function GET(request: Request) {
   // Frontend se aane wale params
   const query = searchParams.get('query') || '';
   const location = searchParams.get('location') || '';
+  // Kitni Promoted jobs chahiye (listing 5, job detail 2, default 3, max 5)
+  const count = Math.min(5, Math.max(1, parseInt(searchParams.get('count') || '3', 10) || 3));
 
   // 🕵️ IP & User Agent (pehla IP sirf; UA se slash hatao — slash feed request corrupt karta hai)
   const user_ip = (request.headers.get('x-forwarded-for') || '127.0.0.1').split(',')[0].trim();
@@ -138,7 +140,7 @@ export async function GET(request: Request) {
   }
 
   // 💾 Cache check
-  const cacheKey = `${publisherId}:${finalKeyword}`;
+  const cacheKey = `${publisherId}:${finalKeyword}:${count}`;
   const cached = cache.get(cacheKey);
   if (cached && Date.now() - cached.at < CACHE_MS) {
     return NextResponse.json({
@@ -164,7 +166,7 @@ export async function GET(request: Request) {
         // Sirf remote + category-matched jobs, top 3. Kam pass hon toh kam hi
         // dikhao — on-site jobs se padding nahi (invalid clicks + trust loss).
         const terms = finalKeyword.toLowerCase().split(/\s+/);
-        const jobs = filterJobs(data.data, terms);
+        const jobs = filterJobs(data.data, terms, count);
         cache.set(cacheKey, { at: Date.now(), jobs });
         return NextResponse.json({
             jobs,

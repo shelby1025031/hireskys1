@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import Navbar from '@/components/Navbar';
 import JobAlertCard from '@/components/JobAlertCard';
+import PromotedJobs from '@/components/PromotedJobs';
 import { typesenseSearchClient } from '@/lib/typesenseClient';
 import { CATEGORIES, findCategoryKeyBySlug } from '@/lib/categories';
 
@@ -107,6 +108,11 @@ export default async function CategoryPage({ params }: Props) {
         </div>
 
         <JobAlertCard categoryLabel={categoryKey} skills={data.sub.slice(0, 5)} />
+
+        {/* 🌟 PROMOTED REMOTE JOBS — category-matched */}
+        <div className="mb-8">
+          <PromotedJobs query={categoryKey} count={5} heading="More remote jobs" />
+        </div>
 
         {introText && (
           <div className="mb-8 space-y-4">

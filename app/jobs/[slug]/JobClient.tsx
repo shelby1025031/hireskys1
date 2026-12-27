@@ -14,6 +14,7 @@ import toast, { Toaster } from 'react-hot-toast';
 import MoneytizerMegabanner from '@/components/MoneytizerMegabanner';
 import InFeedAd from '@/components/InFeedAd';
 import LensaSponsoredJobs from '@/components/LensaSponsoredJobs';
+import PromotedJobs from '@/components/PromotedJobs';
 import JobAlertCard from '@/components/JobAlertCard';
 import { CATEGORIES } from '@/lib/categories';
 // 📝 CATEGORY CONTEXT BLURBS (HireSkys original editorial, per category)
@@ -863,6 +864,12 @@ const handleApply = async () => {
           <li style={{ marginBottom: 8 }}><strong>The employer reviews.</strong> Shortlisting is done by the employer, not by HireSkys, so the timeline and next steps come from them.</li>
           <li style={{ marginBottom: 8 }}><strong>Hear back directly.</strong> If shortlisted, the employer contacts you directly. Applying through HireSkys is free for jobseekers — never pay for a job application.</li>
         </ol>
+
+        {/* 🌟 PROMOTED REMOTE JOBS — Similar Opportunities se PEHLE, us ke upar */}
+        <div style={{ marginTop: 32 }}>
+          <hr className="hs-rule" style={{ marginBottom: 24 }} />
+          <PromotedJobs query={job.category || job.title} count={2} heading="Promoted remote jobs" />
+        </div>
 
         {/* 🌟 SIMILAR OPPORTUNITIES — plain job rows */}
         {relatedJobs.length > 0 && (
