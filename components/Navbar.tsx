@@ -150,6 +150,7 @@ useEffect(() => {
           {pathname !== '/onboarding' && (
             <Link href="/companies" className="hs-link">Companies</Link>
           )}
+          <Link href="/community" className="hs-link">Community</Link>
           <Link href="/contact" className="hs-link">Contact</Link>
           <Link href="/mcp" className="hs-link">MCP AI Search</Link>
           {!user && (
@@ -289,6 +290,9 @@ useEffect(() => {
                 Top Companies
               </Link>
             )}
+            <Link href="/community" onClick={() => setIsOpen(false)} className="hs-link">
+              Community
+            </Link>
             <Link href="/contact" onClick={() => setIsOpen(false)} className="hs-link">
               Contact Us
             </Link>

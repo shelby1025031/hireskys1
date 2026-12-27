@@ -1,0 +1,56 @@
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { supabase } from '@/lib/supabaseClient';
+import type { CommunityPost } from '@/lib/community';
+import VoteButton from '@/components/community/VoteButton';
+import ReportButton from '@/components/community/ReportButton';
+import CommentSection from './CommentSection';
+
+async function getPost(slug: string): Promise<CommunityPost | null> {
+  const { data } = await supabase.from('community_posts').select('*')
+    .eq('slug', slug).eq('status', 'approved').single();
+  return (data as CommunityPost) || null;
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const post = await getPost((await params).slug);
+  if (!post) return { title: 'Post not found | HireSkys Community' };
+  return {
+    title: `${post.title} | HireSkys Community`,
+    description: post.content.slice(0, 155),
+    alternates: { canonical: `https://www.hireskys.com/community/post/${post.slug}` },
+  };
+}
+export const revalidate = 300;
+
+export default async function PostPage({ params }: { params: Promise<{ slug: string }> }) {
+  const post = await getPost((await params).slug);
+  if (!post) return notFound();
+  const schema = {
+    '@context': 'https://schema.org', '@type': 'DiscussionForumPosting',
+    headline: post.title, text: post.content, datePublished: post.created_at,
+    author: { '@type': 'Person', name: post.is_anonymous ? 'Anonymous' : post.author_name || 'Remote worker' },
+    url: `https://www.hireskys.com/community/post/${post.slug}`,
+    ...(post.image_url ? { image: post.image_url } : {}),
+  };
+  return (
+    <main className="hs-wrap py-6">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      <div className="hs-meta" style={{ fontSize: 13 }}>
+        {post.space_tag} · {post.is_anonymous ? 'Anonymous' : post.author_name} ·{' '}
+        {new Date(post.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+      </div>
+      <h1 className="font-bold" style={{ fontSize: 26 }}>{post.title}</h1>
+      {post.image_url && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={post.image_url} alt={post.title} style={{ maxWidth: '100%', margin: '12px 0' }} />
+      )}
+      <div style={{ whiteSpace: 'pre-wrap', marginTop: 12 }}>{post.content}</div>
+      <div className="flex gap-4 mt-4">
+        <VoteButton postId={post.id} initial={post.upvotes} />
+        <ReportButton postId={post.id} />
+      </div>
+      <CommentSection postId={post.id} />
+    </main>
+  );
+}

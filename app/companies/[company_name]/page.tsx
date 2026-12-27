@@ -9,6 +9,7 @@ import type { Metadata } from 'next';
 import dynamic from 'next/dynamic';
 // ✅ ISKO BAQI IMPORTS KE SATH UPAR LAGA DO
 import MoneytizerMegabanner from '@/components/MoneytizerMegabanner';
+import CompanyReviews from '@/components/community/CompanyReviews';
 // Salary parsing/formatting — annual-only rules live in lib/salary.ts
 import { toAnnualRange, formatAnnualSalary } from '@/lib/salary';
 // 👇 FIX: Faster Page Load (Server Response Time improve karega)
@@ -426,6 +427,10 @@ export default async function CompanyPage({ params, searchParams }: Props) {
             </div>
           )}
         </div>
+      </div>
+
+      <div className="hs-wrap">
+        <CompanyReviews companySlug={slug} companyName={companyName} />
       </div>
 
       {/* Sticky Mobile CTA (Company Page) */}

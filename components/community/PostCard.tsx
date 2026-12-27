@@ -1,0 +1,22 @@
+import Link from 'next/link';
+import type { CommunityPost } from '@/lib/community';
+import { TOPICS } from '@/lib/community';
+
+export default function PostCard({ post }: { post: CommunityPost }) {
+  const topic = TOPICS.find(t => t.tag === post.space_tag)?.label || post.space_tag || 'General';
+  return (
+    <article className="border-b border-[#dddddd] py-4">
+      <div className="hs-meta" style={{ fontSize: '13px' }}>
+        {topic} · {post.is_anonymous ? 'Anonymous' : post.author_name || 'Remote worker'} ·{' '}
+        {new Date(post.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+      </div>
+      <Link href={`/community/post/${post.slug}`} className="hs-job-title" style={{ textDecoration: 'none' }}>
+        {post.title}
+      </Link>
+      <p className="hs-meta" style={{ marginTop: 4 }}>
+        {post.content.slice(0, 180)}{post.content.length > 180 ? '…' : ''}
+      </p>
+      <div className="hs-meta" style={{ fontSize: '13px' }}>▲ {post.upvotes} · {post.views} views</div>
+    </article>
+  );
+}

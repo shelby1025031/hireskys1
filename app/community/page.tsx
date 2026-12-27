@@ -1,0 +1,42 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { supabase } from '@/lib/supabaseClient';
+import { TOPICS, type CommunityPost } from '@/lib/community';
+import PostCard from '@/components/community/PostCard';
+
+export const metadata: Metadata = {
+  title: 'Remote Workers Community | HireSkys',
+  description: 'Remote workers ki community: scam alerts, interview experiences, salary discussion aur remote tools par asal tajurbat.',
+  alternates: { canonical: 'https://www.hireskys.com/community' },
+};
+export const revalidate = 300;
+
+export default async function CommunityPage({ searchParams }: { searchParams: Promise<{ topic?: string; q?: string }> }) {
+  const { topic, q } = await searchParams;
+  let query = supabase.from('community_posts').select('*')
+    .eq('status', 'approved').order('created_at', { ascending: false }).limit(50);
+  if (topic) query = query.eq('space_tag', topic);
+  if (q) query = query.ilike('title', `%${q}%`);
+  const { data } = await query;
+  const posts = (data as CommunityPost[]) || [];
+
+  return (
+    <main className="hs-wrap py-6">
+      <h1 className="font-bold" style={{ fontSize: 26 }}>Remote Workers Community</h1>
+      <p className="hs-meta">Scam alerts, interview experiences, salary discussion — remote workers ke asal tajurbat.</p>
+      <div className="flex flex-wrap gap-3 my-4" style={{ fontSize: 15 }}>
+        <Link href="/community" className="hs-link">All</Link>
+        {TOPICS.map(t => (
+          <Link key={t.tag} href={`/community?topic=${t.tag}`} className="hs-link">{t.label}</Link>
+        ))}
+        <Link href="/community/new" className="hs-btn-orange" style={{ padding: '3px 12px' }}>New Post</Link>
+      </div>
+      <form method="get" className="my-3">
+        <input name="q" defaultValue={q || ''} placeholder="Community mein search karein…" className="hs-input" />
+      </form>
+      {posts.length === 0
+        ? <p className="hs-meta">Abhi is topic mein koi post nahi. Pehli post aap karein.</p>
+        : posts.map(p => <PostCard key={p.id} post={p} />)}
+    </main>
+  );
+}
