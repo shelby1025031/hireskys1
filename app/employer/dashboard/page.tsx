@@ -28,6 +28,11 @@ const [selectedCandidate, setSelectedCandidate] = useState<any>(null);
   const [stagesByJob, setStagesByJob] = useState<Record<number, PipelineStage[]>>({});
   const [noteText, setNoteText] = useState("");
   const [savingNote, setSavingNote] = useState(false);
+  const [inlineMessage, setInlineMessage] = useState<string | null>(null);
+  const showInlineMessage = (message: string) => {
+    setInlineMessage(message);
+    setTimeout(() => setInlineMessage(null), 5000);
+  };
 
   useEffect(() => {
     if (selectedCandidate) {
@@ -49,7 +54,7 @@ const [selectedCandidate, setSelectedCandidate] = useState<any>(null);
       if (error) throw error;
       fetchDashboardData(); // Dashboard ke counters update karne ke liye
     } catch (error: any) {
-      alert("Status update fail ho gaya: " + error.message);
+      showInlineMessage("The status could not be updated. Please try again.");
     }
   }
 
@@ -70,7 +75,7 @@ const [selectedCandidate, setSelectedCandidate] = useState<any>(null);
       ));
       setSelectedCandidate({ ...selectedCandidate, employer_notes: noteText });
     } catch (error: any) {
-      alert("Note save fail ho gaya: " + error.message);
+      showInlineMessage("The note could not be saved. Please try again.");
     } finally {
       setSavingNote(false);
     }
@@ -183,6 +188,14 @@ const [selectedCandidate, setSelectedCandidate] = useState<any>(null);
 
   return (
     <div className="hs-wrap space-y-8 animate-in fade-in">
+      {inlineMessage && (
+        <div className="flex items-center justify-between gap-4 border border-rose-200 bg-rose-50 text-rose-800 rounded p-4" role="alert">
+          <p className="text-sm font-bold flex items-center gap-2"><AlertCircle size={16} /> {inlineMessage}</p>
+          <button onClick={() => setInlineMessage(null)} className="p-1.5 text-rose-600 hover:bg-rose-100 rounded" title="Dismiss">
+            <X size={18} />
+          </button>
+        </div>
+      )}
       
       {/* 🚀 TOP ACTION BAR */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 bg-white p-6 rounded border border-[#dddddd]">
@@ -621,7 +634,7 @@ const [selectedCandidate, setSelectedCandidate] = useState<any>(null);
                 </h3>
                 
                 {selectedCandidate.resume_url && (
-                  <a href="#" onClick={async (e) => { e.preventDefault(); const url = await getResumeSignedUrl(selectedCandidate.resume_url); if (url) window.open(url, '_blank', 'noopener'); else alert('The resume could not be opened. Please try again.'); }} className="flex items-center justify-between p-4 rounded border border-[#999999] bg-[#eef4fb] hover:bg-[#eef4fb] group">
+                  <a href="#" onClick={async (e) => { e.preventDefault(); const url = await getResumeSignedUrl(selectedCandidate.resume_url); if (url) window.open(url, '_blank', 'noopener'); else showInlineMessage('The resume could not be opened. Please try again.'); }} className="flex items-center justify-between p-4 rounded border border-[#999999] bg-[#eef4fb] hover:bg-[#eef4fb] group">
                     <span className="text-sm font-bold text-[#0000cc] flex items-center gap-2"><FileText size={16}/> View Resume / CV</span>
                     <ChevronRight size={18} className="text-[#0000cc] group-hover:translate-x-1" />
                   </a>
