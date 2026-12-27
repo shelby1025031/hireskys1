@@ -11,75 +11,163 @@ const PUBLISHER_MAP: Record<string, string> = {
   'default': '6979' // Agar in mein se koi nahi, toh default US
 };
 
+// 🎯 CATEGORY → KEYWORD MAPPING (HireSkys categories ke liye saaf keywords)
+const CATEGORY_KEYWORDS: Record<string, string> = {
+  'development': 'software developer',
+  'mobile app': 'mobile developer',
+  'ai & machine learning': 'machine learning engineer',
+  'design & creative': 'graphic designer',
+  'video & animation': 'video editor',
+  'audio & voice': 'voice over',
+  'writing & translation': 'content writer',
+  'marketing & sales': 'digital marketing',
+  'admin & support': 'virtual assistant',
+  'customer service': 'customer support',
+  'finance & accounting': 'accountant',
+  'legal & hr': 'recruiter',
+  'education & coaching': 'online tutor',
+  'data science & analytics': 'data analyst',
+  'engineering & architecture': 'cad designer',
+};
+
+// 🔍 REMOTE / ON-SITE SIGNALS (post-filter ke liye)
+const REMOTE_RE = /\b(remote|work from home|wfh|fully remote|remote-first|distributed|anywhere)\b/i;
+const ONSITE_RE = /\b(on-site|onsite|in-office|hybrid|must relocate)\b/i;
+const GENERIC_WORDS = new Set(['remote', 'developer', 'engineer', 'specialist', 'the', 'and', 'for']);
+
+// 💾 10-minute cache (publisher + keyword) — API calls kam, homepage tez
+const cache = new Map<string, { at: number; jobs: unknown[] }>();
+const CACHE_MS = 10 * 60 * 1000;
+
+type WhatJobsJob = {
+  title?: string;
+  company?: string;
+  location?: string;
+  snippet?: string;
+  description?: string;
+  url?: string;
+  age_days?: number;
+  [key: string]: unknown;
+};
+
+function jobText(job: WhatJobsJob): string {
+  return [job.title, job.snippet, job.description, job.location, job.company]
+    .filter(Boolean)
+    .join(' ');
+}
+
+function filterJobs(jobs: WhatJobsJob[], keywordTerms: string[]): WhatJobsJob[] {
+  const seenCompanies = new Set<string>();
+  const seenTitles = new Set<string>();
+  const scored: { job: WhatJobsJob; score: number }[] = [];
+
+  for (const job of jobs) {
+    const text = jobText(job);
+    const title = (job.title || '').toLowerCase();
+
+    // Hard filter 1: remote signal lazmi, on-site/hybrid reject
+    if (!REMOTE_RE.test(text) || ONSITE_RE.test(text)) continue;
+
+    // Hard filter 2: category ka koi non-generic term title/snippet mein ho
+    const terms = keywordTerms.filter((t) => !GENERIC_WORDS.has(t));
+    if (terms.length > 0 && !terms.some((t) => text.toLowerCase().includes(t))) continue;
+
+    // Dedupe: ek company ek slot, same title dobara nahi
+    const company = (job.company || '').toLowerCase().trim();
+    const normTitle = title.replace(/[^a-z0-9]+/g, ' ').trim();
+    if (company && seenCompanies.has(company)) continue;
+    if (normTitle && seenTitles.has(normTitle)) continue;
+    if (company) seenCompanies.add(company);
+    if (normTitle) seenTitles.add(normTitle);
+
+    // Score: remote title mein > snippet mein, category title mein > snippet mein, fresh pehle
+    let score = 0;
+    if (REMOTE_RE.test(job.title || '')) score += 3;
+    if (terms.some((t) => title.includes(t))) score += 2;
+    if (typeof job.age_days === 'number') score += Math.max(0, 1 - job.age_days / 30);
+    scored.push({ job, score });
+  }
+
+  return scored.sort((a, b) => b.score - a.score).slice(0, 3).map((s) => s.job);
+}
+
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
-  
+
   // Frontend se aane wale params
   const query = searchParams.get('query') || '';
   const location = searchParams.get('location') || '';
 
-  // 🕵️ IP & User Agent
-  const user_ip = request.headers.get('x-forwarded-for') || '127.0.0.1'; 
-  const user_agent = request.headers.get('user-agent') || 'Mozilla/5.0';
+  // 🕵️ IP & User Agent (pehla IP sirf; UA se slash hatao — slash feed request corrupt karta hai)
+  const user_ip = (request.headers.get('x-forwarded-for') || '127.0.0.1').split(',')[0].trim();
+  const user_agent = (request.headers.get('user-agent') || 'Mozilla').replace(/\//g, ' ');
 
   // 🚀 THE MAGIC HEADER (Vercel automatically adds this based on user's real IP)
   const vercelCountryCode = request.headers.get('x-vercel-ip-country') || '';
 
   let publisherId = PUBLISHER_MAP['default'];
-  let targetLocation = '';
 
   // 🧠 SMART PRIORITY LOGIC (The Geo-Targeting Brain)
+  // NOTE: location param API ko NAHI bhejte — publisher ID pehle hi country select
+  // karta hai, aur API ka location shehar ke liye hai. Country code bhejne se
+  // ranking on-site city jobs ki taraf chali jati thi (27 Dec 2026 pre-check).
   if (location && location.toLowerCase() !== 'worldwide' && location.toLowerCase() !== 'global') {
       // Priority 1: Agar user ne khud filter dropdown se koi location select ki hai
       const locKey = location.toLowerCase();
       if (PUBLISHER_MAP[locKey]) publisherId = PUBLISHER_MAP[locKey];
-      targetLocation = location;
   } else if (vercelCountryCode) {
       // Priority 2: Agar filter khali hai, toh automatically IP se country code (e.g., 'PK', 'IN') uthao
       const codeKey = vercelCountryCode.toLowerCase();
       if (PUBLISHER_MAP[codeKey]) publisherId = PUBLISHER_MAP[codeKey];
-      
-      // Whatjobs ki API ko bhi bata do ke is country ki jobs chahiye
-      targetLocation = vercelCountryCode; 
   }
-
-  // 🔗 WHATJOBS API URL BUILDER
-  const apiUrl = new URL("https://api.whatjobs.com/api/v1/jobs.json");
-  apiUrl.searchParams.append("publisher", publisherId);
-  apiUrl.searchParams.append("user_ip", user_ip);
-  apiUrl.searchParams.append("user_agent", user_agent);
-  apiUrl.searchParams.append("limit", "3");
 
   // 🎯 KEYWORDS SETTING (STRICTLY REMOTE)
   let finalKeyword = "remote"; // Base keyword hamesha remote rahega
 
   if (query) {
-      // Agar user ne "react" search kiya hai, toh API ko "remote react" jayega
-      finalKeyword = `remote ${query}`;
+      // Category hai toh mapped keyword, warna user ki search (e.g. "react")
+      const mapped = CATEGORY_KEYWORDS[query.toLowerCase()];
+      finalKeyword = `remote ${mapped || query}`;
   } else {
       // Agar koi search nahi hai, toh in high-paying roles ke sath remote lag kar jayega
       const rotationQueries = [
-          "software engineer", "react developer", "marketing", "data analyst", "customer support"
+          "software developer", "customer support", "data analyst", "content writer", "virtual assistant"
       ];
       const randomQuery = rotationQueries[Math.floor(Math.random() * rotationQueries.length)];
       finalKeyword = `remote ${randomQuery}`;
   }
 
-  apiUrl.searchParams.append("keyword", finalKeyword);
-
-  // 📍 FINAL LOCATION FILTER
-  if (targetLocation) {
-      apiUrl.searchParams.append("location", targetLocation);
+  // 💾 Cache check
+  const cacheKey = `${publisherId}:${finalKeyword}`;
+  const cached = cache.get(cacheKey);
+  if (cached && Date.now() - cached.at < CACHE_MS) {
+    return NextResponse.json({
+      jobs: cached.jobs,
+      publisher_used: publisherId,
+      auto_detected_country: vercelCountryCode || 'Localhost (No IP)'
+    });
   }
+
+  // 🔗 WHATJOBS API URL BUILDER (limit 50: filter karne ki gunjaish ke liye)
+  const apiUrl = new URL("https://api.whatjobs.com/api/v1/jobs.json");
+  apiUrl.searchParams.append("publisher", publisherId);
+  apiUrl.searchParams.append("user_ip", user_ip);
+  apiUrl.searchParams.append("user_agent", user_agent);
+  apiUrl.searchParams.append("limit", "50");
+  apiUrl.searchParams.append("keyword", finalKeyword);
 
   try {
     const response = await fetch(apiUrl.toString());
     const data = await response.json();
 
     if (data && data.data) {
-        // Return karte waqt humein pata chal jayega ke konsa country detect hua tha
-        return NextResponse.json({ 
-            jobs: data.data, 
+        // Sirf remote + category-matched jobs, top 3. Kam pass hon toh kam hi
+        // dikhao — on-site jobs se padding nahi (invalid clicks + trust loss).
+        const terms = finalKeyword.toLowerCase().split(/\s+/);
+        const jobs = filterJobs(data.data, terms);
+        cache.set(cacheKey, { at: Date.now(), jobs });
+        return NextResponse.json({
+            jobs,
             publisher_used: publisherId,
             auto_detected_country: vercelCountryCode || 'Localhost (No IP)'
         });
@@ -88,6 +176,7 @@ export async function GET(request: Request) {
     }
   } catch (error) {
     console.error("Whatjobs API Error:", error);
-    return NextResponse.json({ error: "Failed to fetch sponsored jobs" }, { status: 500 });
+    // Fail soft: organic listings kabhi block na hon
+    return NextResponse.json({ jobs: [] });
   }
 }
