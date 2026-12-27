@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import { supabase } from '@/lib/supabaseClient';
 import ReportButton from '@/components/community/ReportButton';
+import { stripHtmlToText } from '@/lib/community';
 
 type Comment = { id: string; author_name: string | null; content: string; created_at: string; parent_id: string | null };
 
@@ -9,13 +10,14 @@ export default function CommentSection({ postId }: { postId: string }) {
   const [comments, setComments] = useState<Comment[]>([]);
   const [text, setText] = useState('');
   const [msg, setMsg] = useState('');
+  const [loggedIn, setLoggedIn] = useState<boolean | null>(null);
 
   async function load() {
     const { data } = await supabase.from('community_comments').select('*')
       .eq('post_id', postId).order('created_at', { ascending: true });
     setComments((data as Comment[]) || []);
   }
-  useEffect(() => { load(); }, [postId]);
+  useEffect(() => { load(); supabase.auth.getUser().then(({ data }) => setLoggedIn(!!data.user)); }, [postId]);
 
   async function submit() {
     if (text.trim().length < 2) return;
@@ -40,13 +42,19 @@ export default function CommentSection({ postId }: { postId: string }) {
           <div className="hs-meta" style={{ fontSize: 13 }}>
             {c.author_name || 'Remote worker'} · {new Date(c.created_at).toLocaleDateString('en-US')}
           </div>
-          <div style={{ whiteSpace: 'pre-wrap' }}>{c.content}</div>
+          <div style={{ whiteSpace: 'pre-wrap' }}>{stripHtmlToText(c.content)}</div>
           <ReportButton commentId={c.id} />
         </article>
       ))}
-      <textarea value={text} onChange={e => setText(e.target.value)} rows={3}
-        placeholder="Comment likhein…" className="hs-input w-full mt-4" />
-      <button onClick={submit} className="hs-btn-green mt-2">Comment karein</button>
+      {loggedIn === false ? (
+        <p className="hs-meta mt-4">Comment karne ke liye <a href="/login" className="hs-link">login karein</a>.</p>
+      ) : (
+        <>
+          <textarea value={text} onChange={e => setText(e.target.value)} rows={3}
+            placeholder="Comment likhein…" className="hs-input w-full mt-4" />
+          <button onClick={submit} className="hs-btn-green mt-2">Comment karein</button>
+        </>
+      )}
       {msg && <p className="hs-meta mt-2">{msg}</p>}
     </section>
   );

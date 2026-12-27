@@ -3,9 +3,10 @@ import Link from 'next/link';
 import { supabase } from '@/lib/supabaseClient';
 import { TOPICS, type CommunityPost } from '@/lib/community';
 import PostCard from '@/components/community/PostCard';
+import Navbar from '@/components/Navbar';
 
 export const metadata: Metadata = {
-  title: 'Remote Workers Community | HireSkys',
+  title: 'Remote Workers Community',
   description: 'Remote workers ki community: scam alerts, interview experiences, salary discussion aur remote tools par asal tajurbat.',
   alternates: { canonical: 'https://www.hireskys.com/community' },
 };
@@ -21,6 +22,8 @@ export default async function CommunityPage({ searchParams }: { searchParams: Pr
   const posts = (data as CommunityPost[]) || [];
 
   return (
+    <>
+    <Navbar />
     <main className="hs-wrap py-6">
       <h1 className="font-bold" style={{ fontSize: 26 }}>Remote Workers Community</h1>
       <p className="hs-meta">Scam alerts, interview experiences, salary discussion — remote workers ke asal tajurbat.</p>
@@ -38,5 +41,6 @@ export default async function CommunityPage({ searchParams }: { searchParams: Pr
         ? <p className="hs-meta">Abhi is topic mein koi post nahi. Pehli post aap karein.</p>
         : posts.map(p => <PostCard key={p.id} post={p} />)}
     </main>
+    </>
   );
 }

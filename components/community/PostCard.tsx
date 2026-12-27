@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import type { CommunityPost } from '@/lib/community';
-import { TOPICS } from '@/lib/community';
+import { TOPICS, stripHtmlToText } from '@/lib/community';
 
 export default function PostCard({ post }: { post: CommunityPost }) {
   const topic = TOPICS.find(t => t.tag === post.space_tag)?.label || post.space_tag || 'General';
@@ -14,7 +14,7 @@ export default function PostCard({ post }: { post: CommunityPost }) {
         {post.title}
       </Link>
       <p className="hs-meta" style={{ marginTop: 4 }}>
-        {post.content.slice(0, 180)}{post.content.length > 180 ? '…' : ''}
+        {stripHtmlToText(post.content).slice(0, 180)}{stripHtmlToText(post.content).length > 180 ? '…' : ''}
       </p>
       <div className="hs-meta" style={{ fontSize: '13px' }}>▲ {post.upvotes} · {post.views} views</div>
     </article>

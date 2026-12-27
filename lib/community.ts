@@ -39,3 +39,25 @@ export function validateImage(file: File): string | null {
   if (file.size > MAX_IMAGE_BYTES) return 'Image 5MB se bari hai.';
   return null;
 }
+
+// Purane posts HTML mein save thay (<p>, <strong>, &nbsp; waghera).
+// Render se pehle tags/entities saaf karke plain text paragraphs banao.
+// dangerouslySetInnerHTML kabhi nahi — XSS se bachao.
+export function stripHtmlToText(input: string | null | undefined): string {
+  if (!input) return '';
+  return input
+    .replace(/<\s*br\s*\/?>/gi, '\n')
+    .replace(/<\/\s*(p|div|li|h[1-6]|blockquote|tr)\s*>/gi, '\n\n')
+    .replace(/<\s*li[^>]*>/gi, '• ')
+    .replace(/<[^>]*>/g, '')
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&amp;/gi, '&')
+    .replace(/&lt;/gi, '<')
+    .replace(/&gt;/gi, '>')
+    .replace(/&quot;/gi, '"')
+    .replace(/&#0?39;|&apos;/gi, "'")
+    .replace(/\*\*([^*]+)\*\*/g, '$1')
+    .replace(/[ \t]+/g, ' ')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+}

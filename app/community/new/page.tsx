@@ -1,8 +1,9 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { supabase } from '@/lib/supabaseClient';
 import { TOPICS, slugify, spamSignals, validateImage } from '@/lib/community';
+import Navbar from '@/components/Navbar';
 
 export default function NewPostPage() {
   const router = useRouter();
@@ -13,6 +14,8 @@ export default function NewPostPage() {
   const [file, setFile] = useState<File | null>(null);
   const [msg, setMsg] = useState('');
   const [busy, setBusy] = useState(false);
+  const [loggedIn, setLoggedIn] = useState<boolean | null>(null);
+  useEffect(() => { supabase.auth.getUser().then(({ data }) => setLoggedIn(!!data.user)); }, []);
 
   async function submit() {
     setBusy(true); setMsg('');
@@ -60,7 +63,20 @@ export default function NewPostPage() {
     setBusy(false);
   }
 
+  if (loggedIn === false) {
+    return (
+      <>
+        <Navbar />
+        <main className="hs-wrap py-6">
+          <h1 className="font-bold" style={{ fontSize: 24 }}>New Community Post</h1>
+          <p className="hs-meta mt-3">Post karne ke liye pehle <a href="/login" className="hs-link">login karein</a>.</p>
+        </main>
+      </>
+    );
+  }
   return (
+    <>
+    <Navbar />
     <main className="hs-wrap py-6">
       <h1 className="font-bold" style={{ fontSize: 24 }}>New Community Post</h1>
       <p className="hs-meta">Job post karna mana hai — jobs sirf HireSkys listings se. Scam alert mein company ka naam aur saboot lazmi hai.</p>
@@ -81,5 +97,6 @@ export default function NewPostPage() {
         {msg && <p className="hs-meta">{msg}</p>}
       </div>
     </main>
+    </>
   );
 }
