@@ -7,7 +7,7 @@ import Navbar from '@/components/Navbar';
 
 export const metadata: Metadata = {
   title: 'Remote Workers Community',
-  description: 'Remote workers ki community: scam alerts, interview experiences, salary discussion aur remote tools par asal tajurbat.',
+  description: 'A community for remote workers: scam alerts, interview experiences, salary discussion, and real experiences with remote tools.',
   alternates: { canonical: 'https://www.hireskys.com/community' },
 };
 export const revalidate = 300;
@@ -26,7 +26,7 @@ export default async function CommunityPage({ searchParams }: { searchParams: Pr
     <Navbar />
     <main className="hs-wrap py-6">
       <h1 className="font-bold" style={{ fontSize: 26 }}>Remote Workers Community</h1>
-      <p className="hs-meta">Scam alerts, interview experiences, salary discussion — remote workers ke asal tajurbat.</p>
+      <p className="hs-meta">Scam alerts, interview experiences, and salary discussion — real experiences from remote workers.</p>
       <div className="flex flex-wrap gap-3 my-4" style={{ fontSize: 15 }}>
         <Link href="/community" className="hs-link">All</Link>
         {TOPICS.map(t => (
@@ -35,10 +35,10 @@ export default async function CommunityPage({ searchParams }: { searchParams: Pr
         <Link href="/community/new" className="hs-btn-orange" style={{ padding: '3px 12px' }}>New Post</Link>
       </div>
       <form method="get" className="my-3">
-        <input name="q" defaultValue={q || ''} placeholder="Community mein search karein…" className="hs-input" />
+        <input name="q" defaultValue={q || ''} placeholder="Search the community…" className="hs-input" />
       </form>
       {posts.length === 0
-        ? <p className="hs-meta">Abhi is topic mein koi post nahi. Pehli post aap karein.</p>
+        ? <p className="hs-meta">No posts in this topic yet. Be the first to post.</p>
         : posts.map(p => <PostCard key={p.id} post={p} />)}
     </main>
     </>

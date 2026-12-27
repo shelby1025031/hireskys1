@@ -30,7 +30,7 @@ export default function CommentSection({ postId }: { postId: string }) {
       author_name: profile?.full_name || profile?.username || 'Remote worker',
       author_avatar: profile?.avatar_url || null,
     });
-    if (error) { setMsg('Comment save nahi hua.'); return; }
+    if (error) { setMsg('Your comment could not be saved.'); return; }
     setText(''); load();
   }
 
@@ -47,12 +47,12 @@ export default function CommentSection({ postId }: { postId: string }) {
         </article>
       ))}
       {loggedIn === false ? (
-        <p className="hs-meta mt-4">Comment karne ke liye <a href="/login" className="hs-link">login karein</a>.</p>
+        <p className="hs-meta mt-4">Please <a href="/login" className="hs-link">log in</a> to comment.</p>
       ) : (
         <>
           <textarea value={text} onChange={e => setText(e.target.value)} rows={3}
-            placeholder="Comment likhein…" className="hs-input w-full mt-4" />
-          <button onClick={submit} className="hs-btn-green mt-2">Comment karein</button>
+            placeholder="Write a comment…" className="hs-input w-full mt-4" />
+          <button onClick={submit} className="hs-btn-green mt-2">Post Comment</button>
         </>
       )}
       {msg && <p className="hs-meta mt-2">{msg}</p>}

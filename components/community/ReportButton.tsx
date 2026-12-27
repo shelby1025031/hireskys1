@@ -7,7 +7,7 @@ export default function ReportButton({ postId, commentId }: { postId?: string; c
   async function report() {
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) { window.location.href = '/login'; return; }
-    const reason = window.prompt('Report ki wajah likhein (spam, scam, galat maloomat):');
+    const reason = window.prompt('Why are you reporting this? (spam, scam, misleading information):');
     if (!reason) return;
     const { error } = await supabase.from('community_reports')
       .insert({ reporter_id: user.id, post_id: postId || null, comment_id: commentId || null, reason });

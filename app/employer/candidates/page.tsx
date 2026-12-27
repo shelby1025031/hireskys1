@@ -1385,7 +1385,7 @@ const getCountryCode = (countryName: string) => {
     <button 
       onClick={async () => {
         const url = await getResumeSignedUrl(selectedCandidate.resume_url);
-        if (!url) { alert('Resume khul nahi saka. Dobara try karein.'); return; }
+        if (!url) { alert('The resume could not be opened. Please try again.'); return; }
         setResumeSignedUrl(url);
         setShowResume(true);
       }} 

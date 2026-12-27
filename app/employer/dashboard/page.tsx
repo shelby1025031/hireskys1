@@ -621,7 +621,7 @@ const [selectedCandidate, setSelectedCandidate] = useState<any>(null);
                 </h3>
                 
                 {selectedCandidate.resume_url && (
-                  <a href="#" onClick={async (e) => { e.preventDefault(); const url = await getResumeSignedUrl(selectedCandidate.resume_url); if (url) window.open(url, '_blank', 'noopener'); else alert('Resume khul nahi saka. Dobara try karein.'); }} className="flex items-center justify-between p-4 rounded border border-[#999999] bg-[#eef4fb] hover:bg-[#eef4fb] group">
+                  <a href="#" onClick={async (e) => { e.preventDefault(); const url = await getResumeSignedUrl(selectedCandidate.resume_url); if (url) window.open(url, '_blank', 'noopener'); else alert('The resume could not be opened. Please try again.'); }} className="flex items-center justify-between p-4 rounded border border-[#999999] bg-[#eef4fb] hover:bg-[#eef4fb] group">
                     <span className="text-sm font-bold text-[#0000cc] flex items-center gap-2"><FileText size={16}/> View Resume / CV</span>
                     <ChevronRight size={18} className="text-[#0000cc] group-hover:translate-x-1" />
                   </a>

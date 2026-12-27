@@ -35,8 +35,8 @@ export const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 export const ALLOWED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp']; // SVG band
 
 export function validateImage(file: File): string | null {
-  if (!ALLOWED_IMAGE_TYPES.includes(file.type)) return 'Sirf JPG, PNG ya WebP image allowed hai.';
-  if (file.size > MAX_IMAGE_BYTES) return 'Image 5MB se bari hai.';
+  if (!ALLOWED_IMAGE_TYPES.includes(file.type)) return 'Only JPG, PNG, or WebP images are allowed.';
+  if (file.size > MAX_IMAGE_BYTES) return 'The image must be 5MB or smaller.';
   return null;
 }
 
