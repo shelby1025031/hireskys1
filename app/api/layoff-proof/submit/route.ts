@@ -3,6 +3,12 @@
 // -> upload CV to the private resumes bucket -> parse -> analyse on live
 // data -> save as pending_review for manual approval -> confirmation email.
 // The report itself is never sent from here; a person approves it first.
+//
+// Signed-in users (user order, 28 Dec 2026) see no name/email fields, only
+// the CV upload. Their request carries the Supabase access token and the
+// email/name come from the verified session here — anything the client
+// sends in those fields is ignored. Guests keep the full form and the
+// original validation below.
 
 import { NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
@@ -44,6 +50,34 @@ async function verifyTurnstile(token: string | null, ip: string): Promise<boolea
   }
 }
 
+// Same token verification as the admin route: anon client + Bearer token,
+// then auth.getUser(token) asks Supabase who this really is.
+async function sessionIdentity(
+  request: Request
+): Promise<{ email: string; name: string | null } | 'invalid' | null> {
+  const auth = request.headers.get('authorization') || '';
+  const token = auth.startsWith('Bearer ') ? auth.slice(7) : '';
+  if (!token) return null; // guest submission
+  const client = createClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL as string,
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY as string,
+    { global: { headers: { Authorization: `Bearer ${token}` } } }
+  );
+  const { data, error } = await client.auth.getUser(token);
+  if (error || !data.user?.email) return 'invalid';
+  const meta = (data.user.user_metadata || {}) as Record<string, unknown>;
+  const metaName =
+    typeof meta.full_name === 'string'
+      ? meta.full_name
+      : typeof meta.name === 'string'
+        ? meta.name
+        : '';
+  return {
+    email: data.user.email.trim().toLowerCase(),
+    name: metaName.trim().slice(0, 120) || null,
+  };
+}
+
 export async function POST(request: Request) {
   let form: FormData;
   try {
@@ -52,8 +86,21 @@ export async function POST(request: Request) {
     return fail('We could not read that submission. Please try again.');
   }
 
-  const name = String(form.get('name') || '').trim().slice(0, 120) || null;
-  const email = String(form.get('email') || '').trim().toLowerCase();
+  const identity = await sessionIdentity(request);
+  if (identity === 'invalid') {
+    return fail(
+      'Your sign-in session has expired. Please sign in again and resubmit your CV.',
+      401
+    );
+  }
+
+  // Signed-in: identity from the verified session only. Guest: typed fields.
+  const name = identity
+    ? identity.name
+    : String(form.get('name') || '').trim().slice(0, 120) || null;
+  const email = identity
+    ? identity.email
+    : String(form.get('email') || '').trim().toLowerCase();
   const fieldRaw = String(form.get('field') || '').trim();
   const field = (CATEGORIES as readonly string[]).includes(fieldRaw) ? fieldRaw : null;
   const consentReport = String(form.get('consentReport') || '') === 'true';
@@ -64,7 +111,7 @@ export async function POST(request: Request) {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
     return fail('Please enter a valid email address — your report is delivered by email.');
   }
-  if (DISPOSABLE.some((d) => email.endsWith('@' + d))) {
+  if (!identity && DISPOSABLE.some((d) => email.endsWith('@' + d))) {
     return fail('Please use a real email address so your report can reach you.');
   }
   if (!consentReport) {
@@ -172,6 +219,9 @@ export async function POST(request: Request) {
     ok: true,
     message:
       'Your CV is in. Your detailed roadmap will arrive by email within 2 hours after review.',
+    // The address the report will go to, so the success panel shows the
+    // server-recorded email (account email for signed-in users).
+    email,
     confirmationEmailSent: confirmation.sent,
   });
 }

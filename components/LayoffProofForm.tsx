@@ -1,8 +1,9 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { Turnstile } from '@marsidev/react-turnstile';
+import { supabase } from '@/lib/supabaseClient';
 import {
   AlertCircle,
   Briefcase,
@@ -45,6 +46,11 @@ const ALLOWED_MIME_TYPES = [
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 type FormStatus = 'idle' | 'submitting' | 'success' | 'error';
+
+interface SignedInUser {
+  email: string;
+  accessToken: string;
+}
 
 interface FieldErrors {
   email?: string;
@@ -96,10 +102,53 @@ export default function LayoffProofForm() {
   const [errorMessage, setErrorMessage] = useState('');
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [submittedEmail, setSubmittedEmail] = useState('');
+  // undefined = session check still running (show a loading state so a
+  // signed-in user never sees the name/email fields flash), null = guest.
+  const [signedInUser, setSignedInUser] = useState<
+    SignedInUser | null | undefined
+  >(undefined);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const isSubmitting = status === 'submitting';
+
+  // Same session pattern as the Navbar: getSession on mount, then listen.
+  useEffect(() => {
+    let cancelled = false;
+
+    async function checkSession() {
+      try {
+        const {
+          data: { session },
+        } = await supabase.auth.getSession();
+        if (cancelled) return;
+        setSignedInUser(
+          session?.user?.email
+            ? { email: session.user.email, accessToken: session.access_token }
+            : null,
+        );
+      } catch {
+        if (!cancelled) setSignedInUser(null);
+      }
+    }
+
+    void checkSession();
+
+    const { data: authListener } = supabase.auth.onAuthStateChange(
+      (_event, session) => {
+        setSignedInUser(
+          session?.user?.email
+            ? { email: session.user.email, accessToken: session.access_token }
+            : null,
+        );
+      },
+    );
+
+    return () => {
+      cancelled = true;
+      authListener?.subscription.unsubscribe();
+    };
+  }, []);
 
   function handleFileChange(file: File | null) {
     setCvFile(file);
@@ -139,10 +188,14 @@ export default function LayoffProofForm() {
     const trimmedEmail = email.trim();
     const errors: FieldErrors = {};
 
-    if (!trimmedEmail) {
-      errors.email = 'Please enter your email address.';
-    } else if (!EMAIL_PATTERN.test(trimmedEmail)) {
-      errors.email = 'Please enter a valid email address.';
+    // Signed-in users have no email field: the server takes the address
+    // from their verified session, so there is nothing to validate here.
+    if (!signedInUser) {
+      if (!trimmedEmail) {
+        errors.email = 'Please enter your email address.';
+      } else if (!EMAIL_PATTERN.test(trimmedEmail)) {
+        errors.email = 'Please enter a valid email address.';
+      }
     }
 
     errors.cv = validateCvFile(cvFile);
@@ -164,8 +217,10 @@ export default function LayoffProofForm() {
     }
 
     const formData = new FormData();
-    formData.append('name', name.trim());
-    formData.append('email', trimmedEmail);
+    if (!signedInUser) {
+      formData.append('name', name.trim());
+      formData.append('email', trimmedEmail);
+    }
     formData.append('field', field);
     formData.append('consentReport', String(consentReport));
     formData.append('consentAlerts', String(consentAlerts));
@@ -181,30 +236,44 @@ export default function LayoffProofForm() {
       const response = await fetch('/api/layoff-proof/submit', {
         method: 'POST',
         body: formData,
+        // Signed-in: the server verifies this token and uses the account
+        // email. Guest: no header, the typed email is used as before.
+        headers: signedInUser
+          ? { Authorization: `Bearer ${signedInUser.accessToken}` }
+          : undefined,
       });
 
-      if (!response.ok) {
-        let serverMessage = '';
-        try {
-          const data: unknown = await response.json();
-          if (data && typeof data === 'object') {
-            const record = data as Record<string, unknown>;
-            if (typeof record.error === 'string') {
-              serverMessage = record.error;
-            } else if (typeof record.message === 'string') {
-              serverMessage = record.message;
-            }
-          }
-        } catch {
-          // Non-JSON error response; fall through to the generic message.
+      let responseData: Record<string, unknown> | null = null;
+      try {
+        const data: unknown = await response.json();
+        if (data && typeof data === 'object') {
+          responseData = data as Record<string, unknown>;
         }
+      } catch {
+        // Non-JSON response; handled by the status check below.
+      }
+
+      if (!response.ok) {
+        const serverMessage =
+          responseData && typeof responseData.error === 'string'
+            ? responseData.error
+            : responseData && typeof responseData.message === 'string'
+              ? responseData.message
+              : '';
         throw new Error(
           serverMessage ||
             'Something went wrong while sending your CV. Please try again in a few minutes.',
         );
       }
 
-      setSubmittedEmail(trimmedEmail);
+      // Show the address the server actually recorded for the report.
+      setSubmittedEmail(
+        responseData && typeof responseData.email === 'string'
+          ? responseData.email
+          : signedInUser
+            ? signedInUser.email
+            : trimmedEmail,
+      );
       setStatus('success');
     } catch (error) {
       setStatus('error');
@@ -267,6 +336,20 @@ export default function LayoffProofForm() {
     );
   }
 
+  if (signedInUser === undefined) {
+    return (
+      <div
+        aria-busy="true"
+        className="flex items-center justify-center gap-3 rounded-2xl border border-slate-200 bg-white p-10 shadow-sm dark:border-slate-800 dark:bg-slate-950"
+      >
+        <Loader2 className="h-5 w-5 animate-spin text-indigo-600 dark:text-indigo-400" />
+        <p className="text-sm font-medium text-slate-600 dark:text-slate-300">
+          Checking your account…
+        </p>
+      </div>
+    );
+  }
+
   const inputClasses =
     'w-full rounded-xl border border-slate-300 bg-white px-4 py-3 pl-11 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 disabled:cursor-not-allowed disabled:opacity-60 dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:placeholder:text-slate-500';
   const labelClasses =
@@ -297,6 +380,20 @@ export default function LayoffProofForm() {
       )}
 
       <div className="space-y-5">
+        {signedInUser ? (
+          <div className="flex items-start gap-3 rounded-2xl border border-indigo-200 bg-indigo-50 p-4 dark:border-indigo-900/60 dark:bg-indigo-950/40">
+            <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-indigo-600 dark:text-indigo-400" />
+            <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+              You are signed in as{' '}
+              <span className="font-semibold text-slate-900 dark:text-white">
+                {signedInUser.email}
+              </span>
+              . Just upload your CV — your report will be emailed to this
+              address after review.
+            </p>
+          </div>
+        ) : (
+          <>
         <div>
           <label htmlFor="layoff-proof-name" className={labelClasses}>
             Your name{' '}
@@ -355,6 +452,8 @@ export default function LayoffProofForm() {
             Your report is sent to this address, so please double-check it.
           </p>
         </div>
+          </>
+        )}
 
         <div>
           <label htmlFor="layoff-proof-field" className={labelClasses}>
