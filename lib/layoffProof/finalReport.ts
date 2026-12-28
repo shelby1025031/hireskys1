@@ -9,6 +9,11 @@
 // Validation here is the anti-slop gate: a report cannot be saved with
 // YouTube search-result links, invented-looking video entries without a
 // channel, or empty sections. What cannot be verified does not get saved.
+//
+// Courses (28 Dec 2026): Udemy courses matched to the person's gaps, each
+// with its own Impact affiliate tracking link (trk.udemy.com/<code>).
+// Optional — reports saved before courses existed have no courses field
+// and must keep validating.
 
 export interface FinalReport {
   /** First line of the report: straight answer, no false reassurance. */
@@ -35,6 +40,16 @@ export interface FinalReport {
     title: string;
     channel: string;
     url: string;
+    why: string;
+  }[];
+  courses: {
+    skill: string;
+    title: string;
+    instructor: string;
+    /** Affiliate tracking link the reader clicks (trk.udemy.com/<code>). */
+    url: string;
+    /** The real Udemy course page, kept for admin verification. */
+    courseUrl: string;
     why: string;
   }[];
   closingNote: string;
@@ -77,6 +92,26 @@ function isRealVideoUrl(v: string): boolean {
       u.hostname === 'm.youtube.com'
     ) {
       return u.pathname === '/watch' && !!u.searchParams.get('v');
+    }
+    return false;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * A course link must be the affiliate tracking link generated for that
+ * exact course (trk.udemy.com/<code>), or a plain Udemy course page.
+ * Anything else — a search page, a shortener, another store — is not a
+ * verified course recommendation.
+ */
+function isUdemyCourseLink(v: string): boolean {
+  try {
+    const u = new URL(v);
+    if (u.protocol !== 'https:') return false;
+    if (u.hostname === 'trk.udemy.com') return u.pathname.length > 1;
+    if (u.hostname === 'www.udemy.com' || u.hostname === 'udemy.com') {
+      return u.pathname.startsWith('/course/');
     }
     return false;
   } catch {
@@ -218,6 +253,47 @@ export function validateFinalReport(input: unknown): FinalReportCheck {
     videos.push({ skill, title, channel, url, why });
   }
 
+  // Courses are optional: reports saved before 28 Dec 2026 have no
+  // courses field and must still validate and send.
+  const coursesRaw =
+    input.courses === undefined || input.courses === null
+      ? []
+      : Array.isArray(input.courses)
+        ? input.courses
+        : null;
+  if (!coursesRaw || coursesRaw.length > 5) {
+    return { ok: false, error: 'courses must list at most 5 courses.' };
+  }
+  const courses: FinalReport['courses'] = [];
+  for (const item of coursesRaw) {
+    if (!isRecord(item)) return { ok: false, error: 'courses items must be objects.' };
+    const skill = str(item.skill, 80);
+    const title = str(item.title, 300);
+    const instructor = str(item.instructor, 160);
+    const url = str(item.url, 500);
+    const courseUrl = str(item.courseUrl, 500);
+    const why = str(item.why, 600);
+    if (!skill || !title || !instructor || !url || !courseUrl || !why) {
+      return {
+        ok: false,
+        error: 'each course needs skill, title, instructor, url, courseUrl and why.',
+      };
+    }
+    if (!isUdemyCourseLink(url)) {
+      return {
+        ok: false,
+        error: `course url must be its trk.udemy.com affiliate link or Udemy course page: ${url}`,
+      };
+    }
+    if (!isUdemyCourseLink(courseUrl) || courseUrl.includes('trk.udemy.com')) {
+      return {
+        ok: false,
+        error: `courseUrl must be the real Udemy course page: ${courseUrl}`,
+      };
+    }
+    courses.push({ skill, title, instructor, url, courseUrl, why });
+  }
+
   return {
     ok: true,
     report: {
@@ -231,6 +307,7 @@ export function validateFinalReport(input: unknown): FinalReportCheck {
       shift,
       matchingJobs,
       videos,
+      courses,
       closingNote,
       dataDate,
     },

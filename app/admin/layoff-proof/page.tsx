@@ -10,6 +10,7 @@ import {
   CheckCircle2,
   ChevronDown,
   Clock,
+  GraduationCap,
   Loader2,
   Lock,
   PlayCircle,
@@ -169,6 +170,183 @@ function humanizeKey(key: string): string {
   return spaced.charAt(0).toUpperCase() + spaced.slice(1);
 }
 
+
+/** Exact http(s) URL stored on a report item (video, job, …), if any. */
+function itemUrl(item: unknown): string | null {
+  const record = asRecord(item);
+  if (!record) return null;
+  const url = pickString(record, ['url', 'link', 'href']);
+  return url && /^https?:\/\//i.test(url) ? url : null;
+}
+
+const LINK_CLASSES =
+  'font-semibold text-indigo-600 underline decoration-indigo-300 underline-offset-2 transition hover:text-indigo-500 dark:text-indigo-400 dark:decoration-indigo-700 dark:hover:text-indigo-300';
+
+/** Render text with any URLs inside it as clickable links (new tab). */
+function LinkifiedText({ text }: { text: string }) {
+  const parts = text.split(/(https?:\/\/[^\s<>"']+)/g);
+  return (
+    <>
+      {parts.map((part, index) => {
+        if (!/^https?:\/\//i.test(part)) return <span key={index}>{part}</span>;
+        // Keep trailing sentence punctuation outside the link.
+        const match = part.match(/^(.*?)([.,;:!?)]*)$/);
+        const url = match ? match[1] : part;
+        const trailing = match ? match[2] : '';
+        return (
+          <span key={index}>
+            <a
+              href={url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`${LINK_CLASSES} break-all`}
+            >
+              {url}
+            </a>
+            {trailing}
+          </span>
+        );
+      })}
+    </>
+  );
+}
+
+type SummaryVariant = 'default' | 'video' | 'job' | 'course';
+
+/**
+ * One report list item with its exact link visible: title is a clickable
+ * link to the stored URL and the URL itself is shown underneath in a
+ * small line so it can be checked and copied during review.
+ */
+function ItemContent({
+  item,
+  variant = 'default',
+}: {
+  item: unknown;
+  variant?: SummaryVariant;
+}) {
+  if (typeof item === 'string') return <LinkifiedText text={item} />;
+  const record = asRecord(item);
+  if (!record) return <>{itemToText(item)}</>;
+
+  const url = itemUrl(item);
+  const title = pickString(record, [
+    'title',
+    'name',
+    'skill',
+    'label',
+    'headline',
+    'step',
+    'action',
+  ]);
+  const meta =
+    variant === 'video'
+      ? [pickString(record, ['channel']), pickString(record, ['skill'])]
+      : variant === 'course'
+        ? [
+            pickString(record, ['instructor'])
+              ? `by ${pickString(record, ['instructor'])}`
+              : null,
+            pickString(record, ['skill']),
+          ]
+        : variant === 'job'
+        ? [
+            pickString(record, ['company']),
+            pickString(record, ['location']),
+            pickString(record, ['salaryRange', 'salary']),
+            pickString(record, ['datePosted'])
+              ? `posted ${String(record.datePosted).slice(0, 10)}`
+              : null,
+          ]
+        : [
+            pickString(record, ['window']),
+            pickString(record, ['company']),
+            pickString(record, ['location']),
+            pickString(record, ['channel']),
+            pickString(record, ['timeframe', 'when', 'duration']),
+          ];
+  const metaText = meta.filter(Boolean).join(' · ');
+  const detailKeys =
+    variant === 'video' || variant === 'course'
+      ? ['why', 'detail', 'description']
+      : variant === 'job'
+        ? ['whyYou', 'why', 'detail', 'description']
+        : [
+            'evidence',
+            'demand',
+            'whyItMatters',
+            'whyYou',
+            'detail',
+            'description',
+            'why',
+            'reason',
+            'note',
+            'summary',
+          ];
+  const details = detailKeys
+    .map((key) => pickString(record, [key]))
+    .filter((value): value is string => Boolean(value) && value !== title)
+    .filter((value, index, all) => all.indexOf(value) === index);
+
+  if (!title && !url && details.length === 0) return <>{itemToText(item)}</>;
+
+  return (
+    <>
+      {title &&
+        (url ? (
+          <a
+            href={url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={LINK_CLASSES}
+          >
+            {title}
+          </a>
+        ) : (
+          <span className="font-semibold text-slate-800 dark:text-slate-200">
+            {title}
+          </span>
+        ))}
+      {metaText && (
+        <span className="text-slate-500 dark:text-slate-400">
+          {title ? ` (${metaText})` : metaText}
+        </span>
+      )}
+      {details.map((detail, index) => (
+        <span key={index} className="block">
+          <LinkifiedText text={detail} />
+        </span>
+      ))}
+      {url && (
+        <a
+          href={url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-0.5 block break-all font-mono text-xs text-indigo-600 underline decoration-indigo-300 underline-offset-2 transition hover:text-indigo-500 dark:text-indigo-400 dark:decoration-indigo-700 dark:hover:text-indigo-300"
+        >
+          {url}
+        </a>
+      )}
+      {(() => {
+        const courseUrl = pickString(record, ['courseUrl']);
+        return courseUrl && /^https?:\/\//i.test(courseUrl) ? (
+          <span className="mt-0.5 block text-xs text-slate-500 dark:text-slate-400">
+            Course page:{' '}
+            <a
+              href={courseUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="break-all font-mono text-indigo-600 underline decoration-indigo-300 underline-offset-2 transition hover:text-indigo-500 dark:text-indigo-400 dark:decoration-indigo-700 dark:hover:text-indigo-300"
+            >
+              {courseUrl}
+            </a>
+          </span>
+        ) : null;
+      })()}
+    </>
+  );
+}
+
 function isEmptyValue(value: unknown): boolean {
   if (value === null || value === undefined || value === '') return true;
   if (Array.isArray(value)) return value.length === 0;
@@ -182,7 +360,7 @@ function ReportValue({ value }: { value: unknown }) {
   if (typeof value === 'string') {
     return (
       <p className="whitespace-pre-line text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-        {value}
+        <LinkifiedText text={value} />
       </p>
     );
   }
@@ -194,12 +372,16 @@ function ReportValue({ value }: { value: unknown }) {
     );
   }
   if (Array.isArray(value)) {
-    const lines = value.map(itemToText).filter(Boolean);
-    if (lines.length === 0) return null;
+    const items = value.filter(
+      (item) => itemToText(item) || itemUrl(item),
+    );
+    if (items.length === 0) return null;
     return (
-      <ul className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-        {lines.map((line, index) => (
-          <li key={index}>{line}</li>
+      <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+        {items.map((item, index) => (
+          <li key={index}>
+            <ItemContent item={item} />
+          </li>
         ))}
       </ul>
     );
@@ -218,7 +400,20 @@ function ReportValue({ value }: { value: unknown }) {
               {humanizeKey(key)}
             </dt>
             <dd className="mt-1">
-              <ReportValue value={entryValue} />
+              {(key === 'url' || key === 'link' || key === 'href') &&
+              typeof entryValue === 'string' &&
+              /^https?:\/\//i.test(entryValue.trim()) ? (
+                <a
+                  href={entryValue.trim()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block break-all font-mono text-xs text-indigo-600 underline decoration-indigo-300 underline-offset-2 transition hover:text-indigo-500 dark:text-indigo-400 dark:decoration-indigo-700 dark:hover:text-indigo-300"
+                >
+                  {entryValue.trim()}
+                </a>
+              ) : (
+                <ReportValue value={entryValue} />
+              )}
             </dd>
           </div>
         ))}
@@ -270,22 +465,26 @@ function SummarySection({
   icon,
   title,
   items,
+  variant = 'default',
 }: {
   icon: React.ReactNode;
   title: string;
   items: unknown[];
+  variant?: SummaryVariant;
 }) {
-  const lines = items.map(itemToText).filter(Boolean);
-  if (lines.length === 0) return null;
+  const visible = items.filter((item) => itemToText(item) || itemUrl(item));
+  if (visible.length === 0) return null;
   return (
     <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900">
       <h4 className="flex items-center gap-2 text-sm font-semibold text-slate-900 dark:text-white">
         {icon}
         {title}
       </h4>
-      <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-        {lines.map((line, index) => (
-          <li key={index}>{line}</li>
+      <ul className="mt-2 list-disc space-y-2.5 pl-5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+        {visible.map((item, index) => (
+          <li key={index}>
+            <ItemContent item={item} variant={variant} />
+          </li>
         ))}
       </ul>
     </div>
@@ -638,6 +837,10 @@ export default function LayoffProofAdminPage() {
                     'recommendedVideos',
                     'learningVideos',
                   ]);
+                  const courses = firstList(report, [
+                    'courses',
+                    'recommendedCourses',
+                  ]);
                   const reportEntries = report
                     ? Object.entries(report).filter(
                         ([, value]) => !isEmptyValue(value),
@@ -776,6 +979,7 @@ export default function LayoffProofAdminPage() {
                           }
                           title="Matching jobs"
                           items={matchingJobs}
+                          variant="job"
                         />
                         <SummarySection
                           icon={
@@ -783,7 +987,18 @@ export default function LayoffProofAdminPage() {
                           }
                           title="Videos"
                           items={videos}
+                          variant="video"
                         />
+                        {courses.length > 0 && (
+                          <SummarySection
+                            icon={
+                              <GraduationCap className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
+                            }
+                            title="Courses (affiliate links)"
+                            items={courses}
+                            variant="course"
+                          />
+                        )}
                       </div>
 
                       {reportEntries.length > 0 && (

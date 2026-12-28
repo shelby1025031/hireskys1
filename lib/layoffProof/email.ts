@@ -162,7 +162,7 @@ export async function sendReportEmail(
     ? `<ul>${report.videos
         .map(
           (v) =>
-            `<li><a href="${esc(v.url)}">${esc(v.title)}</a> <span style="color:#64748b">(${esc(v.channel)}, for ${esc(v.skill)})</span></li>`
+            `<li style="margin-bottom:10px"><a href="${esc(v.url)}">${esc(v.title)}</a> <span style="color:#64748b">(${esc(v.channel)}, for ${esc(v.skill)})</span><br><a href="${esc(v.url)}" style="font-size:13px;word-break:break-all">${esc(v.url)}</a></li>`
         )
         .join('')}</ul>`
     : '';
@@ -250,7 +250,7 @@ export async function sendFinalReportEmail(
           (job) =>
             `<li style="margin-bottom:12px"><a href="${esc(job.url)}"><strong>${esc(job.title)}</strong></a> — ${esc(job.company)}, ${esc(job.location)}${
               job.salaryRange ? ` · ${esc(job.salaryRange)}` : ''
-            } · posted ${esc(job.datePosted.slice(0, 10))}<br><span style="color:#475569">Why this fits you: ${esc(job.whyYou)}</span></li>`
+            } · posted ${esc(job.datePosted.slice(0, 10))}<br><a href="${esc(job.url)}" style="font-size:13px;word-break:break-all">${esc(job.url)}</a><br><span style="color:#475569">Why this fits you: ${esc(job.whyYou)}</span></li>`
         )
         .join('')}</ul>`
     : '<p>No active listings matched closely enough to recommend honestly right now. New roles land daily — check back, and the job alerts you opted into will catch the next ones.</p>';
@@ -258,9 +258,18 @@ export async function sendFinalReportEmail(
     ? `<ul>${report.videos
         .map(
           (v) =>
-            `<li style="margin-bottom:12px"><a href="${esc(v.url)}"><strong>${esc(v.title)}</strong></a> <span style="color:#64748b">(${esc(v.channel)}, for ${esc(v.skill)})</span><br><span style="color:#475569">${esc(v.why)}</span></li>`
+            `<li style="margin-bottom:12px"><a href="${esc(v.url)}"><strong>${esc(v.title)}</strong></a> <span style="color:#64748b">(${esc(v.channel)}, for ${esc(v.skill)})</span><br><a href="${esc(v.url)}" style="font-size:13px;word-break:break-all">${esc(v.url)}</a><br><span style="color:#475569">${esc(v.why)}</span></li>`
         )
         .join('')}</ul>`
+    : '';
+  const courses = report.courses?.length
+    ? `<ul>${report.courses
+        .map(
+          (c) =>
+            `<li style="margin-bottom:12px"><a href="${esc(c.url)}" rel="sponsored noopener"><strong>${esc(c.title)}</strong></a> <span style="color:#64748b">by ${esc(c.instructor)}, for ${esc(c.skill)}</span><br><a href="${esc(c.url)}" rel="sponsored noopener" style="font-size:13px;word-break:break-all">${esc(c.url)}</a><br><span style="color:#475569">${esc(c.why)}</span></li>`
+        )
+        .join('')}</ul>
+      <p style="color:#475569;font-size:13px">Some links in this report are affiliate links. If you buy through them, HireSkys may earn a commission at no extra cost to you. We only recommend courses that match the gaps above.</p>`
     : '';
 
   return send(
@@ -286,6 +295,7 @@ export async function sendFinalReportEmail(
       <h2 style="margin-top:28px">Jobs that fit your profile right now</h2>
       ${jobs}
       ${videos ? `<h2 style="margin-top:28px">Learn the gap skills</h2>${videos}` : ''}
+      ${courses ? `<h2 style="margin-top:28px">Courses worth your money</h2><p>Free videos first. If you want one structured course per gap instead of scattered tutorials, these are the ones we would buy:</p>${courses}` : ''}
       <h2 style="margin-top:28px">Last word</h2>
       <p>${esc(report.closingNote)}</p>
       <p>Remote workers who have made this shift share what worked in the

@@ -68,7 +68,7 @@ const FAQ = [
   },
   {
     q: 'Is it really free?',
-    a: 'Yes. The full report — score, gaps, 90-day roadmap, matching jobs and learning videos — is free. If you also opt in to job alerts, we email matching remote roles; that part is optional and separate.',
+    a: 'Yes. The full report — score, gaps, 90-day roadmap, matching jobs, learning videos and recommended courses — is free. The courses themselves are paid and optional; course links are affiliate links, so HireSkys may earn a commission if you buy, at no extra cost to you. If you also opt in to job alerts, we email matching remote roles; that part is optional and separate.',
   },
   {
     q: 'Can this guarantee my job is safe?',
@@ -129,7 +129,13 @@ export default async function LayoffProofCheckPage() {
                 <li>A 30/60/90-day roadmap — or the shift to a healthier field, if that is what the data says</li>
                 <li>Matching active jobs that fit your profile right now</li>
                 <li>YouTube learning videos for the exact skills you are missing</li>
+                <li>Recommended Udemy courses for your gaps, if you want one structured course instead of scattered tutorials</li>
               </ul>
+              <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">
+                Course links in the report are affiliate links: if you buy through them,
+                HireSkys may earn a commission at no extra cost to you. The report itself
+                is free, and buying a course is always optional.
+              </p>
             </section>
 
             <section className="rounded-2xl border border-slate-200 dark:border-slate-800 p-5">
