@@ -301,7 +301,7 @@ export default function LayoffProofForm() {
           <span className="font-semibold text-slate-900 dark:text-white">
             {submittedEmail}
           </span>{' '}
-          within 2 hours. Check spam or promotions if you do not see it.
+          within 2 working hours. Check spam or promotions if you do not see it.
         </p>
 
         <div className="mx-auto mt-6 max-w-md rounded-2xl border border-slate-200 bg-white p-4 text-left dark:border-slate-700 dark:bg-slate-900">

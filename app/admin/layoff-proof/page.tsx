@@ -40,7 +40,12 @@ interface LayoffRequest {
   status: string;
   created_at: string;
   cv_path: string | null;
+  cv_text: string | null;
   report: ReportData | null;
+  final_report: ReportData | null;
+  prepared_at: string | null;
+  attempts: number | null;
+  reject_reason: string | null;
   error: string | null;
 }
 
@@ -53,6 +58,7 @@ interface Banner {
 }
 
 const PENDING_STATUSES = [
+  'report_ready',
   'pending_review',
   'pending',
   'awaiting_review',
@@ -607,7 +613,7 @@ export default function LayoffProofAdminPage() {
             ) : (
               <div className="mt-4 space-y-6">
                 {pending.map((request) => {
-                  const report = request.report;
+                  const report = request.final_report ?? request.report;
                   const verdict = firstString(report, [
                     'verdict',
                     'headline',
@@ -700,7 +706,24 @@ export default function LayoffProofAdminPage() {
                       {request.cv_path && (
                         <p className="mt-3 break-all font-mono text-xs text-slate-400 dark:text-slate-500">
                           CV (private): {request.cv_path}
+                          {request.prepared_at
+                            ? ` · Report prepared ${formatDate(request.prepared_at)}`
+                            : ''}
+                          {typeof request.attempts === 'number' && request.attempts > 0
+                            ? ` · Attempts ${request.attempts}`
+                            : ''}
                         </p>
+                      )}
+                      {request.cv_text && (
+                        <details className="group mt-3 rounded-2xl border border-slate-200 dark:border-slate-800">
+                          <summary className="flex cursor-pointer list-none items-center justify-between gap-2 p-4 text-sm font-semibold text-slate-800 dark:text-slate-200 [&::-webkit-details-marker]:hidden">
+                            CV text (private, admin only)
+                            <ChevronDown className="h-4 w-4 shrink-0 text-slate-400 transition-transform group-open:rotate-180" />
+                          </summary>
+                          <pre className="max-h-96 overflow-auto whitespace-pre-wrap border-t border-slate-200 p-4 text-xs leading-relaxed text-slate-700 dark:border-slate-800 dark:text-slate-300">
+                            {request.cv_text}
+                          </pre>
+                        </details>
                       )}
 
                       {request.error && (
@@ -724,9 +747,11 @@ export default function LayoffProofAdminPage() {
                         </div>
                       )}
 
-                      {!report && (
+                      {!request.final_report && (
                         <p className="mt-5 rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-4 text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400">
-                          No report has been generated for this request yet.
+                          The final report has not been prepared yet. The
+                          numbers below are the data pack only — approval
+                          opens once the written report is ready.
                         </p>
                       )}
 
@@ -844,7 +869,7 @@ export default function LayoffProofAdminPage() {
                         <div className="mt-5 flex flex-wrap gap-2">
                           <button
                             type="button"
-                            disabled={actingId !== null || !report}
+                            disabled={actingId !== null || !request.final_report}
                             onClick={() =>
                               setConfirming({
                                 id: request.id,

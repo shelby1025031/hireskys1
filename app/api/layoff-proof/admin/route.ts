@@ -6,8 +6,8 @@
 
 import { NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
-import { sendReportEmail } from '@/lib/layoffProof/email';
-import type { ReportData } from '@/lib/layoffProof/core';
+import { sendFinalReportEmail } from '@/lib/layoffProof/email';
+import { validateFinalReport } from '@/lib/layoffProof/finalReport';
 
 export const runtime = 'nodejs';
 export const maxDuration = 60;
@@ -33,7 +33,7 @@ export async function GET(request: Request) {
   if (!client) return NextResponse.json({ ok: false, error: 'Admin only.' }, { status: 403 });
   const { data, error } = await client
     .from('layoff_proof_requests')
-    .select('id,email,name,field,category,score,status,created_at,cv_path,report,error')
+    .select('id,email,name,field,category,score,status,created_at,cv_path,cv_text,report,final_report,prepared_at,attempts,reject_reason,error')
     .order('created_at', { ascending: false })
     .limit(50);
   if (error) {
@@ -46,9 +46,9 @@ export async function POST(request: Request) {
   const client = await adminClient(request);
   if (!client) return NextResponse.json({ ok: false, error: 'Admin only.' }, { status: 403 });
 
-  let body: { id?: string; action?: string };
+  let body: { id?: string; action?: string; reason?: string };
   try {
-    body = (await request.json()) as { id?: string; action?: string };
+    body = (await request.json()) as { id?: string; action?: string; reason?: string };
   } catch {
     return NextResponse.json({ ok: false, error: 'Bad request.' }, { status: 400 });
   }
@@ -58,7 +58,7 @@ export async function POST(request: Request) {
 
   const { data: row, error: fetchError } = await client
     .from('layoff_proof_requests')
-    .select('id,email,name,status,report')
+    .select('id,email,name,status,final_report,sent_at')
     .eq('id', body.id)
     .single();
   if (fetchError || !row) {
@@ -71,20 +71,33 @@ export async function POST(request: Request) {
   if (body.action === 'reject') {
     const { error } = await client
       .from('layoff_proof_requests')
-      .update({ status: 'rejected' })
+      .update({
+        status: 'rejected',
+        reject_reason:
+          typeof body.reason === 'string' && body.reason.trim()
+            ? body.reason.trim().slice(0, 500)
+            : null,
+        claimed_at: null,
+        claim_token: null,
+      })
       .eq('id', body.id);
     if (error) return NextResponse.json({ ok: false, error: error.message }, { status: 500 });
     return NextResponse.json({ ok: true, status: 'rejected' });
   }
 
-  const report = row.report as ReportData | null;
-  if (!report) {
+  // Only the assistant-written final report is ever emailed. The template
+  // analysis is a data pack, not a report a person should receive.
+  if (row.status !== 'report_ready' || !row.final_report) {
     return NextResponse.json(
-      { ok: false, error: 'This request has no report to send (parse may have failed).' },
+      { ok: false, error: 'No prepared final report is waiting for approval yet.' },
       { status: 422 }
     );
   }
-  const result = await sendReportEmail(row.email, row.name, report);
+  const check = validateFinalReport(row.final_report);
+  if (!check.ok) {
+    return NextResponse.json({ ok: false, error: check.error }, { status: 422 });
+  }
+  const result = await sendFinalReportEmail(row.email, row.name, check.report);
   if (!result.sent) {
     return NextResponse.json(
       { ok: false, error: result.reason || 'Email sending failed. The report stays in the queue.' },

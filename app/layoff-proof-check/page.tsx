@@ -13,12 +13,12 @@ import { createClient } from '@supabase/supabase-js';
 export const metadata: Metadata = {
   title: 'Layoff-Proof Career Check: Is Your Job Future-Proof? | HireSkys',
   description:
-    'Upload your CV and get a detailed, data-backed roadmap by email within 2 hours: a layoff-proof score from live remote job listings, your skill gaps, matching jobs, and a 90-day plan. Free, no false reassurance.',
+    'Upload your CV and get a detailed, data-backed roadmap by email within 2 working hours: a layoff-proof score from live remote job listings, your skill gaps, matching jobs, and a 90-day plan. Free, no false reassurance.',
   alternates: { canonical: 'https://www.hireskys.com/layoff-proof-check' },
   openGraph: {
     title: 'Layoff-Proof Career Check | HireSkys',
     description:
-      'Is your career future-proof? A score from live listings, your gaps, matching jobs and a 90-day roadmap by email within 2 hours. Free.',
+      'Is your career future-proof? A score from live listings, your gaps, matching jobs and a 90-day roadmap by email within 2 working hours. Free.',
     url: 'https://www.hireskys.com/layoff-proof-check',
     type: 'website',
   },
@@ -60,7 +60,7 @@ const FAQ = [
   },
   {
     q: 'How fast is the report, and is a human involved?',
-    a: 'Within 2 hours. The analysis runs on live HireSkys data, and a person reviews every report before the email is sent. You get a confirmation email as soon as your CV is in.',
+    a: 'Within 2 working hours. The analysis runs on live HireSkys data, and a person reviews every report before the email is sent. You get a confirmation email as soon as your CV is in.',
   },
   {
     q: 'What happens to my CV?',
@@ -91,7 +91,7 @@ export default async function LayoffProofCheckPage() {
           </p>
           <h1 className="hs-h1 mt-2">
             Is your career layoff-proof? Upload your CV, get the honest answer by email
-            within 2 hours.
+            within 2 working hours.
           </h1>
           <p className="mt-4 text-base md:text-lg text-slate-600 dark:text-slate-300">
             Layoffs rarely arrive with a warning, but the market signals show up in job

@@ -13,6 +13,7 @@ import {
   detectSkills,
   extractExperienceYears,
   extractTitle,
+  SKILL_TAXONOMY,
   type Category,
   type ReportData,
 } from './core';
@@ -133,46 +134,38 @@ async function matchingJobs(
 async function youtubeSuggestions(
   gapSkills: string[]
 ): Promise<ReportData['videos']> {
-  const skills = gapSkills.slice(0, 3);
+  // Real videos only, with the title and channel the API returned. Without
+  // an API key this returns nothing: a search-results link is not a video
+  // suggestion, and the assistant-written final report verifies its own
+  // videos by search before they are saved through the worker API.
   const apiKey = process.env.YOUTUBE_API_KEY;
+  if (!apiKey) return [];
   const out: ReportData['videos'] = [];
-  for (const skill of skills) {
+  for (const skill of gapSkills.slice(0, 3)) {
     const query = `learn ${skill} tutorial for beginners`;
-    if (apiKey) {
-      try {
-        const url =
-          'https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=2&order=relevance&q=' +
-          encodeURIComponent(query) +
-          '&key=' + encodeURIComponent(apiKey);
-        const res = await fetch(url);
-        if (res.ok) {
-          const json = (await res.json()) as {
-            items?: Array<{ id?: { videoId?: string }; snippet?: { title?: string; channelTitle?: string } }>;
-          };
-          for (const item of json.items || []) {
-            if (item.id?.videoId && item.snippet?.title) {
-              out.push({
-                skill,
-                title: item.snippet.title,
-                url: `https://www.youtube.com/watch?v=${item.id.videoId}`,
-                channel: item.snippet.channelTitle || 'YouTube',
-              });
-            }
-          }
-          continue;
+    try {
+      const url =
+        'https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=2&order=relevance&q=' +
+        encodeURIComponent(query) +
+        '&key=' + encodeURIComponent(apiKey);
+      const res = await fetch(url);
+      if (!res.ok) continue;
+      const json = (await res.json()) as {
+        items?: Array<{ id?: { videoId?: string }; snippet?: { title?: string; channelTitle?: string } }>;
+      };
+      for (const item of json.items || []) {
+        if (item.id?.videoId && item.snippet?.title && item.snippet?.channelTitle) {
+          out.push({
+            skill,
+            title: item.snippet.title,
+            url: `https://www.youtube.com/watch?v=${item.id.videoId}`,
+            channel: item.snippet.channelTitle,
+          });
         }
-      } catch {
-        // fall through to the search link below
       }
+    } catch {
+      // No video for this skill rather than a search link dressed as one.
     }
-    // No API key (or the API failed): link to the YouTube search itself,
-    // labelled as a search. We never invent a video title or channel.
-    out.push({
-      skill,
-      title: `YouTube search: ${query}`,
-      url: 'https://www.youtube.com/results?search_query=' + encodeURIComponent(query),
-      channel: 'YouTube search results',
-    });
   }
   return out;
 }
@@ -233,8 +226,23 @@ export async function analyzeCv(input: {
     }
   }
   const ownSet = new Set(skillNames.map((s) => s.toLowerCase()));
-  const gaps = Array.from(tagCounts.entries())
-    .filter(([tag]) => !ownSet.has(tag.toLowerCase()))
+  // Relevance filter: a gap must be a taxonomy skill of this category.
+  // Raw listing tags also carry industries (Healthcare, Fintech) and other
+  // fields' skills (Go on a Marketing CV) — those are not gaps, and putting
+  // them in a report is what made the template read like a prediction.
+  const relevant = new Map<string, string>();
+  for (const def of SKILL_TAXONOMY) {
+    if (def.category !== category) continue;
+    relevant.set(def.name.toLowerCase(), def.name);
+    for (const alias of def.aliases) relevant.set(alias.toLowerCase(), def.name);
+  }
+  const gapCounts = new Map<string, number>();
+  for (const [tag, count] of tagCounts.entries()) {
+    const canonical = relevant.get(tag.toLowerCase());
+    if (!canonical || ownSet.has(canonical.toLowerCase())) continue;
+    gapCounts.set(canonical, (gapCounts.get(canonical) || 0) + count);
+  }
+  const gaps = Array.from(gapCounts.entries())
     .sort((a, b) => b[1] - a[1])
     .slice(0, 6)
     .map(([skill, activeListings]) => ({ skill, activeListings }));

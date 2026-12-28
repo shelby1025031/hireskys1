@@ -204,8 +204,12 @@ async function handlePost(request: Request, trace: { step: string }) {
   let report = null;
   let status = 'pending_review';
   let errorNote: string | null = null;
+  let cvText: string | null = null;
   try {
     const { text } = await extractCvText(buffer, cv.name, cv.type);
+    // Saved with the row (RLS-protected, same 30-day retention) so the
+    // report writer reads exactly the text that was parsed here.
+    cvText = text;
     report = await analyzeCv({ text, declaredField: field });
   } catch (error) {
     status = 'parse_failed';
@@ -221,6 +225,7 @@ async function handlePost(request: Request, trace: { step: string }) {
     score: report?.score ?? null,
     status,
     cv_path: cvPath,
+    cv_text: cvText,
     report,
     error: errorNote,
     consent_alerts: consentAlerts,
@@ -260,7 +265,7 @@ async function handlePost(request: Request, trace: { step: string }) {
   return NextResponse.json({
     ok: true,
     message:
-      'Your CV is in. Your detailed roadmap will arrive by email within 2 hours after review.',
+      'Your CV is in. Your detailed roadmap will arrive by email within 2 working hours after review.',
     // The address the report will go to, so the success panel shows the
     // server-recorded email (account email for signed-in users).
     email,

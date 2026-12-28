@@ -9,6 +9,7 @@
 
 import nodemailer from 'nodemailer';
 import type { ReportData } from './core';
+import type { FinalReport } from './finalReport';
 
 function esc(value: string): string {
   return value
@@ -81,7 +82,7 @@ export async function sendConfirmationEmail(to: string, name?: string | null): P
     wrap(`
       <p>${hello}</p>
       <p>Your CV is in. A person reviews every report before it is sent, and your detailed
-      roadmap will arrive at this email address <strong>within 2 hours</strong>.</p>
+      roadmap will arrive at this email address <strong>within 2 working hours</strong>.</p>
       <p>If you do not see it, check spam or promotions and mark us as not spam so the
       report lands in your inbox.</p>
       <p>While you wait, remote workers are sharing layoff experiences and job-search
@@ -101,7 +102,7 @@ export async function sendParseFailedEmail(to: string, name?: string | null): Pr
       This usually happens with scanned or image-only PDFs.</p>
       <p>Please submit again at
       <a href="https://www.hireskys.com/layoff-proof-check">hireskys.com/layoff-proof-check</a>
-      with a text-based PDF or a DOCX file, and your report will be prepared within 2 hours
+      with a text-based PDF or a DOCX file, and your report will be prepared within 2 working hours
       of that submission.</p>
     `)
   );
@@ -198,6 +199,95 @@ export async function sendReportEmail(
       ${jobs}
       ${videos ? `<h2 style="margin-top:28px">Learn the gap skills</h2>${videos}` : ''}
       <h2 style="margin-top:28px">You are not doing this alone</h2>
+      <p>Remote workers who have made this shift share what worked in the
+      <a href="https://www.hireskys.com/community">HireSkys community</a>. Ask there —
+      real answers from people in the same market beat generic advice.</p>
+    `)
+  );
+}
+
+export function finalReportSubject(report: FinalReport): string {
+  return `Your Layoff-Proof Roadmap — ${report.category}, score ${report.score}/100`;
+}
+
+/**
+ * The assistant-written report. Every section was written for this person
+ * from their CV; this function only renders it. Sender and footer are the
+ * same as every other Layoff-Proof email.
+ */
+export async function sendFinalReportEmail(
+  to: string,
+  name: string | null | undefined,
+  report: FinalReport
+): Promise<SendResult> {
+  const hello = name ? `Hi ${esc(name)},` : 'Hi,';
+  const strengths = report.strengths
+    .map(
+      (s) =>
+        `<li style="margin-bottom:10px"><strong>${esc(s.skill)}</strong> — ${esc(s.evidence)}<br><span style="color:#475569">${esc(s.demand)}</span></li>`
+    )
+    .join('');
+  const gaps = report.gaps.length
+    ? `<ul>${report.gaps
+        .map(
+          (g) =>
+            `<li style="margin-bottom:10px"><strong>${esc(g.skill)}</strong> — ${esc(g.demand)}<br><span style="color:#475569">${esc(g.whyItMatters)}</span></li>`
+        )
+        .join('')}</ul>`
+    : '<p>No clear skill gaps stood out against current demand in your field. The roadmap below is about making your existing evidence impossible to miss.</p>';
+  const roadmap = report.roadmap
+    .map(
+      (step) =>
+        `<h3 style="margin:18px 0 4px">${esc(step.window)}: ${esc(step.title)}</h3><p style="margin:0">${esc(step.detail)}</p>`
+    )
+    .join('');
+  const shift = report.shift
+    ? `<h2 style="margin-top:28px">The nearest healthier field: ${esc(report.shift.targetCategory)}</h2><p>${esc(report.shift.detail)}</p>`
+    : '';
+  const jobs = report.matchingJobs.length
+    ? `<ul>${report.matchingJobs
+        .map(
+          (job) =>
+            `<li style="margin-bottom:12px"><a href="${esc(job.url)}"><strong>${esc(job.title)}</strong></a> — ${esc(job.company)}, ${esc(job.location)}${
+              job.salaryRange ? ` · ${esc(job.salaryRange)}` : ''
+            } · posted ${esc(job.datePosted.slice(0, 10))}<br><span style="color:#475569">Why this fits you: ${esc(job.whyYou)}</span></li>`
+        )
+        .join('')}</ul>`
+    : '<p>No active listings matched closely enough to recommend honestly right now. New roles land daily — check back, and the job alerts you opted into will catch the next ones.</p>';
+  const videos = report.videos.length
+    ? `<ul>${report.videos
+        .map(
+          (v) =>
+            `<li style="margin-bottom:12px"><a href="${esc(v.url)}"><strong>${esc(v.title)}</strong></a> <span style="color:#64748b">(${esc(v.channel)}, for ${esc(v.skill)})</span><br><span style="color:#475569">${esc(v.why)}</span></li>`
+        )
+        .join('')}</ul>`
+    : '';
+
+  return send(
+    to,
+    finalReportSubject(report),
+    wrap(`
+      <p>${hello}</p>
+      <h1 style="font-size:24px;margin:8px 0">Your field: ${esc(report.category)}.<br>
+      Layoff-proof score: ${report.score}/100.</h1>
+      <p><strong>${esc(report.verdict)}</strong></p>
+
+      <h2 style="margin-top:28px">The numbers behind the score</h2>
+      <p>${esc(report.scoreSummary)}</p>
+      <p style="color:#475569;font-size:13px">Numbers verified against live HireSkys listings on ${esc(report.dataDate)} and the December 2026 HireSkys salary study. Every figure above carries the sample it came from.</p>
+
+      <h2 style="margin-top:28px">Your strengths, with the evidence on your CV</h2>
+      <ul>${strengths}</ul>
+      <h2 style="margin-top:28px">Your gaps, in demand order</h2>
+      ${gaps}
+      ${shift}
+      <h2 style="margin-top:28px">Your 90-day roadmap</h2>
+      ${roadmap}
+      <h2 style="margin-top:28px">Jobs that fit your profile right now</h2>
+      ${jobs}
+      ${videos ? `<h2 style="margin-top:28px">Learn the gap skills</h2>${videos}` : ''}
+      <h2 style="margin-top:28px">Last word</h2>
+      <p>${esc(report.closingNote)}</p>
       <p>Remote workers who have made this shift share what worked in the
       <a href="https://www.hireskys.com/community">HireSkys community</a>. Ask there —
       real answers from people in the same market beat generic advice.</p>
