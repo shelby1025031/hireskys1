@@ -137,12 +137,12 @@ useEffect(() => {
     }
   };
   return (
-    <header className="w-full" style={{ borderBottom: '1px solid #dddddd', background: '#ffffff' }}>
+    <header className="w-full hs-chrome hs-chrome-b">
       <nav className="hs-wrap flex items-center justify-between gap-4 py-2" style={{ maxWidth: '1280px' }}>
         {/* LOGO — text wordmark */}
         <Link href="/" onClick={() => setIsOpen(false)} className="shrink-0" style={{ textDecoration: 'none' }}>
           <span style={{ fontSize: '22px', fontWeight: 700, lineHeight: 1.2 }}>
-            <span style={{ color: '#0000cc' }}>Hire</span><span style={{ color: '#008000' }}>Skys</span>
+            <span className="hs-logo-blue">Hire</span><span className="hs-logo-green">Skys</span>
           </span>
         </Link>
 
@@ -175,10 +175,10 @@ useEffect(() => {
                 </button>
                 {showNotifs && (
                   <span
-                    className="absolute right-0 z-50 block"
-                    style={{ top: '100%', marginTop: '8px', width: '320px', background: '#ffffff', border: '1px solid #dddddd', textAlign: 'left' }}
+                    className="absolute right-0 z-50 block hs-notif-panel"
+                    style={{ top: '100%', marginTop: '8px', width: '320px', textAlign: 'left' }}
                   >
-                    <span className="flex items-center justify-between px-3 py-2" style={{ borderBottom: '1px solid #dddddd' }}>
+                    <span className="flex items-center justify-between px-3 py-2 hs-chrome-b">
                       <b>Notifications</b>
                       {unreadCount > 0 && (
                         <span className="flex items-center gap-3" style={{ fontSize: '13px' }}>
@@ -197,22 +197,21 @@ useEffect(() => {
                           <span
                             key={notif.id}
                             onClick={() => handleNotificationClick(notif)}
-                            className="block px-3 py-2 cursor-pointer"
-                            style={{ borderBottom: '1px solid #eeeeee', background: !notif.is_read ? '#eef4fb' : '#ffffff' }}
+                            className={`block px-3 py-2 cursor-pointer hs-notif-row ${!notif.is_read ? 'hs-notif-unread' : 'hs-notif-read'}`}
                           >
                             <b>{notif.sender_name}</b> {notif.type === 'follow' ? 'started following you.' : notif.type === 'reply' ? 'replied to your comment.' : 'commented on your post.'}
-                            {!notif.is_read && <span style={{ color: '#0000cc' }}> •</span>}
+                            {!notif.is_read && <span className="hs-logo-blue"> •</span>}
                           </span>
                         ))
                       )}
                     </span>
-                    <span className="block px-3 py-2 text-center" style={{ borderTop: '1px solid #dddddd' }}>
+                    <span className="block px-3 py-2 text-center hs-chrome-t">
                       <Link href="/community/notifications" onClick={() => setShowNotifs(false)} className="hs-link" style={{ fontSize: '13px' }}>
                         View all notifications
                       </Link>
                     </span>
                     {notifications.length > 0 && (
-                      <span className="block px-3 py-2 text-center" style={{ borderTop: '1px solid #dddddd' }}>
+                      <span className="block px-3 py-2 text-center hs-chrome-t">
                         <button onClick={handleClearAll} className="hs-link" style={{ background: 'none', border: 0, padding: 0, fontSize: '13px', fontFamily: 'inherit' }}>
                           Clear all notifications
                         </button>
@@ -330,7 +329,7 @@ useEffect(() => {
                 </button>
               </>
             ) : (
-              <Link href="/login" onClick={() => setIsOpen(false)} className="hs-link pt-2" style={{ borderTop: '1px solid #dddddd' }}>
+              <Link href="/login" onClick={() => setIsOpen(false)} className="hs-link pt-2 hs-chrome-t">
                 Login / Sign Up
               </Link>
             )}

@@ -938,7 +938,7 @@ return (
         ) : (
           <header className="pt-8 pb-2 text-center">
             <div className="text-4xl font-bold" aria-hidden="true">
-              <span style={{ color: '#0000cc' }}>Hire</span><span style={{ color: '#008000' }}>Skys</span>
+              <span className="hs-logo-blue">Hire</span><span className="hs-logo-green">Skys</span>
             </div>
             <h1 className="hs-h1 mt-4">{loggedOutTitle}</h1>
             <p className="mt-2">{loggedOutDescription}</p>

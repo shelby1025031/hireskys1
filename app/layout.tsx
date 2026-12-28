@@ -11,10 +11,13 @@ import GoogleOneTap from "@/components/GoogleOneTap";
 import { GoogleAnalytics } from '@next/third-parties/google';
 import PlatformFeedback from '@/components/PlatformFeedback';
 
-// 🎨 VIEWPORT SETTINGS — single light themeColor: the site no longer follows
-// the OS color scheme (see ThemeProvider below), so one value is enough.
+// 🎨 VIEWPORT SETTINGS — themeColor per colour scheme so the browser
+// chrome matches the navbar Dark/Light toggle.
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b1220" },
+  ],
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
@@ -147,7 +150,7 @@ export default function RootLayout({
           `}
         </Script>
       </head>
-      <body className="min-h-screen bg-white text-black font-sans">
+      <body className="min-h-screen bg-white text-black dark:bg-[#0b1220] dark:text-slate-100 font-sans">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

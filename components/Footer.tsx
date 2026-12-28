@@ -68,7 +68,7 @@ export default function Footer() {
   }
 
   return (
-    <footer className="w-full" style={{ borderTop: '1px solid #dddddd', background: '#ffffff', fontSize: '14px' }}>
+    <footer className="w-full hs-chrome hs-chrome-t" style={{ fontSize: '14px' }}>
       <div className="hs-wrap py-8">
 
         {/* MAIN COLUMNS */}
@@ -78,7 +78,7 @@ export default function Footer() {
           <div>
             <Link href="/" style={{ textDecoration: 'none' }}>
               <span style={{ fontSize: '20px', fontWeight: 700 }}>
-                <span style={{ color: '#0000cc' }}>Hire</span><span style={{ color: '#008000' }}>Skys</span>
+                <span className="hs-logo-blue">Hire</span><span className="hs-logo-green">Skys</span>
               </span>
             </Link>
             <p className="mt-2">
@@ -164,7 +164,7 @@ export default function Footer() {
         </div>
 
         {/* SEO DIRECTORY */}
-        <div className="mt-8 pt-8" style={{ borderTop: '1px solid #dddddd' }}>
+        <div className="mt-8 pt-8 hs-chrome-t">
           <div>
             <h4 className="font-bold mb-3">Browse Remote Jobs By Category</h4>
             <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-y-2 gap-x-6">
@@ -195,7 +195,7 @@ export default function Footer() {
         </div>
 
         {/* BOTTOM BAR */}
-        <div className="mt-8 pt-4 flex flex-col md:flex-row justify-between gap-2" style={{ borderTop: '1px solid #dddddd' }}>
+        <div className="mt-8 pt-4 flex flex-col md:flex-row justify-between gap-2 hs-chrome-t">
           <p className="hs-meta">&copy; {currentYear} HireSkys. All rights reserved.</p>
           <p className="hs-meta">Built with ♥ for the Elite.</p>
         </div>
