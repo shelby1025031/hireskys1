@@ -3,7 +3,7 @@ import Navbar from '@/components/Navbar';
 import { ShieldCheck, Lock, Eye, Mail, Server, Cookie, FileText } from 'lucide-react';
 
 export default function PrivacyPolicy() {
-  const lastUpdated = "June 14, 2026";
+  const lastUpdated = "December 28, 2026";
 
   return (
     <div className="min-h-screen bg-white font-sans text-black">
@@ -99,7 +99,7 @@ export default function PrivacyPolicy() {
               </p>
               <ul className="list-disc space-y-2 pl-5">
                 <li>We only use the requested access to send interview scheduling emails on your behalf.</li>
-                <li>We <strong>do not</strong> read, read, store, or sell any of your personal emails or calendar events.</li>
+                <li>We <strong>do not</strong> read, store, or sell any of your personal emails or calendar events.</li>
                 <li>We <strong>do not</strong> share this data with any third-party tools or AI models.</li>
                 <li>Your OAuth tokens are securely encrypted and stored in our database, strictly for the purpose of sending your approved interview templates.</li>
               </ul>
@@ -115,7 +115,7 @@ export default function PrivacyPolicy() {
             </h2>
             <div className="pl-0 md:pl-14 text-[#555555] space-y-3 text-sm md:text-base">
               <p>
-                We use Cookies to track the activity on our Service. You can instruct your browser to refuse all Cookies, but some parts (like Dark Mode) may not function properly.
+                We use cookies for essential site functions, analytics, and advertising. You can instruct your browser to refuse all cookies, but some parts of the site (like staying logged in or Dark Mode) may not function properly. See our <a href="/cookie-policy" className="text-[#0000cc] underline">Cookie Policy</a> for details.
               </p>
             </div>
           </section>
@@ -147,7 +147,35 @@ export default function PrivacyPolicy() {
               <ul className="list-disc pl-5 space-y-1">
                 <li><strong>Vercel:</strong> Hosting and deployment.</li>
                 <li><strong>Supabase:</strong> Database and authentication.</li>
+                <li><strong>Google Analytics:</strong> Website usage statistics.</li>
+                <li><strong>Microsoft Clarity:</strong> Session analytics to understand how visitors use the site.</li>
+                <li><strong>The Moneytizer:</strong> Advertising network that serves ads on HireSkys.</li>
               </ul>
+            </div>
+          </section>
+
+          {/* 7. ADVERTISING */}
+          <section className="space-y-4">
+            <h2 className="text-xl font-bold text-black">
+              <div className="p-2 bg-[#eef4fb] rounded-lg text-[#0000cc] shrink-0">
+                <Cookie size={20} className="md:w-6 md:h-6" />
+              </div>
+              7. Advertising &amp; Third-Party Vendors
+            </h2>
+            <div className="pl-0 md:pl-14 text-[#555555] space-y-3 text-sm md:text-base">
+              <p>
+                Third-party vendors, including Google, use cookies to serve ads on HireSkys based on a user&apos;s prior visits to HireSkys or other websites. Google&apos;s use of advertising cookies enables it and its partners to serve ads to our users based on their visit to our site and/or other sites on the internet.
+              </p>
+              <p>
+                You may opt out of personalized advertising by visiting{' '}
+                <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" className="text-[#0000cc] underline">Google Ads Settings</a>.
+                You can also opt out of some third-party vendors&apos; use of cookies for personalized advertising at{' '}
+                <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer" className="text-[#0000cc] underline">aboutads.info/choices</a>.
+              </p>
+              <p>
+                For more information about how Google uses data from sites that use its services, see{' '}
+                <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer" className="text-[#0000cc] underline">Google&apos;s Advertising Privacy &amp; Terms</a>.
+              </p>
             </div>
           </section>
 
@@ -157,8 +185,9 @@ export default function PrivacyPolicy() {
               <Mail size={20} /> Contact Us
             </h2>
             <div className="bg-white p-5 rounded border border-[#dddddd] block md:inline-block md:pr-12 w-full md:w-auto">
+              <p className="text-[#555555] text-sm mb-2">HireSkys is operated from Gojra, Punjab, Pakistan. For privacy questions or corrections, contact us by email:</p>
               <p className="font-bold text-black text-sm">By Email:</p>
-              <a href="mailto:support@hireskys.com" className="text-[#0000cc] hover:text-[#0000cc] font-medium text-sm md:text-base break-all">support@hireskys.com</a>
+              <a href="mailto:contact@hireskys.com" className="text-[#0000cc] hover:text-[#0000cc] font-medium text-sm md:text-base break-all">contact@hireskys.com</a>
             </div>
           </section>
 

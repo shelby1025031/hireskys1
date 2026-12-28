@@ -29,7 +29,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
   const query = String(qRaw || '').replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
 
   let dynamicTitle = 'HireSkys | #1 Remote Jobs Marketplace';
-  let dynamicDesc = 'Find verified high-paying remote jobs in Development, Design, AI, and Marketing. 100% Remote, No office politics.';
+  let dynamicDesc = 'Find high-paying remote jobs in Development, Design, AI, and Marketing. 100% Remote, No office politics.';
   
   const titleParts = ['Remote'];
   
@@ -49,7 +49,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
 
   if (category || location || tag || query) {
       dynamicTitle = `${titleParts.join(' ')} | HireSkys`;
-      dynamicDesc = `Looking for ${titleParts.join(' ').toLowerCase()}? Browse the best verified 100% remote opportunities on HireSkys. Apply today!`;
+      dynamicDesc = `Looking for ${titleParts.join(' ').toLowerCase()}? Browse remote opportunities on HireSkys. Apply today!`;
   }
 
   // 👇 PAGE NUMBER KO TITLE MEIN ADD KARO (agar page > 0)
@@ -172,7 +172,7 @@ export default async function Page({ searchParams }: Props) {
     "name": "HireSkys",
     "alternateName": ["Hire Skys", "HireSkys Job Radar", "HireSkys Remote Jobs"], 
     "url": "https://www.hireskys.com",
-    "description": "HireSkys elite job radar for developers and creatives. Find verified remote jobs and prove your skills.",
+    "description": "HireSkys elite job radar for developers and creatives. Find remote jobs collected daily from employer career pages.",
     "potentialAction": {
       "@type": "SearchAction",
       "target": {

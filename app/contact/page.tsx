@@ -137,8 +137,15 @@ export default function ContactPage() {
           <div className="text-center text-sm text-[#555555]">
             <div className="inline-flex items-center gap-2 mb-2">
               <MapPin size={14} />
-              <span>HireSkys — a remote-first company</span>
+              <span>HireSkys — operated from Gojra, Punjab, Pakistan</span>
             </div>
+            <p>
+              For editorial corrections to our guides or data, email{' '}
+              <a href="mailto:contact@hireskys.com?subject=Editorial%20correction" className="text-[#0000cc] underline">
+                contact@hireskys.com
+              </a>{' '}
+              with the page URL and what needs fixing.
+            </p>
             <p>
               Prefer email? Write anytime at{' '}
               <a href="mailto:contact@hireskys.com" className="text-[#0000cc] underline">

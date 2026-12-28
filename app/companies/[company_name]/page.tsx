@@ -12,6 +12,10 @@ import MoneytizerMegabanner from '@/components/MoneytizerMegabanner';
 import CompanyReviews from '@/components/community/CompanyReviews';
 // Salary parsing/formatting — annual-only rules live in lib/salary.ts
 import { toAnnualRange, formatAnnualSalary } from '@/lib/salary';
+import { exactSourceFilter, isExactCompanyJob } from '@/lib/companyJobCounts';
+// Batch 5 (28 Dec 2026): stored AI-slop bio render band, data-driven summary.
+import { buildCompanySummary } from '@/lib/companySummary';
+import { cache } from 'react';
 // 👇 FIX: Faster Page Load (Server Response Time improve karega)
 export const revalidate = 3600; 
 
@@ -19,6 +23,41 @@ type Props = {
   params: Promise<{ company_name: string }>;
   searchParams: Promise<{ tab?: string }>;
 }
+
+// Company ki active jobs — Batch 4 exact match, Batch 5 mein metadata aur
+// page dono ke liye ek hi cached query (summary asal jobs se banti hai).
+const fetchCompanyJobs = cache(async (companyName: string): Promise<any[]> => {
+  let jobsResult: any = await typesenseSearchClient
+    .collections('jobs')
+    .documents()
+    .search({
+      q: '*',
+      query_by: 'title',
+      filter_by: `approved:=true && active:=true && ${exactSourceFilter(companyName)}`,
+      sort_by: 'date_posted_ts:desc',
+      per_page: 250,
+    });
+
+  if (!jobsResult.hits || jobsResult.hits.length === 0) {
+    const fallback: any = await typesenseSearchClient
+      .collections('jobs')
+      .documents()
+      .search({
+        q: companyName,
+        query_by: 'source',
+        num_typos: 0,
+        filter_by: 'approved:=true && active:=true',
+        sort_by: 'date_posted_ts:desc',
+        per_page: 250,
+      });
+    jobsResult = {
+      ...fallback,
+      hits: (fallback.hits || []).filter((h: any) => isExactCompanyJob(h.document, companyName)),
+    };
+  }
+
+  return (jobsResult.hits || []).map((h: any) => h.document);
+});
 
 // --- 1. SEO METADATA (🔥 UPGRADED 8x) ---
 export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
@@ -39,7 +78,9 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   }
 
   const title = `${manualCompany.name} Remote Jobs & Careers | HireSkys`;
-  const desc = manualCompany.description?.slice(0, 160) || `Apply for remote jobs at ${manualCompany.name}. Verified career opportunities and hiring details.`;
+  // Batch 5: meta description stored slop bio se nahi, asal jobs data se.
+  const metaJobs = await fetchCompanyJobs(manualCompany.name);
+  const desc = buildCompanySummary(manualCompany, metaJobs).metaDescription;
   const cleanUrl = `https://www.hireskys.com/companies/${urlSlug}`;
 
   return {
@@ -97,29 +138,19 @@ export default async function CompanyPage({ params, searchParams }: Props) {
 
   if (!manualData) return notFound();
 
-// ✅ STEP 2: Fetch Related Jobs (🔥 SUPER SMART MATCHING)
-  // Asli company name dhoondo aur har special character (dot, space, dash, &) ko '%' bana do
-  const jobsResult: any = await typesenseSearchClient
-    .collections('jobs')
-    .documents()
-    .search({
-      q: manualData.name,
-      query_by: 'source',
-      num_typos: 0,
-      filter_by: 'approved:=true && active:=true',
-      sort_by: 'date_posted_ts:desc',
-      per_page: 250,
-    });
-
-  const jobList = (jobsResult.hits || []).map((h: any) => h.document);
+// ✅ STEP 2: Fetch Related Jobs — Batch 4 exact match, shared cached query
+  const jobList = await fetchCompanyJobs(manualData.name);
 // Data Clean-up
   const companyName = manualData.name;
   const companyLogo = manualData.logo_url || '/default-company-icon.png';
-  const description = manualData.description || `We connect top-tier professionals with flexible opportunities.`;
+  // Batch 5: manualData.description (stored AI-slop bio) render nahi hoti.
+  // DB column waisa hi hai, sirf display band hai. Us ki jagah asal data
+  // se summary hai jo har company ki mukhtalif hai.
+  const summary = buildCompanySummary(manualData, jobList);
   const website = manualData.website || "#";
-  const location = manualData.location || "Remote";
-  
-  const industry = manualData.industry || "Technology";
+  // Dummy defaults ("Remote", "Technology") khatam — jo asal hai wahi dikhega.
+  const location = manualData.location && manualData.location !== 'Unknown' ? manualData.location : null;
+  const industry = manualData.industry && manualData.industry !== manualData.location ? manualData.industry : null;
   let itemListSchema = null;
   
   // Agar company ki jobs available hain, tabhi list schema banega
@@ -177,7 +208,7 @@ export default async function CompanyPage({ params, searchParams }: Props) {
   // Axis symbol follows the currency of the highest annual job (no conversion
   // ever — a € figure stays €). Mixed-currency companies still plot raw
   // annual figures side by side; the axis can only carry one symbol.
-  const AXIS_SYMBOLS: Record<string, string> = { USD: '$', EUR: '€', GBP: '£', PHP: 'PHP ', unknown: '$' };
+  const AXIS_SYMBOLS: Record<string, string> = { USD: '$', EUR: '€', GBP: '£', PHP: 'PHP ', ZAR: 'R', INR: '₹', unknown: '$' };
   const axisSymbol = highestSalaryJob ? (AXIS_SYMBOLS[highestSalaryJob.annualCurrency] ?? '$') : '$';
   // 🌟 NEW: COMPREHENSIVE SCHEMA (Google Knowledge Graph + Structure)
   const organizationSchema = {
@@ -186,7 +217,7 @@ export default async function CompanyPage({ params, searchParams }: Props) {
     "name": companyName,
     "url": website !== "#" ? website : `https://www.hireskys.com/companies/${slug}`,
     "logo": companyLogo,
-    "description": description,
+    "description": summary.paragraphs.join(' '),
     "sameAs": [website !== "#" ? website : null].filter(Boolean),
   };
   const faqSchema = {
@@ -197,7 +228,9 @@ export default async function CompanyPage({ params, searchParams }: Props) {
       "name": `Is ${companyName} hiring remotely?`,
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": `Yes, ${companyName} has ${jobList.length} active remote job openings on HireSkys.`
+        "text": jobList.length > 0
+          ? `Yes, ${companyName} has ${jobList.length} active remote job openings on HireSkys.`
+          : `${companyName} currently has no active remote job openings listed on HireSkys.`
       }
     }]
   };
@@ -247,11 +280,13 @@ export default async function CompanyPage({ params, searchParams }: Props) {
             <h1 className="hs-h1">
               {companyName}
             </h1>
-            <p className="text-sm mt-1">
-              <span className="hs-company">{industry}</span>
-              {' – '}
-              <span className="hs-location">{location}</span>
-            </p>
+            {(industry || location) && (
+              <p className="text-sm mt-1">
+                {industry && <span className="hs-company">{industry}</span>}
+                {industry && location && ' – '}
+                {location && <span className="hs-location">{location}</span>}
+              </p>
+            )}
             {website !== "#" && (
               <p className="mt-3 hidden sm:block">
                 <a href={website} target="_blank" rel="noopener noreferrer" className="hs-btn-green">
@@ -283,27 +318,38 @@ export default async function CompanyPage({ params, searchParams }: Props) {
         {/* TAB 1: OVERVIEW */}
         <div className={currentTab === 'overview' ? 'block' : 'hidden'}>
           <h2 className="text-lg font-bold mt-2 mb-3">About {companyName}</h2>
-          <div
-            className="job-content"
-            dangerouslySetInnerHTML={{ __html: description }}
-          />
+          {summary.paragraphs.map((paragraph, i) => (
+            <p key={i} className={i > 0 ? 'mt-3' : undefined}>{paragraph}</p>
+          ))}
           <div className="mt-8 grid grid-cols-2 md:grid-cols-4 gap-6">
             <div>
-              <span className="hs-meta block text-sm">Founded In</span>
-              <span className="font-bold">
-                {manualData.founded_year || "Not Disclosed"}
-              </span>
+              <span className="hs-meta block text-sm">Open Roles</span>
+              <span className="font-bold">{jobList.length}</span>
             </div>
-            <div>
-              <span className="hs-meta block text-sm">Company Size</span>
-              <span className="font-bold">
-                {manualData.company_size ? `${manualData.company_size}` : "Growing Fast"}
-              </span>
-            </div>
-            <div>
-              <span className="hs-meta block text-sm">Industry</span>
-              <span className="font-bold">{industry}</span>
-            </div>
+            {manualData.founded_year && (
+              <div>
+                <span className="hs-meta block text-sm">Founded In</span>
+                <span className="font-bold">{manualData.founded_year}</span>
+              </div>
+            )}
+            {manualData.company_size && (
+              <div>
+                <span className="hs-meta block text-sm">Company Size</span>
+                <span className="font-bold">{manualData.company_size}</span>
+              </div>
+            )}
+            {industry && (
+              <div>
+                <span className="hs-meta block text-sm">Industry</span>
+                <span className="font-bold">{industry}</span>
+              </div>
+            )}
+            {summary.mostRecentPosting && (
+              <div>
+                <span className="hs-meta block text-sm">Most Recent Posting</span>
+                <span className="font-bold">{summary.mostRecentPosting}</span>
+              </div>
+            )}
           </div>
         </div>
 

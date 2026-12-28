@@ -17,22 +17,7 @@ import LensaSponsoredJobs from '@/components/LensaSponsoredJobs';
 import PromotedJobs from '@/components/PromotedJobs';
 import JobAlertCard from '@/components/JobAlertCard';
 import { CATEGORIES } from '@/lib/categories';
-// 📝 CATEGORY CONTEXT BLURBS (HireSkys original editorial, per category)
-const CATEGORY_BLURBS: Record<string, string> = {
-  "Development": "Remote development roles on HireSkys cover frontend, backend, full-stack, DevOps, and QA work. Employers here usually name their exact stack in the description — compare the required tools against your own experience before applying.",
-  "Mobile App": "Remote mobile roles on HireSkys cover native iOS and Android as well as cross-platform work with React Native and Flutter. Check whether the listing asks for store deployments or a specific framework, and compare it with your own shipped apps before applying.",
-  "AI & Machine Learning": "Remote AI and machine learning roles on HireSkys range from AI engineering and NLP to computer vision and prompt engineering. Listings usually name their frameworks and models — match them against your own hands-on work before applying.",
-  "Design & Creative": "Remote design roles on HireSkys cover UI/UX, graphic design, branding, and illustration. Most listings link a portfolio expectation — a small set of relevant pieces beats a large generic portfolio.",
-  "Video & Animation": "Remote video roles on HireSkys cover editing, motion graphics, 3D animation, and short-form content. Check the listed tools (Premiere Pro, After Effects, and similar) and the content format before applying.",
-  "Audio & Voice": "Remote audio roles on HireSkys cover voice-over, podcast editing, music production, and sound design. Listings usually describe the deliverable format — confirm it matches your setup before applying.",
-  "Writing & Translation": "Remote writing roles on HireSkys cover content writing, copywriting, technical writing, and translation. Most listings describe the niche and volume — check both against your own background before applying.",
-  "Marketing & Sales": "Remote marketing and sales roles on HireSkys cover SEO, paid ads, social media, email marketing, and lead generation. Listings usually name their channels and tools — compare them with your own results before applying.",
-  "Admin & Support": "Remote admin and support roles on HireSkys cover virtual assistance, data entry, executive assistance, research, and project coordination. Reliability and clear communication matter as much as tools in these roles.",
-  "Customer Service": "Remote customer service roles on HireSkys cover support, technical support, chat support, and community management. Check the listed hours, languages, and support tools before applying.",
-  "Finance & Accounting": "Remote finance and accounting roles on HireSkys range from bookkeeping and tax preparation to financial analysis and CFO-level work. Employers usually name their accounting software (QuickBooks, Xero, NetSuite) in the description — check it against your own toolkit before applying.",
-  "Legal & HR": "Remote legal and HR roles on HireSkys cover legal consulting, contract work, recruiting, and talent acquisition. Listings usually describe the jurisdiction or hiring volume — confirm both fit before applying.",
-  "Education & Coaching": "Remote education and coaching roles on HireSkys cover teaching, tutoring, course creation, and coaching. Check the subject, audience, and delivery format described in the listing before applying.",
-};
+import type { JobInsights } from '@/lib/jobInsights';
 
 // 🟢 1. STRING PARSER
 const parseComplexLocation = (locationString: string) => {
@@ -90,14 +75,16 @@ const countryData = countryMap[cKey] || { code: null, flag: "🌍", name: item.c
         totalCount: uiElements.length
     };
 };
-export default function JobClient({ 
-  initialJob, 
+export default function JobClient({
+  initialJob,
   initialCompanyDetails,
-  initialRelatedJobs
-}: { 
-  initialJob: any; 
+  initialRelatedJobs,
+  initialInsights
+}: {
+  initialJob: any;
   initialCompanyDetails?: any;
   initialRelatedJobs?: any[];
+  initialInsights?: JobInsights | null;
 }) {
   const params = useParams();
   const router = useRouter();
@@ -803,11 +790,44 @@ const handleApply = async () => {
 
         <h2 style={{ fontSize: 19, fontWeight: 700, marginBottom: 12 }}>Job Description</h2>
 
-        {/* 📝 CATEGORY CONTEXT (HireSkys original) */}
-        {job.category && (
-          <p style={{ marginBottom: 16 }}>
-            {CATEGORY_BLURBS[job.category] || `Remote ${job.category} roles on HireSkys span a wide range of skills and seniority levels. Browse similar openings below to compare employers, requirements, and work arrangements before you apply.`}
-          </p>
+        {/* 📊 HIRESKYS DATA — this listing against our live board.
+            Every number is measured from active listings (lib/jobInsights);
+            a row renders only when its data exists. */}
+        {initialInsights && (initialInsights.benchmark || initialInsights.skillDemand.length > 0 || initialInsights.eligibility) && (
+          <section aria-label="HireSkys data for this role" style={{ border: '1px solid #dddddd', padding: 16, marginBottom: 20 }}>
+            <h3 style={{ fontSize: 16, fontWeight: 700, marginBottom: 8 }}>How this role compares on HireSkys</h3>
+            <ul style={{ listStyleType: 'disc', paddingLeft: 20, fontSize: 14 }}>
+              {initialInsights.benchmark && (
+                <li style={{ marginBottom: 6 }}>
+                  The median disclosed salary for {initialInsights.benchmark.category} roles on HireSkys is{' '}
+                  <strong>${initialInsights.benchmark.medianUsd.toLocaleString('en-US')}</strong>{' '}
+                  (based on {initialInsights.benchmark.sampleSize.toLocaleString('en-US')} listings with a disclosed USD annual range, out of{' '}
+                  {initialInsights.benchmark.activeListings.toLocaleString('en-US')} active listings in the category).
+                  {initialInsights.jobMidpointUsd && initialInsights.vsMedianPct !== null && (
+                    <> This listing discloses ${initialInsights.jobMidpointUsd.toLocaleString('en-US')} at the midpoint,{' '}
+                    {initialInsights.vsMedianPct === 0
+                      ? 'right at that median'
+                      : `${Math.abs(initialInsights.vsMedianPct)}% ${initialInsights.vsMedianPct > 0 ? 'above' : 'below'} that median`}.</>
+                  )}
+                  {!initialInsights.jobMidpointUsd && (
+                    <> This listing does not disclose a USD annual salary, so compare any offer against that median.</>
+                  )}
+                </li>
+              )}
+              {initialInsights.skillDemand.map((d) => (
+                <li key={d.skill} style={{ marginBottom: 6 }}>
+                  <strong>{d.skill}</strong> appears in {d.activeListings.toLocaleString('en-US')} active listings on HireSkys right now.
+                </li>
+              ))}
+              {initialInsights.eligibility && (
+                <li style={{ marginBottom: 6 }}>{initialInsights.eligibility}</li>
+              )}
+            </ul>
+            <p className="hs-meta" style={{ fontSize: 12, marginTop: 8 }}>
+              Measured from live HireSkys listings. How we collect and clean this data:{' '}
+              <Link href="/methodology" className="hs-link">our methodology</Link>.
+            </p>
+          </section>
         )}
 
         {/* 🚀 AI SKILL-GAP ANALYZER (Smart Routing: Logged-in vs Guest) */}
@@ -858,12 +878,11 @@ const handleApply = async () => {
 
         {/* 📝 HOW APPLYING WORKS ON HIRESKYS */}
         <hr className="hs-rule" style={{ margin: '32px 0 24px' }} />
-        <h3 style={{ fontSize: 19, fontWeight: 700, marginBottom: 12 }}>How applying works on HireSkys</h3>
-        <ol style={{ listStyleType: 'decimal', paddingLeft: 24 }}>
-          <li style={{ marginBottom: 8 }}><strong>Click Apply.</strong> You go to the application — the employer&apos;s own page or form, or the HireSkys apply flow — and submit your profile as the employer asks.</li>
-          <li style={{ marginBottom: 8 }}><strong>The employer reviews.</strong> Shortlisting is done by the employer, not by HireSkys, so the timeline and next steps come from them.</li>
-          <li style={{ marginBottom: 8 }}><strong>Hear back directly.</strong> If shortlisted, the employer contacts you directly. Applying through HireSkys is free for jobseekers — never pay for a job application.</li>
-        </ol>
+        <h3 style={{ fontSize: 17, fontWeight: 700, marginBottom: 8 }}>How applying works on HireSkys</h3>
+        <p style={{ fontSize: 14 }}>
+          Apply takes you to the employer&apos;s own page or form, or the HireSkys apply flow. Shortlisting is done by the
+          employer, not by HireSkys, and they contact shortlisted candidates directly. Applying is free for jobseekers.
+        </p>
 
         {/* 🌟 PROMOTED REMOTE JOBS — Similar Opportunities se PEHLE, us ke upar */}
         <div style={{ marginTop: 32 }}>
@@ -918,7 +937,12 @@ const handleApply = async () => {
               {companyDetails?.name || job.company}
             </h3>
             <p style={{ marginBottom: 8 }}>
-              {companyDetails?.description || `Explore remote openings from ${companyDetails?.name || job.company || job.source} on HireSkys.`}
+              {[
+                companyDetails?.industry,
+                companyDetails?.location && companyDetails.location !== 'Unknown' ? `based in ${companyDetails.location}` : null,
+              ].filter(Boolean).join(', ') ||
+                `Explore remote openings from ${companyDetails?.name || job.company || job.source} on HireSkys.`}
+              {companyDetails?.industry ? ' — see current openings, categories and disclosed pay on the company profile.' : ''}
             </p>
             <p>
               <Link href={`/companies/${getCompanySlug(job.company || companyDetails?.name)}`} className="hs-link" style={{ fontSize: 14 }}>

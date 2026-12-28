@@ -5,5 +5,5 @@ import ATSLandingPage from '../ats/page';
 // ke is route ki apni SEO pehchan (layout.tsx) subdomain ke naam par hai,
 // jabke www.hireskys.com/ats bilkul waisa ka waisa rehta hai.
 export default function ATSHomePage() {
-  return <ATSLandingPage />;
+  return <ATSLandingPage variant="ats" />;
 }

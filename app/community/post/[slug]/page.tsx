@@ -8,6 +8,7 @@ import ReportButton from '@/components/community/ReportButton';
 import CommentSection from './CommentSection';
 import FollowButton from '@/components/community/FollowButton';
 import BadgeChips from '@/components/community/BadgeChips';
+import ViewCounter from '@/components/community/ViewCounter';
 
 async function getPost(slug: string): Promise<CommunityPost | null> {
   const { data } = await supabase.from('community_posts').select('id,user_id,author_name,title,content,space_tag,is_anonymous,upvotes,views,slug,status,image_url,company_slug,created_at')
@@ -60,8 +61,9 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
         <img src={post.image_url} alt={post.title} style={{ maxWidth: '100%', margin: '12px 0' }} />
       )}
       <div style={{ whiteSpace: 'pre-wrap', marginTop: 12 }}>{stripHtmlToText(post.content)}</div>
-      <div className="flex gap-4 mt-4">
+      <div className="flex gap-4 mt-4 items-center">
         <VoteButton postId={post.id} initial={post.upvotes} />
+        <ViewCounter postId={post.id} initialViews={post.views} />
         <ReportButton postId={post.id} />
       </div>
       <CommentSection postId={post.id} postAuthorId={post.is_anonymous ? null : post.user_id} />

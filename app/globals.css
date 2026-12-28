@@ -221,19 +221,7 @@ label[for], label:has(input[type="file"]) {
   height: auto;
 }
 
-/* ============ ATS SUBDOMAIN CHROME (ats.hireskys.com) ============ */
-.chrome-main {
-  display: contents;
-}
-.chrome-ats {
-  display: none;
-}
-html.ats-host .chrome-main {
-  display: none;
-}
-html.ats-host .chrome-ats {
-  display: contents;
-}
+/* ATS chrome ab components/SiteChrome.tsx se hota hai, CSS trick khatam. */
 .job-content table {
   border-collapse: collapse;
   margin-bottom: 1rem;

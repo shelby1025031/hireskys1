@@ -393,13 +393,23 @@ useEffect(() => {
                   {company.name}
                 </Link>
               </h3>
-              <div className="text-sm mt-0.5">
-                <span className="hs-company">{company.industry || "Tech & Innovation"}</span>
-                {' – '}
-                <span className="hs-location">{company.location || "Remote / Global"}</span>
-              </div>
+              {(company.industry || company.location) && (
+                <div className="text-sm mt-0.5">
+                  {company.industry && company.industry !== company.location && (
+                    <span className="hs-company">{company.industry}</span>
+                  )}
+                  {company.industry && company.industry !== company.location && company.location && company.location !== 'Unknown' && ' – '}
+                  {company.location && company.location !== 'Unknown' && (
+                    <span className="hs-location">{company.location}</span>
+                  )}
+                </div>
+              )}
+              {/* Batch 5: stored AI-slop bio render band. Card par asal
+                  hiring haal hai, jo har company ka mukhtalif hai. */}
               <p className="mt-1">
-                {company.description || `Join ${company.name} and work on exciting new projects with a dynamic global team.`}
+                {company.activeJobsCount > 0
+                  ? `${company.name} is currently hiring for ${company.activeJobsCount} remote ${company.activeJobsCount === 1 ? 'role' : 'roles'} on HireSkys.`
+                  : `${company.name} has no active remote roles listed on HireSkys right now.`}
               </p>
               <p className="hs-meta text-sm mt-1">
                 {company.activeJobsCount} Open {company.activeJobsCount === 1 ? 'Role' : 'Roles'}

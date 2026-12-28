@@ -1,6 +1,7 @@
 import Navbar from '@/components/Navbar';
 import Link from 'next/link';
 import type { Metadata } from 'next';
+import { NOINDEX_BLOG_SLUGS } from '@/lib/noindexBlogPosts';
 export const metadata: Metadata = {
   title: 'Blog - HireSkys Insider',
   description: 'Expert advice on remote work, freelancing trends, and AI tools.',
@@ -263,6 +264,11 @@ const BLOG_POSTS = [
 ];
 
 export default function BlogIndex() {
+  // Newest-first: December 2026 ke data guides sab se upar, promo/expired
+  // posts listing se bahar (URL live rehta hai, sirf noindex hai).
+  const posts = [...BLOG_POSTS]
+    .filter((post) => !NOINDEX_BLOG_SLUGS.has(post.slug))
+    .sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
   return (
     <div className="min-h-screen bg-white">
       <Navbar />
@@ -274,7 +280,7 @@ export default function BlogIndex() {
         </p>
         <hr className="hs-rule mb-6" />
 
-        {BLOG_POSTS.map((post) => (
+        {posts.map((post) => (
           <div key={post.slug} className="mb-7">
             <h2 className="mb-1">
               <Link href={`/blog/${post.slug}`} className="hs-job-title">

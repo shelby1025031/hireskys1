@@ -942,7 +942,7 @@ return (
             </div>
             <h1 className="hs-h1 mt-4">{loggedOutTitle}</h1>
             <p className="mt-2">{loggedOutDescription}</p>
-            <p className="hs-meta mt-2 text-sm">100% Manually Verified Remote Jobs · Trusted by 5,000+ remote workers</p>
+            <p className="hs-meta mt-2 text-sm">Remote jobs updated daily from employer career pages and ATS feeds, filtered for remote eligibility</p>
           </header>
         )}
 

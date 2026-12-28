@@ -1,7 +1,10 @@
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
-import { BLOG_POSTS } from "@/lib/blogData"; 
+import { BLOG_POSTS } from "@/lib/blogData";
+import { NOINDEX_BLOG_SLUGS } from "@/lib/noindexBlogPosts";
 import Navbar from "@/components/Navbar";
+import AuthorCard from "@/components/AuthorCard";
+import { AUTHOR, authorPersonSchema } from "@/lib/author";
 import Link from "next/link";
 
 export async function generateStaticParams() {
@@ -30,6 +33,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: post.title,
     description: post.excerpt,
+    ...(NOINDEX_BLOG_SLUGS.has(slug)
+      ? { robots: { index: false, follow: true } }
+      : {}),
     alternates: {
       canonical: postUrl,
     },
@@ -74,7 +80,7 @@ function getRelatedPosts(post: any, count = 3) {
   allWords.forEach((set) => set.forEach((w) => df.set(w, (df.get(w) || 0) + 1)));
   const own = topicWords(post);
   return BLOG_POSTS.map((p: any, i: number) => ({ p, words: allWords[i] }))
-    .filter(({ p }) => p.slug !== post.slug)
+    .filter(({ p }) => p.slug !== post.slug && !NOINDEX_BLOG_SLUGS.has(p.slug))
     .map(({ p, words }) => {
       let score = p.category === post.category ? 3 : 0;
       words.forEach((w) => {
@@ -105,7 +111,7 @@ export default async function BlogPostPage({ params }: Props) {
     "headline": post.title,
     "description": post.excerpt,
     "image": [`https://www.hireskys.com${post.image}`],
-    "author": { "@type": "Person", "name": post.author, "jobTitle": post.role },
+    "author": authorPersonSchema(),
     "publisher": {
       "@type": "Organization",
       "name": "HireSkys",
@@ -114,8 +120,9 @@ export default async function BlogPostPage({ params }: Props) {
         "url": "https://www.hireskys.com/HireSkys-100x100.png" // 👈 Yahan apne logo ka original path zaroor daalna
       }
     },
-    "datePublished": "2026-09-20T08:00:00+00:00", // Yeh dynamically bhi manage ho sakta hai, abhi current article ka timestamp hai
-    "dateModified": "2026-09-20T08:00:00+00:00"
+    // Asal post date, har post ke liye ek hi hardcoded date nahi.
+    "datePublished": new Date(post.date).toISOString(),
+    "dateModified": new Date(post.date).toISOString()
   };
 
   const hasTOC = post.toc && post.toc.length > 0;
@@ -140,7 +147,7 @@ export default async function BlogPostPage({ params }: Props) {
           <p className="hs-meta text-sm mb-2">{post.category}</p>
           <h1 className="hs-blog-h1 mb-3">{post.title}</h1>
           <p className="hs-meta text-sm mb-6">
-            {post.author} &middot; {post.role} &middot; {post.date}
+            <Link href={AUTHOR.path} className="hs-link">{post.author}</Link> &middot; {post.role} &middot; {post.date}
           </p>
           <hr className="hs-rule mb-6" />
 
@@ -162,13 +169,15 @@ export default async function BlogPostPage({ params }: Props) {
 
           <article>
             {isDataArticle && (
-              <p className="font-bold mb-4">Data Snapshot: September 20, 2026</p>
+              <p className="font-bold mb-4">Data Snapshot: {post.date}</p>
             )}
             <div
               className="blog-content"
               dangerouslySetInnerHTML={{ __html: post.content }}
             />
           </article>
+
+          <AuthorCard />
 
           {relatedPosts.length > 0 && (
             <div className="mt-10">

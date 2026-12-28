@@ -5,11 +5,19 @@ import { TOPICS, type CommunityPost } from '@/lib/community';
 import PostCard from '@/components/community/PostCard';
 import Navbar from '@/components/Navbar';
 
-export const metadata: Metadata = {
-  title: 'Remote Workers Community',
-  description: 'A community for remote workers: scam alerts, interview experiences, salary discussion, and real experiences with remote tools.',
-  alternates: { canonical: 'https://www.hireskys.com/community' },
-};
+// Batch 3: saaf /community listing index rehti hai (community abhi launch
+// hui hai, use dabana growth rokega — plan ki tajweez). Topic/search
+// filtered views thin faceted pages hain, wo noindex,follow hain.
+// Thin posts (<50 words) pehle se post page par noindex hain.
+export async function generateMetadata({ searchParams }: { searchParams: Promise<{ topic?: string; q?: string }> }): Promise<Metadata> {
+  const { topic, q } = await searchParams;
+  return {
+    title: 'Remote Workers Community',
+    description: 'A community for remote workers: scam alerts, interview experiences, salary discussion, and real experiences with remote tools.',
+    alternates: { canonical: 'https://www.hireskys.com/community' },
+    robots: { index: !topic && !q, follow: true },
+  };
+}
 export const revalidate = 300;
 
 export default async function CommunityPage({ searchParams }: { searchParams: Promise<{ topic?: string; q?: string }> }) {

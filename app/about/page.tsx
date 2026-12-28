@@ -1,4 +1,5 @@
 import Navbar from '@/components/Navbar';
+import Link from 'next/link';
 import Image from 'next/image';
 import { supabase } from '@/lib/supabaseClient'; // ✅ Supabase Import
 import type { Metadata } from 'next';
@@ -8,7 +9,7 @@ import { XIcon } from 'lucide-react'; // X ko XIcon kar diya taake Next.js me ma
 // 🔥 SEO METADATA
 export const metadata: Metadata = {
   title: 'About Us | The Radar for Remote Workers - HireSkys',
-  description: 'Built by developers for the remote elite. We scout verified, active remote jobs with clear residency requirements. No fake listings, no office mandates.',
+  description: 'Built by developers for remote workers. HireSkys collects active remote jobs from employer career pages and ATS platforms, with residency requirements shown upfront.',
   alternates: {
     canonical: 'https://www.hireskys.com/about', 
   }
@@ -25,8 +26,8 @@ export default async function AboutUs() {
     .select('*', { count: 'exact', head: true }) // head: true ka matlab sirf number laye ga, data nahi (Super Fast)
     .eq('active', true);
 
-  // Agar database se count nahi aata toh fallback 500+ dikhaye ga
-  const activeJobsCount = count || 500;
+  // Sirf asal database count dikhao, koi fallback number nahi
+  const activeJobsCount = count;
 
   return (
     <div className="min-h-screen bg-white font-sans text-black">
@@ -46,12 +47,17 @@ export default async function AboutUs() {
             <span className="text-[#0000cc]">Remote & Freelance Elite.</span>
           </h1>
           <p className="text-lg md:text-xl text-[#555555] max-w-3xl mx-auto leading-relaxed">
-            HireSkys wasn't built for office politics. It was built by developers who were tired of scrolling through fake listings and low-ball gigs. We decided to stop searching and start scouting verified <strong>Geo-Specific & Global Remote</strong> opportunities.
+            HireSkys wasn't built for office politics. It was built by developers who were tired of scrolling through fake listings and low-ball gigs. We decided to stop searching and start collecting <strong>Geo-Specific & Global Remote</strong> opportunities from employer career pages.
           </p>
         </div>
 
+        <p className="text-center text-sm text-[#555555] -mt-12 mb-16">
+          HireSkys is operated from Gojra, Punjab, Pakistan. How listings are collected, cleaned and measured is
+          documented in our <Link href="/methodology" className="hs-link">methodology</Link>.
+        </p>
+
         {/* MISSION GRID - UPDATED FOR RESIDENCY REALITY */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-24">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-24">
           {/* Card 1 */}
           <div className="bg-white p-8 rounded border border-[#dddddd]">
             <div className="w-12 h-12 bg-[#eef4fb] text-red-600 rounded flex items-center justify-center mb-6">
@@ -68,9 +74,9 @@ export default async function AboutUs() {
             <div className="w-12 h-12 bg-[#eef4fb] text-[#0000cc] rounded flex items-center justify-center mb-6">
               <ShieldCheck size={24} />
             </div>
-            <h3 className="font-bold text-black mb-3">Verified Gigs Only</h3>
+            <h3 className="font-bold text-black mb-3">Remote Roles Only</h3>
             <p className="text-[#555555] leading-relaxed">
-              Every job on HireSkys is manually verified. We filter out sneaky "hybrid" mandates and fake listings. If it requires a daily commute, it's not on our radar.
+              Listings are collected from employers' public career pages and ATS platforms and filtered for remote eligibility. Hybrid and on-site roles are filtered out where the listing makes that clear.
             </p>
           </div>
 
@@ -159,7 +165,7 @@ export default async function AboutUs() {
                     </div>
                 </div>
                 <p className="text-[#555555] leading-relaxed">
-                    The operations engine. He ensures that every job passing through the radar is verified and purely remote. His focus is on scaling the scout network and building partnerships with top-tier tech companies.
+                    The operations engine. He oversees listing quality and remote-eligibility checks. His focus is on scaling the scout network and building partnerships with top-tier tech companies.
                 </p>
               </div>
             </div>
@@ -169,15 +175,11 @@ export default async function AboutUs() {
 
         {/* STATS STRIP (🟢 UPDATED WITH DYNAMIC LIVE COUNT) */}
         <div className="bg-white rounded p-12 text-center text-black relative overflow-hidden">
-             <div className="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-8">
+             <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-8">
                 <div>
                     {/* Yahan Direct Database ka count show ho raha hai */}
-                    <h4 className="text-2xl md:text-2xl font-bold mb-2 text-emerald-400">{activeJobsCount}+</h4>
+                    <h4 className="text-2xl md:text-2xl font-bold mb-2 text-emerald-400">{activeJobsCount !== null ? activeJobsCount.toLocaleString() : '—'}</h4>
                     <p className="text-indigo-100 font-bold tracking-wide uppercase text-sm">Active Remote Roles</p>
-                </div>
-                <div>
-                    <h4 className="text-2xl md:text-2xl font-bold mb-2">12k+</h4>
-                    <p className="text-indigo-100 font-bold tracking-wide uppercase text-sm">Freelancers Scouted</p>
                 </div>
                 <div>
                     <h4 className="text-2xl md:text-2xl font-bold mb-2 text-red-400">0</h4>

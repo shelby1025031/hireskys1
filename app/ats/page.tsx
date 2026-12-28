@@ -63,15 +63,10 @@ const faqs = [
   },
 ];
 
-export default function ATSLandingPage() {
+export default function ATSLandingPage({ variant = 'main' }: { variant?: 'main' | 'ats' }) {
   return (
     <div className="min-h-screen bg-white font-sans text-black">
-      <div className="chrome-main">
-        <Navbar />
-      </div>
-      <div className="chrome-ats">
-        <AtsNavbar />
-      </div>
+      {variant === 'ats' ? <AtsNavbar /> : <Navbar />}
 
       {/* 1. HERO */}
       <div className="hs-wrap pt-14 pb-14 text-center">

@@ -3,6 +3,7 @@ import JobClient from './JobClient';
 import { notFound, redirect } from 'next/navigation';
 import { createSlug } from '@/lib/utils'; 
 import { getJobPageData } from '@/lib/getJobPageData';
+import { getJobInsights } from '@/lib/jobInsights';
 
 export const revalidate = 86400;
 
@@ -37,14 +38,19 @@ export default async function JobPage({ params }: { params: Promise<{ slug: stri
   const companyNameForSearch = job.company || 
     (!['reddit', 'hacker news', 'upwork'].some(s => job.source?.toLowerCase().includes(s)) ? job.source : null);
 
-  const { companyDetails, relatedJobs } = 
-    await getJobPageData(String(job.id), companyNameForSearch, job.category, job.location);
+  const [{ companyDetails, relatedJobs }, insights] = await Promise.all([
+    getJobPageData(String(job.id), companyNameForSearch, job.category, job.location),
+    // Proprietary data module (category median, skill demand, eligibility).
+    // Fail-soft: a data error must never take the job page down.
+    getJobInsights(job).catch(() => null),
+  ]);
 
   return (
     <JobClient 
       initialJob={job}
       initialCompanyDetails={companyDetails}
       initialRelatedJobs={relatedJobs}
+      initialInsights={insights}
     />
   );
 }

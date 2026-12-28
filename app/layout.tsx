@@ -4,7 +4,7 @@ import Script from 'next/script';
 import ConditionalChat from '@/components/ConditionalChat';
 import { ThemeProvider } from "@/components/theme-provider";
 import Footer from "@/components/Footer";
-import AtsFooter from "@/components/AtsFooter";
+import SiteChrome from "@/components/SiteChrome";
 import MoneytizerStickyFooter from "@/components/MoneytizerStickyFooter";
 import MoneytizerSkyrail from "@/components/MoneytizerSkyrail";
 import GoogleOneTap from "@/components/GoogleOneTap";
@@ -49,8 +49,8 @@ export const metadata: Metadata = {
   ],
 
   authors: [{ name: "HireSkys Team", url: "https://www.hireskys.com" }],
-  creator: "HireSkys Inc.",
-  publisher: "HireSkys Inc.",
+  creator: "HireSkys",
+  publisher: "HireSkys",
 
   openGraph: {
     type: "website",
@@ -132,14 +132,6 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        {/* 🎯 ATS SUBDOMAIN: paint se pehle hi pehchan laga do taake
-            ats.hireskys.com par foran ATS wali chrome (navbar/footer) dikhe,
-            asal site par is ka koi asar nahi */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `if(window.location.hostname==='ats.hireskys.com'){document.documentElement.classList.add('ats-host')}`,
-          }}
-        />
         {/* ⚡ AD SPEED: Moneytizer ad server se pehle hi connection tayyar rakho,
             taake ad scripts bina DNS/connection delay ke foran load hon */}
         {/* System font only (Arial/Helvetica) — no webfont, lightweight design */}
@@ -169,12 +161,13 @@ export default function RootLayout({
             <main className="flex-grow">
               {children}
             </main>
-            <div className="chrome-main">
+            {/* Ek hi footer SSR source mein. Pehle dono footers DOM mein
+                jate thay aur CSS ek chhupata tha — crawler/reviewer ko
+                duplicate footer dikhta tha. SiteChrome ats host par
+                client-side AtsFooter se badal deta hai. */}
+            <SiteChrome>
               <Footer />
-            </div>
-            <div className="chrome-ats">
-              <AtsFooter />
-            </div>
+            </SiteChrome>
           </div>
           {/* 🍪 MINIMAL COOKIE NOTICE — one line, no component, no extra JS
               bundle. Replaces ConsentBanner (same 'site_consent' localStorage
@@ -197,13 +190,11 @@ export default function RootLayout({
             }}
           />
           <ConditionalChat />
-          <div className="chrome-main">
+          <SiteChrome mainOnly>
             <MoneytizerStickyFooter />
             <MoneytizerSkyrail />
-          </div>
-          <div className="chrome-main">
             <PlatformFeedback />
-          </div>
+          </SiteChrome>
         </ThemeProvider>
         <GoogleOneTap />
         <GoogleAnalytics gaId="G-PZ6099S6LJ" />

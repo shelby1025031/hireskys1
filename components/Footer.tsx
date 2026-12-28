@@ -58,7 +58,6 @@ export default function Footer() {
   if (
     pathname?.startsWith('/embed') ||
     pathname?.startsWith('/p/') ||
-    pathname?.startsWith('/community')||
     pathname?.startsWith('/employer')||
     pathname?.startsWith('/redirect')||
     pathname?.startsWith('/auth')||
@@ -119,11 +118,12 @@ export default function Footer() {
           <div>
             <h3 className="font-bold mb-2">Resources</h3>
             <ul className="space-y-1">
-              <li><Link href="/success-stories" className="hs-link">Success Stories</Link></li>
               <li><Link href="/blog" className="hs-link">Blog</Link></li>
               <li><Link href="/career-advice" className="hs-link">Career Advice</Link></li>
               <li><Link href="/salary-guide" className="hs-link">Salary Guide</Link></li>
+              <li><Link href="/methodology" className="hs-link">Methodology</Link></li>
               <li><Link href="/skill-demand-checker" className="hs-link">Skill Demand Checker</Link></li>
+              <li><Link href="/mcp" className="hs-link">MCP AI Search</Link></li>
               <li><Link href="/support" className="hs-link">Help &amp; Support</Link></li>
               <li><Link href="/faq" className="hs-link">Faqs</Link></li>
               <li><a href="https://visatalentusa.com" target="_blank" rel="noopener noreferrer nofollow" className="hs-link">H-1B Sponsor Database</a></li>
@@ -195,7 +195,7 @@ export default function Footer() {
 
         {/* BOTTOM BAR */}
         <div className="mt-8 pt-4 flex flex-col md:flex-row justify-between gap-2" style={{ borderTop: '1px solid #dddddd' }}>
-          <p className="hs-meta">&copy; {currentYear} HireSkys Inc. All rights reserved.</p>
+          <p className="hs-meta">&copy; {currentYear} HireSkys. All rights reserved.</p>
           <p className="hs-meta">Built with ♥ for the Elite.</p>
         </div>
 

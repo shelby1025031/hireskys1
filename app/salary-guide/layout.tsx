@@ -3,19 +3,19 @@ import type { Metadata } from "next";
 // 🌟 ULTIMATE METADATA CONFIGURATION
 export const metadata: Metadata = {
   // 1. Basic Identity
-  title: "Remote Salary Guide 2025: Tech, Design & Marketing Benchmarks",
-  description: "Stop guessing. See the 2025 Global Remote Salary Benchmark. Real salary ranges for React, Python, UI/UX, and Marketing roles in US vs Global markets.",
+  title: "Remote Salary Guide 2027: Median Disclosed Pay by Category and Title",
+  description: "Median disclosed remote salaries measured from 15,878 live HireSkys listings on Dec 20, 2026: $140,000 overall median across 3,061 clean USD annual ranges, by category, title and seniority.",
   applicationName: "HireSkys",
   
   // 2. Authors & Ownership (Google Authority)
-  authors: [{ name: "HireSkys Data Team", url: "https://www.hireskys.com" }],
+  authors: [{ name: "Muhammad Talha", url: "https://www.hireskys.com/author/muhammad-talha" }],
   creator: "HireSkys",
   publisher: "HireSkys",
   category: "career", // Batata hai ke ye page kis category ka hai
 
   // 3. Keywords (LSI Rich - Semantic Search ke liye)
   keywords: [
-    "Remote Salary Guide 2025",
+    "Remote Salary Guide 2027",
     "React Developer Salary",
     "Python Engineer Pay",
     "UI/UX Remote Rates",
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     "Tech Salary Trends",
     "Remote Work Compensation",
     "Software Engineer Salary",
-    "Freelance Hourly Rates 2025",
+    "Freelance Hourly Rates 2027",
     "Marketing Salary Remote"
   ],
 
@@ -50,8 +50,8 @@ export const metadata: Metadata = {
 
   // 6. Open Graph (Facebook/LinkedIn/WhatsApp Preview)
   openGraph: {
-    title: "Remote Salary Guide 2025 | HireSkys",
-    description: "Discover exactly what top remote companies are paying. Don't leave money on the table. Compare US vs Global rates.",
+    title: "Remote Salary Guide 2027 | HireSkys",
+    description: "Median disclosed remote salaries by category and title, measured from 15,878 live listings. Every figure states its sample size.",
     url: "https://www.hireskys.com/salary-guide",
     siteName: "HireSkys",
     locale: "en_US",
@@ -60,15 +60,15 @@ export const metadata: Metadata = {
       url: "https://www.hireskys.com/og-salary.png", // ⚠️ Ye image zaroor banana public folder me
       width: 1200,
       height: 630,
-      alt: "2026 Salary Benchmark Chart - HireSkys",
+      alt: "2027 Remote Salary Benchmark - HireSkys",
     }],
   },
 
   // 7. Twitter Card (X Optimization)
   twitter: {
     card: "summary_large_image",
-    title: "Remote Salary Benchmark 2025",
-    description: "See the latest salary trends for Developers, Designers, and Marketers.",
+    title: "Remote Salary Benchmark 2027",
+    description: "Median disclosed remote pay by category, title and seniority, measured Dec 20, 2026.",
     creator: "@HireSkys", // Apna handle lagana
     site: "@HireSkys",
     images: ["https://www.hireskys.com/og-salary.png"],

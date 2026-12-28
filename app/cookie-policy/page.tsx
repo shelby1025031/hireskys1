@@ -3,7 +3,7 @@ import Navbar from '@/components/Navbar';
 import { Cookie, Info, Settings, Shield, Globe, MousePointer, CheckCircle } from 'lucide-react';
 
 export default function CookiePolicy() {
-  const lastUpdated = "December 21, 2025";
+  const lastUpdated = "December 28, 2026";
 
   return (
     <div className="min-h-screen bg-white font-sans text-black">
@@ -70,13 +70,25 @@ export default function CookiePolicy() {
                   <h3 className="font-bold text-black mb-2">
                     <Shield size={16} className="text-[#008000]" /> Essential Cookies
                   </h3>
-                  <p className="text-xs md:text-sm">These are strictly necessary to provide you with services like **Login Authentication** (via Supabase) and secure access to your profile.</p>
+                  <p className="text-xs md:text-sm">These are strictly necessary to provide you with services like <strong>Login Authentication</strong> (via Supabase) and secure access to your profile.</p>
                 </div>
                 <div className="p-4 bg-white rounded border border-[#dddddd]">
                   <h3 className="font-bold text-black mb-2">
                     <MousePointer size={16} className="text-[#0000cc]" /> Functionality Cookies
                   </h3>
-                  <p className="text-xs md:text-sm">These are used to remember your preferences, such as your **Dark Mode / Light Mode** setting, so you don't have to reset it every time.</p>
+                  <p className="text-xs md:text-sm">These are used to remember your preferences, such as your <strong>Dark Mode / Light Mode</strong> setting, so you don't have to reset it every time.</p>
+                </div>
+                <div className="p-4 bg-white rounded border border-[#dddddd]">
+                  <h3 className="font-bold text-black mb-2">
+                    <Globe size={16} className="text-[#0000cc]" /> Analytics Cookies
+                  </h3>
+                  <p className="text-xs md:text-sm">These help us understand how visitors use HireSkys, through Google Analytics and Microsoft Clarity, so we can improve the site.</p>
+                </div>
+                <div className="p-4 bg-white rounded border border-[#dddddd]">
+                  <h3 className="font-bold text-black mb-2">
+                    <Globe size={16} className="text-[#0000cc]" /> Advertising Cookies
+                  </h3>
+                  <p className="text-xs md:text-sm">Third-party vendors, including Google, use advertising cookies to serve ads based on your prior visits to HireSkys or other websites. You can opt out of personalized advertising at <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" className="text-[#0000cc] underline">Google Ads Settings</a> or <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer" className="text-[#0000cc] underline">aboutads.info/choices</a>.</p>
                 </div>
               </div>
             </div>
@@ -96,7 +108,11 @@ export default function CookiePolicy() {
               </p>
               <ul className="list-disc pl-5 space-y-2">
                 <li><strong>Supabase:</strong> Handles user sessions and security tokens.</li>
-                <li><strong>Vercel Analytics:</strong> Helps us understand how fast our pages load for you.</li>
+                <li><strong>Vercel:</strong> Hosting and performance measurement.</li>
+                <li><strong>Google Analytics:</strong> Usage statistics.</li>
+                <li><strong>Microsoft Clarity:</strong> Session analytics.</li>
+                <li><strong>The Moneytizer:</strong> Advertising network serving ads on HireSkys.</li>
+                <li><strong>Google and other ad vendors:</strong> May use advertising cookies to serve personalized ads, as described in our <a href="/privacy" className="text-[#0000cc] underline">Privacy Policy</a>.</li>
               </ul>
             </div>
           </section>

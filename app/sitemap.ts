@@ -3,6 +3,7 @@ import { createClient } from '@supabase/supabase-js';
 import { createSlug } from '@/lib/utils'; 
 import { CATEGORIES } from '@/lib/categories'; 
 import { BLOG_POSTS } from '@/lib/blogData';
+import { NOINDEX_BLOG_SLUGS } from '@/lib/noindexBlogPosts';
 import { typesenseSearchClient } from '@/lib/typesenseClient';
 
 // 🛠️ CONFIGURATION — sirf tools_directory (abhi tak migrate nahi hui) ke liye Supabase rakha hai
@@ -70,9 +71,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE_URL}/login`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.6 },
     { url: `${BASE_URL}/how-it-works`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE_URL}/post-job`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${BASE_URL}/share-story`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.5 },
-    { url: `${BASE_URL}/success-stories`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.7 },
-    { url: `${BASE_URL}/career-advice`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.7 },
+    { url: `${BASE_URL}/share-story`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.5 },    { url: `${BASE_URL}/career-advice`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.7 },
     { url: `${BASE_URL}/salary-guide`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.6 },
     { url: `${BASE_URL}/skill-demand-checker`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.6 },
     { url: `${BASE_URL}/support`, lastModified: new Date(), changeFrequency: 'yearly', priority: 0.4 },
@@ -83,6 +82,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE_URL}/about`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.6 },
     { url: `${BASE_URL}/hyrizon`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.9 },
     { url: `${BASE_URL}/blog`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${BASE_URL}/community`, lastModified: new Date(), changeFrequency: 'daily', priority: 0.7 },
+    { url: `${BASE_URL}/methodology`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.5 },
+    { url: `${BASE_URL}/author/muhammad-talha`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.5 },
   ];
 
   // ==========================================
@@ -158,7 +160,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // ==========================================
   // 6️⃣ DYNAMIC BLOG POSTS
   // ==========================================
-  const blogRoutes: MetadataRoute.Sitemap = BLOG_POSTS.map((post) => ({
+  const blogRoutes: MetadataRoute.Sitemap = BLOG_POSTS.filter((post) => !NOINDEX_BLOG_SLUGS.has(post.slug)).map((post) => ({
     url: `${BASE_URL}/blog/${post.slug}`,
     lastModified: getSafeDate(post.date), 
     changeFrequency: 'monthly', 
@@ -183,18 +185,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     });
 
-    const uniqueToolCategories = Array.from(
-      new Set(toolsForSitemap.map((t) => t.category))
-    );
-
-    uniqueToolCategories.forEach((cat) => {
-      toolsRoutes.push({
-        url: `${BASE_URL}/tools?category=${encodeURIComponent(cat)}`,
-        lastModified: new Date(),
-        changeFrequency: 'weekly',
-        priority: 0.7,
-      });
-    });
+    // Batch 3: /tools?category= URLs sitemap se bahar — robots inhein
+    // disallow karta hai, sitemap mein bhejna contradictory signal tha.
 
     toolsForSitemap.forEach((tool) => {
       toolsRoutes.push({

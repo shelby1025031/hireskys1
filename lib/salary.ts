@@ -52,7 +52,7 @@ export type SalaryUnit =
   | 'annual'
   | 'unknown';
 
-export type SalaryCurrency = 'USD' | 'EUR' | 'GBP' | 'PHP' | 'unknown';
+export type SalaryCurrency = 'USD' | 'EUR' | 'GBP' | 'PHP' | 'ZAR' | 'INR' | 'unknown';
 
 export type ParsedSalary = {
   /** Raw input, trimmed. */
@@ -82,6 +82,8 @@ export const MIN_PLAUSIBLE_ANNUAL: Record<SalaryCurrency, number> = {
   EUR: 5000,
   GBP: 5000,
   PHP: 120000,
+  ZAR: 60000,
+  INR: 120000,
   unknown: 5000,
 };
 
@@ -107,6 +109,10 @@ const UNIT_MARKERS: Array<[SalaryUnit, RegExp]> = [
 const NUMBER_RE = /(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)\s*([kK])?/g;
 
 function detectCurrency(raw: string): SalaryCurrency {
+  // Batch 4: ZAR/INR pehchano taake "R23,000/month" (South African Rand)
+  // ya "₹80,000/month" kabhi USD/unknown ban kar $ na dikhe (Neon audit).
+  if (/₹|\bINR\b|\bRs\.?\s*\d/i.test(raw)) return 'INR';
+  if (/\bZAR\b|\brand\b|\bR(?=\d)/.test(raw)) return 'ZAR';
   if (/₱|\bPHP\b/i.test(raw)) return 'PHP';
   if (/€/.test(raw)) return 'EUR';
   if (/£/.test(raw)) return 'GBP';
@@ -124,6 +130,10 @@ function currencySymbol(currency: SalaryCurrency): string {
       return '£';
     case 'PHP':
       return 'PHP ';
+    case 'ZAR':
+      return 'R';
+    case 'INR':
+      return '₹';
     default:
       return '$';
   }

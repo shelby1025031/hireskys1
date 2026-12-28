@@ -14,7 +14,7 @@ const FAQ_DATA = [
   {
     category: "General",
     question: "What exactly is HireSkys?",
-    answer: "HireSkys is an elite job radar system specifically for remote and freelance work. Unlike Upwork or Fiverr where you wait for clients, our AI scans the entire internet (LinkedIn, Job Boards, Company Career Pages) to find verified 100% remote roles and contract gigs. We send these directly to you so you can apply instantly."
+    answer: "HireSkys is a remote job board. We collect remote job listings from employers' public career pages and ATS platforms, filter them for remote eligibility, and link you directly to the employer to apply."
   },
   {
     category: "General",
@@ -24,36 +24,21 @@ const FAQ_DATA = [
   {
     category: "General",
     question: "How is this different from Upwork?",
-    answer: "Upwork is a marketplace where you compete with 50+ people and pay for 'Connects'. HireSkys is an aggregator for direct-hire remote jobs. We find the listing, give you a pre-written AI proposal, and let you apply directly to the client. No middleman fees on your salary."
+    answer: "Upwork is a freelance marketplace where you compete for contracts and pay for 'Connects'. HireSkys lists direct-hire remote jobs from employer career pages and ATS platforms, and you apply directly to the employer. HireSkys does not take a fee from your salary."
   },
 
   // 🛡️ VERIFICATION & BADGES
-  {
-    category: "Verification",
-    question: "How do I get the Green Verified Badge? 🛡️",
-    answer: "To earn the badge, go to your Profile and select a skill (e.g., React, SEO). Click 'Take Assessment'. You must score at least 9/10 to get the Green Badge. This badge boosts your visibility to clients looking for proven remote talent."
-  },
-  {
-    category: "Verification",
-    question: "What happens if I fail the test?",
-    answer: "Don't worry! You can retake the assessment after 24 hours. We encourage you to brush up on your skills and try again."
-  },
-  {
-    category: "Verification",
-    question: "Can I fake my verification?",
-    answer: "No. Our testing environment tracks browser activity and time limits. Any attempt to cheat will result in a permanent ban from the platform."
-  },
 
   // 🚀 JOB ALERTS & WHATSAPP
   {
     category: "Job Alerts",
     question: "Why am I not receiving WhatsApp alerts?",
-    answer: "Please check three things: 1) Did you enter your number with the correct Country Code (e.g., +92)? 2) Do you have verified skills that match current remote job openings? 3) Is our number blocked on your WhatsApp? If issues persist, contact Support."
+    answer: "Please check three things: 1) Did you enter your number with the correct Country Code (e.g., +92)? 2) Do the skills on your profile match current remote job openings? 3) Is our number blocked on your WhatsApp? If issues persist, contact Support."
   },
   {
     category: "Job Alerts",
     question: "How fast are the alerts?",
-    answer: "Our 'Zero Latency' engine processes jobs in real-time. Typically, you will receive a WhatsApp notification within 2-5 minutes of a remote job being posted on the source website."
+    answer: "New listings are collected daily. Alert timing depends on when a matching job is collected and processed."
   },
   {
     category: "Job Alerts",

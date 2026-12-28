@@ -155,8 +155,8 @@ useEffect(() => {
             <Link href="/companies" className="hs-link">Companies</Link>
           )}
           <Link href="/community" className="hs-link">Community</Link>
-          <Link href="/contact" className="hs-link">Contact</Link>
-          <Link href="/mcp" className="hs-link">MCP AI Search</Link>
+          <Link href="/blog" className="hs-link">Blog</Link>
+          <Link href="/salary-guide" className="hs-link">Salary Data</Link>
           {!user && (
             <Link href="/ats" className="hs-link">Free ATS</Link>
           )}
@@ -301,6 +301,12 @@ useEffect(() => {
             )}
             <Link href="/community" onClick={() => setIsOpen(false)} className="hs-link">
               Community
+            </Link>
+            <Link href="/blog" onClick={() => setIsOpen(false)} className="hs-link">
+              Blog — Remote Guides
+            </Link>
+            <Link href="/salary-guide" onClick={() => setIsOpen(false)} className="hs-link">
+              Salary Data
             </Link>
             <Link href="/contact" onClick={() => setIsOpen(false)} className="hs-link">
               Contact Us

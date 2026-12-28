@@ -20,7 +20,10 @@ export default function PostCard({ post }: { post: CommunityPost }) {
       <p className="hs-meta" style={{ marginTop: 4 }}>
         {stripHtmlToText(post.content).slice(0, 180)}{stripHtmlToText(post.content).length > 180 ? '…' : ''}
       </p>
-      <div className="hs-meta" style={{ fontSize: '13px' }}>▲ {post.upvotes} · {post.views} views</div>
+      <div className="hs-meta" style={{ fontSize: '13px' }}>
+        ▲ {post.upvotes}
+        {post.views > 0 && <> · {post.views.toLocaleString('en-US')} views</>}
+      </div>
     </article>
   );
 }
