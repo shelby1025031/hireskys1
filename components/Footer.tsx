@@ -123,6 +123,7 @@ export default function Footer() {
               <li><Link href="/salary-guide" className="hs-link">Salary Guide</Link></li>
               <li><Link href="/methodology" className="hs-link">Methodology</Link></li>
               <li><Link href="/skill-demand-checker" className="hs-link">Skill Demand Checker</Link></li>
+              <li><Link href="/layoff-proof-check" className="hs-link">Layoff-Proof Career Check</Link></li>
               <li><Link href="/mcp" className="hs-link">MCP AI Search</Link></li>
               <li><Link href="/support" className="hs-link">Help &amp; Support</Link></li>
               <li><Link href="/faq" className="hs-link">Faqs</Link></li>

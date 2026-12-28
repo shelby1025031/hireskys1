@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // pdf-parse (Layoff-Proof CV parsing) resolves its pdf.js worker at runtime
+  serverExternalPackages: ['pdf-parse'],
   images: {
     unoptimized: true, // 🔥 BAS YEH 1 LINE ADD KARNI HAI (Vercel limit fix)
     remotePatterns: [

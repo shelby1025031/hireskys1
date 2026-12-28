@@ -179,6 +179,30 @@ export default function PrivacyPolicy() {
             </div>
           </section>
 
+          {/* 8. LAYOFF-PROOF CAREER CHECK */}
+          <section className="space-y-4">
+            <h2 className="text-xl font-bold text-black">
+              <div className="p-2 bg-[#eef4fb] rounded-lg text-[#0000cc] shrink-0">
+                <FileText size={20} className="md:w-6 md:h-6" />
+              </div>
+              8. Layoff-Proof Career Check (CV Uploads)
+            </h2>
+            <div className="pl-0 md:pl-14 text-[#555555] space-y-3 text-sm md:text-base">
+              <p>
+                If you use the Layoff-Proof Career Check, you upload a CV and give us an
+                email address so we can send your report. Your CV is stored in a private
+                storage bucket, is never published or shared with employers, and is used
+                only to prepare your report. A person reviews each report before it is sent.
+              </p>
+              <ul className="list-disc space-y-2 pl-5">
+                <li><strong>Retention:</strong> CV files are deleted after 30 days. Reply DELETE to any report email and we will remove your CV and report data sooner.</li>
+                <li><strong>What we keep:</strong> your email, detected skills, field and score may be kept in anonymized counts (for example, how many reports were prepared per field). We do not sell CV data.</li>
+                <li><strong>Job alerts:</strong> only if you tick the separate alerts consent box do we add your email and skills to our job-alert list. The report consent alone does not subscribe you.</li>
+                <li><strong>Email delivery:</strong> report and confirmation emails are sent through our email provider (Brevo) from a HireSkys address.</li>
+              </ul>
+            </div>
+          </section>
+
           {/* CONTACT */}
           <section className="pt-8 border-t border-[#dddddd]">
             <h2 className="text-xl font-bold text-black mb-4">
