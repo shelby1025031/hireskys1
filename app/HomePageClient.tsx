@@ -1075,7 +1075,7 @@ return (
         <p className="mt-6 text-center">
           Need <strong>H-1B sponsorship</strong>? Explore the{' '}
           <strong>top 1,000 H-1B sponsors</strong> with real salary data on{' '}
-          <a href="https://visatalentusa.com" target="_blank" rel="noopener noreferrer" className="hs-link font-bold">
+          <a href="https://visatalentusa.com" target="_blank" rel="noopener noreferrer nofollow" className="hs-link font-bold">
             VisaTalentUSA →
           </a>
         </p>

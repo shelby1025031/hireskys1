@@ -126,7 +126,7 @@ export default function Footer() {
               <li><Link href="/skill-demand-checker" className="hs-link">Skill Demand Checker</Link></li>
               <li><Link href="/support" className="hs-link">Help &amp; Support</Link></li>
               <li><Link href="/faq" className="hs-link">Faqs</Link></li>
-              <li><a href="https://visatalentusa.com" target="_blank" rel="noopener noreferrer" className="hs-link">H-1B Sponsor Database</a></li>
+              <li><a href="https://visatalentusa.com" target="_blank" rel="noopener noreferrer nofollow" className="hs-link">H-1B Sponsor Database</a></li>
               <li><a href="https://fedtalentusa.com" target="_blank" rel="noopener noreferrer" className="hs-link">Federal Contractor Database</a></li>
             </ul>
           </div>
