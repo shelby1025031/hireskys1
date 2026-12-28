@@ -138,7 +138,7 @@ useEffect(() => {
   };
   return (
     <header className="w-full" style={{ borderBottom: '1px solid #dddddd', background: '#ffffff' }}>
-      <nav className="hs-wrap flex items-center justify-between gap-4 py-2">
+      <nav className="hs-wrap flex items-center justify-between gap-4 py-2" style={{ maxWidth: '1280px' }}>
         {/* LOGO — text wordmark */}
         <Link href="/" onClick={() => setIsOpen(false)} className="shrink-0" style={{ textDecoration: 'none' }}>
           <span style={{ fontSize: '22px', fontWeight: 700, lineHeight: 1.2 }}>
@@ -147,24 +147,20 @@ useEffect(() => {
         </Link>
 
         {/* DESKTOP MENU */}
-        <div className="hidden md:flex items-center gap-3" style={{ fontSize: '15px' }}>
-          {!user && (
-            <Link href="/#jobs" className="hs-link">Jobs</Link>
-          )}
+        <div className="hidden xl:flex items-center gap-3 flex-nowrap" style={{ fontSize: '14px' }}>
+          <Link href="/#jobs" className="hs-link whitespace-nowrap">Jobs</Link>
           {pathname !== '/onboarding' && (
-            <Link href="/companies" className="hs-link">Companies</Link>
+            <Link href="/companies" className="hs-link whitespace-nowrap">Companies</Link>
           )}
-          <Link href="/community" className="hs-link">Community</Link>
-          <Link href="/blog" className="hs-link">Blog</Link>
-          <Link href="/salary-guide" className="hs-link">Salary Data</Link>
+          <Link href="/community" className="hs-link whitespace-nowrap">Community</Link>
+          <Link href="/blog" className="hs-link whitespace-nowrap">Blog</Link>
+          <Link href="/salary-guide" className="hs-link whitespace-nowrap">Salary Data</Link>
           <Link href="/layoff-proof-check" className="hs-link whitespace-nowrap">Layoff-Proof Check</Link>
-          {!user && (
-            <Link href="/ats" className="hs-link">Free ATS</Link>
-          )}
+          <Link href="/ats" className="hs-link whitespace-nowrap">Free ATS</Link>
           {user && (
-            <Link href="/history" className="hs-link">History</Link>
+            <Link href="/history" className="hs-link whitespace-nowrap">History</Link>
           )}
-          <Link href="/post-job" className="hs-btn-orange" style={{ padding: '5px 14px', fontSize: '15px' }}>
+          <Link href="/post-job" className="hs-btn-orange whitespace-nowrap" style={{ padding: '5px 12px', fontSize: '14px' }}>
             Post a Job
           </Link>
           {user ? (
@@ -172,8 +168,8 @@ useEffect(() => {
               <span className="relative">
                 <button
                   onClick={() => setShowNotifs(!showNotifs)}
-                  className="hs-link"
-                  style={{ background: 'none', border: 0, padding: 0, fontSize: '15px', fontFamily: 'inherit' }}
+                  className="hs-link whitespace-nowrap"
+                  style={{ background: 'none', border: 0, padding: 0, fontSize: '14px', fontFamily: 'inherit' }}
                 >
                   Notifications{unreadCount > 0 ? ` (${unreadCount})` : ''}
                 </button>
@@ -226,25 +222,25 @@ useEffect(() => {
                 )}
               </span>
               {isAdmin && (
-                <Link href="/admin" className="hs-link" title="Admin">Admin</Link>
+                <Link href="/admin" className="hs-link whitespace-nowrap" title="Admin">Admin</Link>
               )}
-              <Link href="/profile" className="hs-link">Profile</Link>
+              <Link href="/profile" className="hs-link whitespace-nowrap">Profile</Link>
               <button
                 onClick={async () => { await supabase.auth.signOut(); window.location.reload(); }}
-                className="hs-link"
-                style={{ background: 'none', border: 0, padding: 0, fontSize: '15px', fontFamily: 'inherit' }}
+                className="hs-link whitespace-nowrap"
+                style={{ background: 'none', border: 0, padding: 0, fontSize: '14px', fontFamily: 'inherit' }}
               >
                 Sign Out
               </button>
             </>
           ) : (
-            <Link href="/login" className="hs-link">Login</Link>
+            <Link href="/login" className="hs-link whitespace-nowrap">Login</Link>
           )}
           {mounted && (
             <button
               onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-              className="hs-link"
-              style={{ background: 'none', border: 0, padding: 0, fontSize: '15px', fontFamily: 'inherit' }}
+              className="hs-link whitespace-nowrap"
+              style={{ background: 'none', border: 0, padding: 0, fontSize: '14px', fontFamily: 'inherit' }}
               aria-label="Toggle dark mode"
             >
               {theme === "dark" ? 'Light' : 'Dark'}
@@ -253,7 +249,7 @@ useEffect(() => {
         </div>
 
         {/* MOBILE MENU BUTTON */}
-        <div className="md:hidden flex items-center gap-4" style={{ fontSize: '15px' }}>
+        <div className="xl:hidden flex items-center gap-4" style={{ fontSize: '15px' }}>
           {mounted && (
             <button
               onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
@@ -277,24 +273,20 @@ useEffect(() => {
 
       {/* MOBILE DROPDOWN — plain stacked links under the strip */}
       {isOpen && (
-        <div className="md:hidden hs-wrap pb-4" style={{ fontSize: '15px' }}>
+        <div className="xl:hidden hs-wrap pb-4" style={{ fontSize: '15px' }}>
           <div className="flex flex-col gap-3 pt-2">
             <Link href="/post-job" onClick={() => setIsOpen(false)} className="hs-btn-orange" style={{ padding: '7px 14px', fontSize: '15px' }}>
               Post a Job
             </Link>
-            {!user && (
-              <Link href="/ats" onClick={() => setIsOpen(false)} className="hs-link">
-                Free ATS
-              </Link>
-            )}
+            <Link href="/ats" onClick={() => setIsOpen(false)} className="hs-link">
+              Free ATS
+            </Link>
             <Link href="/mcp" onClick={() => setIsOpen(false)} className="hs-link">
               AI Search
             </Link>
-            {!user && (
-              <Link href="/#jobs" onClick={() => setIsOpen(false)} className="hs-link">
-                Find Jobs
-              </Link>
-            )}
+            <Link href="/#jobs" onClick={() => setIsOpen(false)} className="hs-link">
+              Find Jobs
+            </Link>
             {pathname !== '/onboarding' && (
               <Link href="/companies" onClick={() => setIsOpen(false)} className="hs-link">
                 Top Companies

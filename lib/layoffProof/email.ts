@@ -67,7 +67,7 @@ const wrap = (inner: string) => `
     <p>How we measured this: <a href="https://www.hireskys.com/methodology">hireskys.com/methodology</a>.
     This report is an evidence-based estimate from live listings, not a guarantee about any specific job.</p>
     <p>Your CV is stored privately and deleted after 30 days. Reply DELETE to this email and we will remove your CV and report data sooner.</p>
-    <p>HireSkys · Gojra, Punjab, Pakistan · <a href="mailto:contact@hireskys.com">contact@hireskys.com</a></p>
+    <p>HireSkys · <a href="mailto:contact@hireskys.com">contact@hireskys.com</a></p>
   </div>
 </div>`;
 
