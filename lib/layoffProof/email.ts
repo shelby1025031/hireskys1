@@ -1,6 +1,8 @@
 // Layoff-Proof Career Check — email delivery (28 Dec 2026).
-// Uses the same Brevo SMTP relay as the job-alert engine
-// (EMAIL_USER / EMAIL_PASS, sender jobalerts@hireskys.com).
+// Uses the Brevo SMTP relay (EMAIL_USER / EMAIL_PASS are the account-level
+// SMTP login, separate from the From address). Sender layoff@hireskys.com is
+// a verified sender in the same Brevo account; replies go to
+// contact@hireskys.com.
 // BREVO_API_KEY is not set in production, so the transactional API is not
 // used here. If the SMTP credentials are missing, sending reports a clear
 // failure instead of pretending the email went out.
@@ -41,7 +43,7 @@ async function send(to: string, subject: string, html: string): Promise<SendResu
   }
   try {
     await tx.sendMail({
-      from: '"HireSkys Reports" <jobalerts@hireskys.com>',
+      from: '"HireSkys Layoff" <layoff@hireskys.com>',
       replyTo: 'contact@hireskys.com',
       to,
       subject,
