@@ -262,7 +262,7 @@ export default function LayoffProofForm() {
               : '';
         throw new Error(
           serverMessage ||
-            'Something went wrong while sending your CV. Please try again in a few minutes.',
+            `Something went wrong while sending your CV (server error ${response.status}). Please try again in a few minutes. If it keeps happening, email contact@hireskys.com with reference LP-HTTP-${response.status}.`,
         );
       }
 

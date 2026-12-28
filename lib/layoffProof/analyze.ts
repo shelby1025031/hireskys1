@@ -17,10 +17,16 @@ import {
   type ReportData,
 } from './core';
 
-const supabase = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL as string,
-  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY as string
-);
+// Lazy, never module-level: a missing env var must surface as a handled
+// error inside analyzeCv, not crash the importing route at load time.
+function supabaseClient() {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  if (!url || !anonKey) {
+    throw new Error('Supabase env vars missing (NEXT_PUBLIC_SUPABASE_URL / NEXT_PUBLIC_SUPABASE_ANON_KEY)');
+  }
+  return createClient(url, anonKey);
+}
 
 const AI_SIGNALS = [
   'ai', 'artificial intelligence', 'machine learning', 'chatgpt', 'prompt engineering',
@@ -44,7 +50,7 @@ type JobRow = {
 };
 
 async function activeCount(category?: string): Promise<number> {
-  let q = supabase
+  let q = supabaseClient()
     .from('jobs')
     .select('id', { count: 'exact', head: true })
     .eq('active', true)
@@ -56,7 +62,7 @@ async function activeCount(category?: string): Promise<number> {
 }
 
 async function skillDemand(skill: string): Promise<number> {
-  const { count, error } = await supabase
+  const { count, error } = await supabaseClient()
     .from('jobs')
     .select('id', { count: 'exact', head: true })
     .eq('active', true)
@@ -73,7 +79,7 @@ function logPoints(value: number, fullAt: number, max: number): number {
 }
 
 async function categoryTagSample(category: string, limit: number): Promise<JobRow[]> {
-  const { data, error } = await supabase
+  const { data, error } = await supabaseClient()
     .from('jobs')
     .select('id,title,source,location,salary_range,date_posted,tags,category')
     .eq('active', true)

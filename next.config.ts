@@ -1,8 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // pdf-parse (Layoff-Proof CV parsing) resolves its pdf.js worker at runtime
-  serverExternalPackages: ['pdf-parse'],
+  // Layoff-Proof CV parsing uses unpdf (no native deps, bundled normally).
+  // pdf-parse was removed 28 Dec 2026: its native canvas chain crashed the
+  // submit route at import time on Vercel.
   images: {
     unoptimized: true, // 🔥 BAS YEH 1 LINE ADD KARNI HAI (Vercel limit fix)
     remotePatterns: [

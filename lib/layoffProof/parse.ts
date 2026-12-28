@@ -1,20 +1,20 @@
 /**
  * Layoff-Proof Career Check — CV text extraction (server-only).
  *
- * PDF uses pdf-parse v2 (already a repo dependency, ^2.4.5):
- *   import { PDFParse } from 'pdf-parse';
- *   const parser = new PDFParse({ data: buffer });
- *   const result = await parser.getText(); // result.text
- *   await parser.destroy();
- * In Next.js, pdf-parse may need to be listed in `serverExternalPackages`
- * in next.config so its pdf.js worker resolves at runtime.
+ * PDF uses unpdf, a serverless-friendly pdf.js build with no native
+ * dependencies. It is imported lazily inside extractPdfText, never at
+ * module top level: the previous pdf-parse import (pdfjs-dist +
+ * @napi-rs/canvas native binary) crashed the submit route at import time
+ * on Vercel, so every submission returned a 500 HTML page before any
+ * validation ran (28 Dec 2026). A lazy import keeps any future parser
+ * load failure inside the try/catch, where it becomes a clear JSON
+ * error instead of taking the whole endpoint down.
  *
  * DOCX has no parser dependency in the repo and none is added here: a .docx
  * is a zip, so word/document.xml is located via the zip central directory
  * and inflated with Node's zlib, then tags are stripped to plain text.
  */
 import { inflateRawSync } from 'node:zlib';
-import { PDFParse } from 'pdf-parse';
 
 /** Below this many characters the file is treated as unreadable. */
 const MIN_TEXT_CHARS = 200;
@@ -51,16 +51,20 @@ function detectKind(buffer: Buffer, fileName: string, mime: string): CvKind {
 }
 
 async function extractPdfText(buffer: Buffer): Promise<string> {
-  const parser = new PDFParse({ data: new Uint8Array(buffer) });
   try {
-    const result = await parser.getText();
-    return result.text ?? '';
-  } catch {
+    const { extractText, getDocumentProxy } = await import('unpdf');
+    const pdf = await getDocumentProxy(new Uint8Array(buffer));
+    const { text } = await extractText(pdf, { mergePages: true });
+    return text ?? '';
+  } catch (error) {
+    // Detailed cause for the server log / admin; user sees the safe text.
+    console.error(
+      '[layoff-proof] PDF parse failed:',
+      error instanceof Error ? `${error.name}: ${error.message}` : error,
+    );
     throw new Error(
       'We could not read this PDF. It may be password-protected or damaged — please upload an unprotected PDF or a DOCX file.',
     );
-  } finally {
-    await parser.destroy().catch(() => undefined);
   }
 }
 

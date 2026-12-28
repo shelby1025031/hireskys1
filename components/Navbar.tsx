@@ -147,7 +147,7 @@ useEffect(() => {
         </Link>
 
         {/* DESKTOP MENU */}
-        <div className="hidden md:flex items-center gap-4" style={{ fontSize: '15px' }}>
+        <div className="hidden md:flex items-center gap-3" style={{ fontSize: '15px' }}>
           {!user && (
             <Link href="/#jobs" className="hs-link">Jobs</Link>
           )}
@@ -157,6 +157,7 @@ useEffect(() => {
           <Link href="/community" className="hs-link">Community</Link>
           <Link href="/blog" className="hs-link">Blog</Link>
           <Link href="/salary-guide" className="hs-link">Salary Data</Link>
+          <Link href="/layoff-proof-check" className="hs-link whitespace-nowrap">Layoff-Proof Check</Link>
           {!user && (
             <Link href="/ats" className="hs-link">Free ATS</Link>
           )}
@@ -307,6 +308,9 @@ useEffect(() => {
             </Link>
             <Link href="/salary-guide" onClick={() => setIsOpen(false)} className="hs-link">
               Salary Data
+            </Link>
+            <Link href="/layoff-proof-check" onClick={() => setIsOpen(false)} className="hs-link">
+              Layoff-Proof Check
             </Link>
             <Link href="/contact" onClick={() => setIsOpen(false)} className="hs-link">
               Contact Us

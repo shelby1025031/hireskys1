@@ -21,16 +21,26 @@ import { sendConfirmationEmail, sendParseFailedEmail } from '@/lib/layoffProof/e
 export const runtime = 'nodejs';
 export const maxDuration = 60;
 
-const supabase = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL as string,
-  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY as string
-);
+// Created lazily inside the handler, never at module top level: a missing
+// env var must become a JSON error response, not an import-time crash that
+// returns a 500 HTML page for every submission (28 Dec 2026 incident).
+function supabaseClient() {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  if (!url || !anonKey) {
+    throw new Error('Supabase env vars missing (NEXT_PUBLIC_SUPABASE_URL / NEXT_PUBLIC_SUPABASE_ANON_KEY)');
+  }
+  return createClient(url, anonKey);
+}
 
 const MAX_BYTES = 5 * 1024 * 1024;
 const DISPOSABLE = ['mailinator.com', 'tempmail.com', '10minutemail.com', 'guerrillamail.com', 'yopmail.com'];
 
-function fail(message: string, status = 400) {
-  return NextResponse.json({ ok: false, error: message }, { status });
+function fail(message: string, status = 400, code?: string) {
+  return NextResponse.json(
+    { ok: false, error: message, ...(code ? { code } : {}) },
+    { status }
+  );
 }
 
 async function verifyTurnstile(token: string | null, ip: string): Promise<boolean> {
@@ -79,6 +89,27 @@ async function sessionIdentity(
 }
 
 export async function POST(request: Request) {
+  const trace = { step: 'start' };
+  try {
+    return await handlePost(request, trace);
+  } catch (error) {
+    // Last line of defence: the user always gets JSON with a reference
+    // code, the detailed cause (and the step it died on) goes to the
+    // server log where the admin can see it. Never a bare 500 HTML page.
+    const code = `LP-${trace.step.toUpperCase().replace(/[^A-Z0-9]+/g, '-')}`;
+    console.error(
+      `[layoff-proof] submit failed at step "${trace.step}" (${code}):`,
+      error instanceof Error ? `${error.name}: ${error.message}` : error
+    );
+    return fail(
+      `Something went wrong while sending your CV. Please try again in a few minutes. If it keeps happening, email contact@hireskys.com with reference ${code}.`,
+      500,
+      code
+    );
+  }
+}
+
+async function handlePost(request: Request, trace: { step: string }) {
   let form: FormData;
   try {
     form = await request.formData();
@@ -86,6 +117,7 @@ export async function POST(request: Request) {
     return fail('We could not read that submission. Please try again.');
   }
 
+  trace.step = 'session';
   const identity = await sessionIdentity(request);
   if (identity === 'invalid') {
     return fail(
@@ -135,15 +167,21 @@ export async function POST(request: Request) {
     'unknown';
   const ipHash = createHash('sha256').update(ip).digest('hex');
 
+  trace.step = 'turnstile';
   if (!(await verifyTurnstile(turnstileToken, ip))) {
     return fail('The anti-spam check did not pass. Please refresh the page and try again.');
   }
 
+  trace.step = 'rate-limit';
+  const supabase = supabaseClient();
   // Rate limits, counted by a narrow RPC (see layoff-proof.sql).
   const { data: recent, error: rateError } = await supabase.rpc('layoff_proof_recent_count', {
     p_email: email,
     p_ip_hash: ipHash,
   });
+  if (rateError) {
+    console.error('[layoff-proof] rate-limit RPC failed:', rateError.message, rateError);
+  }
   if (!rateError && typeof recent === 'number' && recent >= 3) {
     return fail(
       'You have already submitted a few CVs recently. One report per person is enough — check your inbox, and if nothing arrived, email contact@hireskys.com.',
@@ -151,16 +189,18 @@ export async function POST(request: Request) {
     );
   }
 
+  trace.step = 'upload';
   const buffer = Buffer.from(await cv.arrayBuffer());
   const cvPath = `layoff-proof/${randomUUID()}.${ext}`;
   const { error: uploadError } = await supabase.storage
     .from('resumes')
     .upload(cvPath, buffer, { contentType: cv.type || 'application/octet-stream', upsert: false });
   if (uploadError) {
-    console.error('Layoff-proof CV upload failed:', uploadError.message);
+    console.error('[layoff-proof] CV upload failed:', uploadError.message, uploadError);
     return fail('We could not store your CV just now. Please try again in a few minutes.', 502);
   }
 
+  trace.step = 'parse-analyse';
   let report = null;
   let status = 'pending_review';
   let errorNote: string | null = null;
@@ -172,6 +212,7 @@ export async function POST(request: Request) {
     errorNote = error instanceof Error ? error.message : 'CV could not be read.';
   }
 
+  trace.step = 'insert';
   const { error: insertError } = await supabase.from('layoff_proof_requests').insert({
     email,
     name,
@@ -186,7 +227,7 @@ export async function POST(request: Request) {
     ip_hash: ipHash,
   });
   if (insertError) {
-    console.error('Layoff-proof insert failed:', insertError.message);
+    console.error('[layoff-proof] insert failed:', insertError.message, insertError);
     return fail('We could not save your submission just now. Please try again in a few minutes.', 502);
   }
 
@@ -200,6 +241,7 @@ export async function POST(request: Request) {
     );
   }
 
+  trace.step = 'lead-and-confirmation';
   if (consentAlerts && report) {
     const skill = report.detectedSkills.slice(0, 5).map((d) => d.skill).join(', ') || report.category;
     const { error: leadError } = await supabase.from('guest_leads').insert({
@@ -207,7 +249,7 @@ export async function POST(request: Request) {
       email,
       skill,
     });
-    if (leadError) console.error('Layoff-proof guest lead failed:', leadError.message);
+    if (leadError) console.error('[layoff-proof] guest lead failed:', leadError.message, leadError);
   }
 
   const confirmation = await sendConfirmationEmail(email, name).catch(() => ({
