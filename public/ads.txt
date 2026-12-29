@@ -1259,4 +1259,4 @@ smartadserver.com, 4144, RESELLER
 admatic.de, ade-pub-877885567, RESELLER
 rubiconproject.com, 25100, RESELLER
 google.com, pub-7375069227835841, DIRECT, f08c47fec0942fa0
-
+INVENTORYPARTNERDOMAIN=pubx.ai
